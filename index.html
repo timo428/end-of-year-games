@@ -202,6 +202,38 @@ body.ingame .tab{font-size:11px;padding:5px 12px;min-height:32px;border-width:1p
 .startb{display:grid;justify-items:center;gap:24px;text-align:center}
 .startb .btn{font-size:clamp(22px,2.4vw,34px);padding:26px 56px;min-height:96px;border-radius:22px}
 .scrollhint{font:800 13px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);animation:tw 2s infinite}
+.wwtop{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wwc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wwc span{font-family:Anton;font-size:24px;padding:6px 14px;border-radius:12px;background:rgba(10,14,20,.8);border:2px solid var(--tc);color:var(--tc)}
+.wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%}
+.wt{perspective:900px;height:clamp(58px,8.2vh,96px)}
+.wt .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.wt.on .in,.wt.gone .in{transform:rotateY(180deg)}
+.wt .f,.wt .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px}
+.wt .f{background:rgba(255,255,255,.05);border:2px solid var(--line);font-family:Anton;font-size:26px;color:var(--sage)}
+.wt .b{transform:rotateY(180deg);background:var(--tc);color:#fff;font-family:Anton;text-transform:uppercase;font-size:clamp(14px,1.35vw,24px);line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+.wt.gone .b{background:rgba(255,255,255,.12);color:var(--sage)}
+.wt .b i{font-style:normal;font-size:1.2em}
+.wfeed{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:36px}
+.wfeed span{font-weight:800;font-size:15px;padding:6px 12px;border-radius:99px;background:rgba(10,14,20,.8);border:1px solid var(--line)}
+.wwin{font-family:Anton;text-transform:uppercase;font-size:clamp(34px,4vw,64px);color:var(--gold);text-align:center;min-height:1em}
+.manual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.manual select,.manual input{font:700 16px Montserrat;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:rgba(0,0,0,.4);color:var(--cr);min-height:44px}
+body.phonev #app{padding:14px 14px 24px}
+.phone2{min-height:calc(100vh - 40px);display:grid;grid-template-rows:auto 1fr auto auto;gap:18px;text-align:center}
+.ph-main{display:grid;align-content:center;justify-items:center;gap:16px}
+.ph-cov .em{font-size:96px;line-height:1}
+.ph-cov .h{font-size:52px}
+.ph-in form{display:flex;gap:8px}
+.ph-in input{flex:1;font:700 20px Montserrat;padding:14px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.5);color:var(--cr);min-height:56px}
+.ph-in button{font:900 18px Montserrat;border:0;border-radius:14px;padding:0 20px;background:var(--red);color:#fff;min-height:56px}
+.ph-res{display:grid;gap:6px;width:100%}
+.ph-res div{font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(10,14,20,.8);text-align:left}
+.ph-teams{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.ph-teams div{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;text-align:left;font-family:Anton;text-transform:uppercase;font-size:20px}
+.ph-teams b{color:var(--gold);font-weight:400}
+.ph-teams .me{background:rgba(255,255,255,.06);border-radius:10px;padding:2px 6px}
+@media(max-width:800px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.bzrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.sbar{grid-template-columns:repeat(3,minmax(0,1fr))}.logo{grid-column:1/-1}.dash,.ana{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}.ai{grid-template-columns:64px 34px 1fr}.ai .tag{display:none}.ai .tm{font-size:17px}.ai .em{font-size:22px}}
@@ -223,7 +255,7 @@ const G=[
  {id:'qt',n:'Quiz Time',e:'❓',k:'brain',t:'14:00',d:'14:00–15:00',m:2,c:1,r:[['🧩','4 Mini-Spiele, jedes wird einzeln gewertet.'],['⭐','Quiz Time zählt doppelt.'],['🅰️','Die sehr sehr leichten Fünf: 20 Sekunden pro Frage – Vorsicht, Falle.'],['🪜','Hinweisleiter: Je früher richtig, desto mehr Punkte. Falsch = raus.'],['📏','Schätzen mit Spanne: Die engste Spanne mit der Lösung gewinnt.'],['👶','Kinderfoto-Quiz: Wer ist das? 15 Sekunden pro Foto.']]},
  {id:'gtd',n:'Guess the Drawing',e:'✏️',k:'act',t:'15:00',d:'15:00–15:30',m:1,c:1,r:[['🎧','Die Rater:innen gehen raus, Kopfhörer auf.'],['✏️','Die Zeichner:innen malen 9 Begriffe in 90 Sekunden ins 3×3-Raster.'],['🚫','Keine Buchstaben, keine Zahlen.'],['🔍','Die Rater:innen schreiben in 60 Sekunden alle Begriffe auf.'],['🔁','2 Runden, dann Rollen tauschen.'],['✅','1 Punkt pro Begriff – der Wortstamm reicht.']]},
  {id:'sis',n:'Der Song im Song',e:'🎵',k:'brain',t:'16:30',d:'16:30–17:00',m:1,c:1,r:[['🎵','15 Song-Ausschnitte laufen.'],['🔔','Wer zuerst buzzert, darf antworten – 5 Sekunden Zeit.'],['🎤','Interpret 1 Punkt, Titel 1 Punkt.'],['❌','Falsch = Team für diesen Song gesperrt, der Song läuft weiter.'],['⏱️','30 Sekunden kein Buzzer = Auflösung.']]},
- {id:'wwm',n:'Wer weiß mehr?',e:'🗣️',k:'brain',t:'17:00',d:'17:00–17:30',m:1,c:1,r:[['📂','Der Game Master nennt eine Kategorie.'],['🔁','Reihum nennt jedes Team einen Begriff – das führende Team beginnt.'],['⏱️','10 Sekunden pro Antwort.'],['🚪','Nichts mehr gewusst, wiederholt oder zu langsam = raus.'],['🏆','Wer am längsten drin bleibt, holt die meisten Punkte.']]},
+ {id:'wwm',n:'Wer weiß mehr?',e:'🗣️',k:'brain',t:'17:00',d:'17:00–17:30',m:1,c:1,r:[['📂','Eine Kategorie, 30 verdeckte Begriffe auf dem Fernseher.'],['📱','Jedes Team schickt per Handy Begriffe – so viele es will.'],['🔄','Treffer: Die Kachel dreht sich um und färbt sich in eurer Teamfarbe.'],['⚡','Wer einen Begriff zuerst schickt, bekommt die Kachel.'],['🏆','Jede Kachel = 1 Punkt. Die meisten Kacheln gewinnen die Kategorie.']]},
  {id:'sm',n:'Soulmates',e:'💞',k:'brain',t:'17:30',d:'17:30–18:00',m:1,c:1,r:[['🪑','Teampartner sitzen sich gegenüber – nicht spicken.'],['📂','Der Game Master nennt eine Kategorie.'],['✍️','10 Sekunden: Jede:r schreibt ein Wort.'],['👀','Gleichzeitig aufdecken.'],['💞','Gleiches Wort = 1 Punkt. Plural und Tippfehler zählen.']]},
  {id:'th',n:'Treasure Hunt',e:'🎁',k:'act',t:'18:00',d:'18:00–19:30',m:0,c:1,fin:1,r:[['🏁','Start nach Gesamtranking: Platz 1 sofort, jeder weitere Platz 3 Minuten später.'],['📱','Die Rätsel kommen per WhatsApp.'],['🔓','Jede richtige Lösung schaltet die nächste Station frei.'],['🍺','Letzte Station: Arian’s Pub – Codewort sagen, Objekt abholen.'],['🏠','Wer zuerst mit dem Objekt in der Wohnung ist, gewinnt.'],['💡','Joker nach 10 Minuten: ein Tipp gegen 2 Minuten Strafzeit.']]}
 ];
@@ -257,7 +289,18 @@ const R=[
 ];
 const RQ={p:'den Spieler?',s:'die Stadt?',e:'was auf den Tisch kommt?'};
 const QTM=[['A','Die sehr sehr leichten Fünf','5 Fragen · 20 Sek.'],['B','Hinweisleiter','4 Begriffe · 5 Hinweise'],['C','Schätzen mit Spanne','6 Fragen · 45 Sek.'],['D','Kinderfoto-Quiz','10 Fotos · 15 Sek.']];
-const WWM=['Länder Europas','Bundesliga-Vereine','Hamburger Stadtteile','Automarken','Disney-Filme'];
+const WWC=[
+ {n:'Mondfinsternis – Kollegah',w:['Mondfinsternis','Business','Kette','Club','Toilette','Blick','Album','Mutter','Villa','zerbersten','Rippen','Cornflakes','Rapper','Städte','City','Uzi','Gun','Gang','Jeep','Rotlicht','Kugeln','Luft','Hood','Magazin','Gucci','Jacket','Muskeln','Steroide','Bodybuilder','Punches']},
+ {n:'Länder Europas',w:['Deutschland','Frankreich','Italien','Spanien','Portugal','Niederlande|Holland','Belgien','Luxemburg','Österreich','Schweiz','Polen','Tschechien|Tschechische Republik','Dänemark','Schweden','Norwegen','Finnland','Island','Irland','Großbritannien|England|UK|Vereinigtes Königreich','Griechenland','Kroatien','Ungarn','Rumänien','Bulgarien','Slowakei','Slowenien','Serbien','Albanien','Ukraine','Estland']},
+ {n:'Hamburger Stadtteile',w:['Eimsbüttel','Altona','St. Pauli|Sankt Pauli','Ottensen','Winterhude','Eppendorf','Barmbek','Wandsbek','Harburg','Bergedorf','Blankenese','Sternschanze|Schanze','Hoheluft','Uhlenhorst','Rotherbaum','Harvestehude','HafenCity','Hammerbrook','St. Georg|Sankt Georg','Wilhelmsburg','Veddel','Billstedt','Horn','Hamm','Rahlstedt','Volksdorf','Niendorf','Lokstedt','Bahrenfeld','Othmarschen']},
+ {n:'Automarken',w:['Volkswagen|VW','BMW','Mercedes|Mercedes-Benz|Benz','Audi','Porsche','Opel','Ford','Toyota','Honda','Nissan','Mazda','Hyundai','Kia','Tesla','Volvo','Skoda','Seat','Renault','Peugeot','Citroën|Citroen','Fiat','Ferrari','Lamborghini','Maserati','Bugatti','Bentley','Rolls-Royce|Rolls Royce','Jaguar','Mini','Dacia']},
+ {n:'Bundesliga-Vereine',w:['Bayern München|Bayern|FC Bayern','Borussia Dortmund|Dortmund|BVB','Schalke 04|Schalke','Hamburger SV|HSV','Werder Bremen|Werder|Bremen','VfB Stuttgart|Stuttgart','Mönchengladbach|Gladbach|Borussia Mönchengladbach','Bayer Leverkusen|Leverkusen','Eintracht Frankfurt|Frankfurt','1. FC Köln|Köln|FC Köln','Hertha BSC|Hertha','VfL Wolfsburg|Wolfsburg','SC Freiburg|Freiburg','Mainz 05|Mainz','TSG Hoffenheim|Hoffenheim','FC Augsburg|Augsburg','Union Berlin|Union','RB Leipzig|Leipzig','FC St. Pauli|St. Pauli|Sankt Pauli','Hannover 96|Hannover','1. FC Kaiserslautern|Kaiserslautern|Lautern','VfL Bochum|Bochum','1. FC Nürnberg|Nürnberg','Fortuna Düsseldorf|Düsseldorf|Fortuna','Arminia Bielefeld|Bielefeld','Holstein Kiel|Kiel','1. FC Heidenheim|Heidenheim','Darmstadt 98|Darmstadt','Karlsruher SC|KSC|Karlsruhe','Eintracht Braunschweig|Braunschweig']}
+];
+const norm=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const stem=x=>x.length>4?x.replace(/(en|n|e|s)$/,''):x;
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
+function wMatch(g,entry){const ng=norm(g);if(!ng)return false;return entry.split('|').some(a=>{const na=norm(a);return ng===na||stem(ng)===stem(na)||(na.length>=6&&lev(ng,na)<=1)})}
+const wLabel=e=>e.split('|')[0];
 const TC=['#ffd9a8','#bfe3ff','#d7f5c9','#ffd0e4','#e6dcff','#fff1a8','#c9f2ee'];
 
 const HOST='jas-eoy26-sartorius17-x7q2k';
@@ -269,6 +312,7 @@ let V={v:'cover',g:null,step:0,tab:'dash'};
 try{const l=localStorage.getItem('eoy26');if(l)S=JSON.parse(l)}catch(e){}
 function save(){
   try{localStorage.setItem('eoy26',JSON.stringify(S))}catch(e){}
+  if(typeof liveWrite==='function'&&V.v!=='buzzer')liveWrite();
 }
 const N=()=>S.teams?S.teams.length:5;
 function starsFor(gid){
@@ -393,12 +437,34 @@ function songs(){
   <div class="songs">${Array.from({length:Math.max(15,SG.files.length)},(_,i)=>{const f=SG.files[i];return `<button class="song${SG.cur===i?' on':''}" data-a="splay" data-i="${i}" ${f?'':'disabled'}><span class="lab">Song ${i+1}</span><span class="h">${f?(SG.cur===i?'▶ läuft':'▶ abspielen'):'—'}</span>${f&&SG.rev===i?`<span class="note">${esc(f.name)}</span>`:''}</button>`}).join('')}</div>
   <div class="row"><button class="btn ghost" data-a="srev">Auflösen</button><span class="note">Die Dateien bleiben nur in diesem Browser-Tab. Die finalen Songs baue ich fest ein, sobald du sie schickst.</span></div></div>`;
 }
-let WW={c:-1,out:[]};
+let WD={cat:-1,open:false,feed:[]};
+function wsOf(c){if(!S.ww)S.ww={};if(!S.ww[c])S.ww[c]={rev:{}};return S.ww[c]}
+function wCounts(c){const cnt=new Array(N()).fill(0);if(c<0)return cnt;Object.values(wsOf(c).rev).forEach(t=>{if(t>=0)cnt[t]++});return cnt}
 function wwm(){
-  if(WW.c<0)return `<div><h2 class="h gh">Wähle eine <span class="gold">Kategorie</span></h2><div class="cards" style="margin-top:22px">${WWM.map((c,i)=>`<button class="cbtn" data-a="wwc" data-i="${i}"><span class="lab">Kategorie ${i+1}</span><div class="h">${c}</div></button>`).join('')}</div></div>`;
-  return `<div class="gcov"><div class="lab">Kategorie ${WW.c+1} / ${WWM.length}</div><h2 class="h" style="font-size:clamp(56px,7vw,120px)"><span class="bar">${WWM[WW.c]}</span></h2>${tmrHTML(10)}
-  <div class="tplay">${S.teams.map((t,i)=>{const k=WW.out.indexOf(i);return `<button class="tp${k>=0?' out':''}" data-a="wwo" data-i="${i}" style="border-color:${t.c}">${t.i} ${esc(t.n)}${k>=0?` · ${k+1}. raus`:''}</button>`}).join('')}</div>
-  <div class="row"><button class="btn ghost" data-a="wwback">Andere Kategorie</button><span class="note">Tippe auf ein Team, wenn es rausfliegt.</span></div></div>`;
+  if(WD.cat<0)return `<div><h2 class="h gh">Wähle eine <span class="gold">Kategorie</span></h2><div class="cards" style="margin-top:22px">${WWC.map((c,i)=>{const r=Object.keys(wsOf(i).rev).length;return `<button class="cbtn" data-a="wwc" data-i="${i}"><span class="lab">Kategorie ${i+1}${r?` · ${r}/${c.w.length} aufgedeckt`:''}</span><div class="h">${esc(c.n)}</div></button>`}).join('')}</div></div>`;
+  const c=WWC[WD.cat],ws=wsOf(WD.cat);
+  return `<div style="display:grid;gap:16px;width:100%"><div class="wwtop"><h2 class="h" style="font-size:clamp(40px,4.4vw,76px)"><span class="bar">${esc(c.n)}</span></h2></div>
+  <div class="wwc" id="wwcount">${wCountHTML()}</div>
+  <div class="wgrid">${c.w.map((w,k)=>{const t=ws.rev[k];const tm=t>=0&&S.teams[t];return `<div class="wt${t>=0?' on':t===-1?' gone':''}" id="wt${k}" style="--tc:${tm?tm.c:'#444'}"><div class="in"><div class="f">${k+1}</div><div class="b">${tm?`<i>${tm.i}</i>`:''}${esc(wLabel(w))}</div></div></div>`}).join('')}</div>
+  <div class="wwin" id="wwin">${wWinText()}</div>
+  <div class="wfeed" id="wfeed">${wFeedHTML()}</div>
+  <div class="row" style="justify-content:center"><button class="btn ${WD.open?'ghost':'red'}" data-a="wwopen">${WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben'}</button><button class="btn ghost" data-a="wwall">Rest auflösen</button><button class="btn ghost" data-a="wwback">Andere Kategorie</button></div>
+  <div class="manual"><span class="note">Ohne Handy eintragen:</span><select id="wwteam">${S.teams.map((t,i)=>`<option value="${i}">${t.i} ${esc(t.n)}</option>`).join('')}</select><input id="wwword" placeholder="Begriff" aria-label="Begriff"><button class="btn ghost" data-a="wwman">Prüfen</button></div></div>`;
+}
+function wCountHTML(){const cnt=wCounts(WD.cat);return S.teams.map((t,i)=>`<span style="--tc:${t.c}">${t.i} ${cnt[i]}</span>`).join('')}
+function wFeedHTML(){return WD.feed.slice(0,6).map(f=>`<span style="border-color:${S.teams[f.t]?S.teams[f.t].c:'#555'}">${S.teams[f.t]?S.teams[f.t].i:''} ${esc(f.w)} ${f.ok===true?'✅':f.ok==='dup'?'↩︎ schon weg':'❌'}</span>`).join('')}
+function wWinText(){if(WD.cat<0)return '';const c=WWC[WD.cat],ws=wsOf(WD.cat);if(Object.keys(ws.rev).length<c.w.length)return '';const cnt=wCounts(WD.cat),mx=Math.max(...cnt);if(mx<=0)return 'Keiner hat getroffen';const w=cnt.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);return '🏆 '+w.map(i=>S.teams[i].i+' '+esc(S.teams[i].n)).join(' & ')+' gewinnt die Kategorie'}
+function wUpdate(k){const ws=wsOf(WD.cat),el=document.getElementById('wt'+k);if(el){const t=ws.rev[k],tm=t>=0&&S.teams[t];el.style.setProperty('--tc',tm?tm.c:'#444');el.querySelector('.b').innerHTML=(tm?`<i>${tm.i}</i>`:'')+esc(wLabel(WWC[WD.cat].w[k]));void el.offsetWidth;el.classList.add(t>=0?'on':'gone')}
+  const a=document.getElementById('wwcount');if(a)a.innerHTML=wCountHTML();const b=document.getElementById('wwin');if(b)b.innerHTML=wWinText();const f=document.getElementById('wfeed');if(f)f.innerHTML=wFeedHTML();
+  const h=document.querySelector('.hdr .sbar');if(h){const tmp=document.createElement('div');tmp.innerHTML=scorebar();const ns=tmp.querySelector('.sbar');if(ns)h.replaceWith(ns)}}
+function wGuess(t,word){
+  if(WD.cat<0||!WD.open||!S.teams||!S.teams[t])return 'closed';
+  word=String(word||'').slice(0,40).trim();if(!word)return false;
+  const c=WWC[WD.cat],ws=wsOf(WD.cat);let res=false,hit=-1;
+  c.w.forEach((e,k)=>{if(res===true)return;if(wMatch(word,e)){if(ws.rev[k]===undefined){res=true;hit=k}else if(res===false)res='dup'}});
+  if(res===true){ws.rev[hit]=t;addPt('wwm',t,1)}
+  WD.feed.unshift({t,w:res===true?wLabel(c.w[hit]):word,ok:res});WD.feed=WD.feed.slice(0,12);
+  wUpdate(hit);if(res===true&&hit>=0){}liveWrite();return res;
 }
 function points(g){
   if(g.fin)return `<div style="max-width:900px"><h2 class="h gh">Wer hat den <span class="gold">Schatz?</span></h2><div class="tplay" style="justify-content:flex-start;margin-top:22px">${S.teams.map((t,i)=>`<button class="tp${S.winner===i?'':''}" data-a="win" data-i="${i}" style="border-color:${t.c};${S.winner===i?'background:'+t.c:''}">${t.i} ${esc(t.n)}</button>`).join('')}</div>${S.winner!=null?`<div class="mom" style="margin-top:26px">🏆 ${S.teams[S.winner].i} ${esc(S.teams[S.winner].n)} gewinnt die End of Year Games 2026!</div>`:''}</div>`;
@@ -415,8 +481,17 @@ function previewStars(){
 }
 /* buzzer */
 let L={gid:null,round:0,open:false,locked:[],first:null};let LV=null;let hp=null,hostOK=false,conns=[],pp=null,pconn=null,connected=false;
-function stateMsg(){return {t:'state',gid:L.gid,round:L.round,open:L.open,locked:L.locked,first:L.first,names:S.teams?S.teams.map(t=>[t.n,t.i,t.c]):[]}}
-function liveWrite(){const m=stateMsg();conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})}
+function curGame(){if(V.v==='game')return G.find(x=>x.id===V.g);const i=nowIdx();return G[i]||null}
+function stateMsg(){
+  const g=curGame(),t=totals();let mode='cover';
+  if(V.v==='game'&&g&&ST[g.id]&&(g.id==='gtw'||g.id==='sis'))mode='buzz';
+  if(V.v==='game'&&g&&g.id==='wwm'&&ST.wwm&&WD.cat>=0)mode='words';
+  const gp=g&&S.scores[g.id]?S.scores[g.id]:[];
+  return {t:'state',mode,game:g?{id:g.id,n:g.n,e:g.e,d:g.d,live:V.v==='game'&&!!ST[g.id]}:null,gid:L.gid,round:L.round,open:L.open,locked:L.locked,first:L.first,
+    names:S.teams?S.teams.map(x=>[x.n,x.i,x.c]):[],stars:S.teams?t:[],gp,cat:WD.cat>=0?WWC[WD.cat].n:'',wopen:WD.open,wc:wCounts(WD.cat)};
+}
+let lwT=null;
+function liveWrite(){clearTimeout(lwT);lwT=setTimeout(()=>{const m=stateMsg();conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})},60)}
 function newRound(gid){L={gid,round:(L.round||0)+1,open:true,locked:[],first:null};liveWrite();refreshBuzz()}
 function closeBuzz(){if(L.open){L.open=false;L.first=null;liveWrite()}}
 function buzzIn(i){if(!S.teams||!S.teams[i]||!L.open||L.first!==null||L.locked.includes(i))return;L.first=i;if(audio&&!audio.paused)audio.pause();liveWrite();refreshBuzz()}
@@ -437,15 +512,31 @@ function vConnect(){
   <p class="note" style="margin-top:16px">Buzzer-Server: <b style="color:${hostOK?'#7fe0ad':'#ff8a94'}">${hostOK?'bereit':'verbindet …'}</b> · Link ohne Code: ${esc(location.href.split('#')[0])}#buzzer-1 bis #buzzer-5</p></div>`;
 }
 function drawQR(){if(typeof qrcode!=='function')return;const base=location.href.split('#')[0];S.teams.forEach((_,i)=>{const el=document.getElementById('qr'+i);if(el&&!el.childNodes.length){try{const q=qrcode(0,'M');q.addData(base+'#buzzer-'+(i+1));q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(x){el.textContent='#buzzer-'+(i+1)}}})}
-let ME={pressed:0};
-function vBuzzer(){
-  const ti=V.team,names=(LV&&LV.names&&LV.names.length?LV.names:S.teams?S.teams.map(t=>[t.n,t.i,t.c]):[]);
-  if(ti==null||!names[ti])return `<section class="phone"><h1 class="h" style="font-size:56px">End of Year <span class="red">Games</span></h1><p class="pst" style="color:var(--sage)">${names.length?'Welches Team seid ihr?':'Warte auf die Auslosung …'}</p><div style="display:grid;gap:10px;width:min(90vw,380px)">${names.map((n,i)=>`<a class="btn" style="text-decoration:none;background:${esc(n[2])};color:#fff" href="#buzzer-${i+1}">${esc(n[1])} ${esc(n[0])}</a>`).join('')}</div></section>`;
-  const [nm,ic,col]=names[ti];const lv=LV||{};const lk=(lv.locked||[]).includes(ti);
-  let st='',can=false;
-  if(!connected)st='Verbinde …';else if(!lv.open)st='Warte auf die nächste Runde';else if(lk)st='Gesperrt für diese Runde';else if(lv.first===ti)st='Ihr seid dran! Antwort sagen';else if(typeof lv.first==='number')st=(names[lv.first]?names[lv.first][1]+' '+names[lv.first][0]:'Ein Team')+' war schneller';else if(ME.pressed===lv.round)st='Gebuzzert …';else{st='Bereit';can=true}
-  return `<section class="phone"><div class="lab">End of Year Games 2026</div><div style="font-family:Anton;font-size:44px;text-transform:uppercase;color:${esc(col)};line-height:1">${esc(ic)} ${esc(nm)}</div><button class="bigbz" data-a="press" ${can?'':'disabled'}>Buzz</button><div class="pst" style="color:${lv.first===ti?'var(--gold)':'var(--cr)'}">${esc(st)}</div>${!connected?'<p class="note">Dauert es länger? Ins WLAN wechseln und die Seite neu laden.</p>':''}</section>`;
+let ME={pressed:0,res:[],inKey:'',err:''};
+function renderPhone(){
+  const a=document.getElementById('app');
+  if(!document.getElementById('ph'))a.innerHTML='<section class="phone2" id="ph"><div id="ph-top"></div><div class="ph-main" id="ph-main"></div><div class="ph-in" id="ph-in"></div><div class="ph-teams" id="ph-teams"></div></section>';
+  const lv=LV||{},names=lv.names||[],ti=V.team,me=ti!=null&&names[ti]?names[ti]:null;
+  const top=document.getElementById('ph-top'),main=document.getElementById('ph-main'),inp=document.getElementById('ph-in'),tm=document.getElementById('ph-teams');
+  top.innerHTML=me?`<div class="lab">End of Year Games 2026</div><div style="font-family:Anton;font-size:40px;text-transform:uppercase;color:${esc(me[2])};line-height:1.05">${esc(me[1])} ${esc(me[0])}</div>`:`<h1 class="h" style="font-size:44px">End of Year <span class="red">Games</span></h1>`;
+  let key='',mhtml='';
+  if(!connected){mhtml=`<p class="pst">Verbinde …</p><p class="note">Seid ihr im WLAN? Sonst Seite neu laden.${ME.err?'<br>('+esc(ME.err)+')':''}</p>`}
+  else if(!names.length){mhtml=`<p class="pst" style="color:var(--sage)">Warte auf die Auslosung …</p>`}
+  else if(!me){mhtml=`<p class="pst" style="color:var(--sage)">Welches Team seid ihr?</p><div style="display:grid;gap:10px;width:min(90vw,380px)">${names.map((n,i)=>`<a class="btn" style="text-decoration:none;background:${esc(n[2])};color:#fff" href="#buzzer-${i+1}">${esc(n[1])} ${esc(n[0])}</a>`).join('')}</div>`}
+  else if(lv.mode==='buzz'){
+    const lk=(lv.locked||[]).includes(ti);let st='',can=false;
+    if(!lv.open)st='Warte auf die nächste Runde';else if(lk)st='Gesperrt für diese Runde';else if(lv.first===ti)st='Ihr seid dran! Antwort sagen';else if(typeof lv.first==='number')st=(names[lv.first]?names[lv.first][1]+' '+names[lv.first][0]:'Ein Team')+' war schneller';else if(ME.pressed===lv.round)st='Gebuzzert …';else{st='Bereit';can=true}
+    mhtml=`<div class="lab">${esc(lv.game?lv.game.e+' '+lv.game.n:'')}</div><button class="bigbz" data-a="press" ${can?'':'disabled'}>Buzz</button><div class="pst" style="color:${lv.first===ti?'var(--gold)':'var(--cr)'}">${esc(st)}</div>`}
+  else if(lv.mode==='words'){
+    key='words:'+lv.cat;const mine=(lv.wc||[])[ti]||0;
+    mhtml=`<div class="lab">${esc(lv.game?lv.game.e+' '+lv.game.n:'')}</div><div style="font-family:Anton;font-size:34px;text-transform:uppercase">${esc(lv.cat)}</div><div class="pst" style="min-height:0;color:var(--gold)">${mine} Kachel${mine===1?'':'n'}</div>${lv.wopen?'':'<p class="note">Eingaben sind gerade gestoppt.</p>'}<div class="ph-res">${ME.res.slice(0,5).map(r=>`<div>${r.ok===true?'✅':r.ok==='dup'?'↩︎':r.ok==='closed'?'⏸':'❌'} ${esc(r.w)}${r.ok==='dup'?' – schon vergeben':r.ok==='closed'?' – gestoppt':''}</div>`).join('')}</div>`}
+  else{const g=lv.game;mhtml=g?`<div class="ph-cov" style="display:grid;gap:10px;justify-items:center"><div class="lab">${g.live?'Läuft gerade':'Als Nächstes'} · ${esc(g.d)}</div><div class="em">${esc(g.e)}</div><h2 class="h"><span class="bar">${esc(g.n)}</span></h2><p class="note">${g.live?'Schaut auf den Fernseher.':'Gleich geht’s los.'}</p></div>`:`<p class="pst">🏆 Fertig!</p>`}
+  main.innerHTML=mhtml;
+  if(key!==ME.inKey){ME.inKey=key;inp.innerHTML=key?`<form id="wform" autocomplete="off"><input id="wword" placeholder="Begriff eingeben" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button>Senden</button></form>`:''}
+  const st=lv.stars||[];const order=names.map((_,i)=>i).sort((x,y)=>(st[y]||0)-(st[x]||0));
+  tm.innerHTML=connected&&names.length?`<div class="lab" style="text-align:left">Tabelle</div>`+order.map(i=>`<div class="${i===ti?'me':''}" style="color:${esc(names[i][2])}"><span>${esc(names[i][1])}</span><span>${esc(names[i][0])}</span><b>${st[i]||0} ⭐</b></div>`).join(''):'';
 }
+document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const i=document.getElementById('wword');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;try{pconn.send({t:'guess',team:V.team,word:w.slice(0,40)})}catch(x){};ME.res.unshift({w,ok:'…'});ME.res=ME.res.slice(0,8);i.value='';i.focus();renderPhone()});
 /* analytics */
 function vAna(){
   const dg=doneGames(),t=totals(),rk=ranks(t),c=cum();
@@ -499,10 +590,13 @@ function render(){
   if(!S.teams&&!['cover','teams','buzzer'].includes(V.v))V.v='cover';
   document.body.classList.toggle('ingame',V.v==='game');
   if(V.v!=='buzzer'&&!(V.v==='game'&&ST[V.g]&&(V.g==='gtw'||V.g==='sis')))closeBuzz();
-  a.innerHTML=V.v==='buzzer'?vBuzzer():V.v==='cover'?vCover():V.v==='teams'?vTeams():V.v==='game'?vGame():V.v==='ana'?vAna():V.v==='connect'?vConnect():vDash();
+  document.body.classList.toggle('phonev',V.v==='buzzer');
+  if(V.v==='buzzer'){document.getElementById('lights').style.display='none';renderPhone();return}
+  if(document.getElementById('ph'))a.innerHTML='';
+  a.innerHTML=V.v==='cover'?vCover():V.v==='teams'?vTeams():V.v==='game'?vGame():V.v==='ana'?vAna():V.v==='connect'?vConnect():vDash();
   document.getElementById('lights').style.display=V.v==='buzzer'?'none':'';
   if(V.v==='connect')drawQR();
-  previewStars();
+  previewStars();liveWrite();
   const f=document.getElementById('sfile');if(f)f.onchange=()=>{SG.files=[...f.files];SG.cur=-1;render()};
 }
 function go(v,extra){Object.assign(V,{v},extra||{});window.scrollTo(0,0);render()}
@@ -510,9 +604,9 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
   if(a==='home')go('dash');else if(a==='tab')go(d.t);else if(a==='cover')go('cover');else if(a==='teams')go('teams');
   else if(a==='draw'){if(S.teams&&doneGames().length&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich? Punkte gehen verloren – nochmal tippen';return}draw()}
-  else if(a==='game'){tStop();ST={};go('game',{g:d.g})}
+  else if(a==='game'){tStop();ST={};WD={cat:-1,open:false,feed:[]};go('game',{g:d.g})}
   else if(a==='jump'){const el=document.getElementById(d.s);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  else if(a==='gstart'){ST[V.g]=1;if(V.g==='gtw'){RB.i=0;RB.sol=false;newRound('gtw')}rePlay()}
+  else if(a==='gstart'){ST[V.g]=1;liveWrite();if(V.g==='gtw'){RB.i=0;RB.sol=false;newRound('gtw')}rePlay()}
   else if(a==='tstart'){const g=G.find(x=>x.id===V.g);tStart(+d.s,g&&g.id==='qs'?10:0)}
   else if(a==='tstop')tStop();
   else if(a==='tpause')tPause();
@@ -527,9 +621,11 @@ document.addEventListener('click',e=>{
   else if(a==='splay'){const f=SG.files[+d.i];if(!f)return;if(audio)audio.pause();audio=new Audio(URL.createObjectURL(f));audio.play().catch(()=>{});SG.cur=+d.i;SG.rev=-1;newRound('sis');rePlay()}
   else if(a==='spause'){if(audio){audio.paused?audio.play().catch(()=>{}):audio.pause()}}
   else if(a==='srev'){SG.rev=SG.cur;rePlay()}
-  else if(a==='wwc'){WW={c:+d.i,out:[]};rePlay()}
-  else if(a==='wwo'){const i=+d.i,k=WW.out.indexOf(i);k>=0?WW.out.splice(k,1):WW.out.push(i);rePlay()}
-  else if(a==='wwback'){WW.c=-1;tStop();rePlay()}
+  else if(a==='wwc'){WD={cat:+d.i,open:false,feed:[]};rePlay();liveWrite()}
+  else if(a==='wwback'){WD={cat:-1,open:false,feed:[]};rePlay();liveWrite()}
+  else if(a==='wwopen'){WD.open=!WD.open;b.textContent=WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben';b.className='btn '+(WD.open?'ghost':'red');liveWrite()}
+  else if(a==='wwall'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich auflösen?';return}const ws=wsOf(WD.cat);WWC[WD.cat].w.forEach((_,k)=>{if(ws.rev[k]===undefined){ws.rev[k]=-1;wUpdate(k)}});WD.open=false;save();rePlay()}
+  else if(a==='wwman'){const t=+document.getElementById('wwteam').value,i=document.getElementById('wwword');const o=WD.open;WD.open=true;wGuess(t,i.value);WD.open=o;i.value='';i.focus()}
   else if(a==='psave'){const p=[...document.querySelectorAll('[data-pin]')].map(x=>x.value===''?0:+x.value);S.scores[V.g]=p;S.done[V.g]=true;save();render()}
   else if(a==='preset'){delete S.scores[V.g];delete S.done[V.g];save();render()}
   else if(a==='win'){S.winner=+d.i;save();render()}
@@ -556,7 +652,8 @@ function hostStart(){
     c.on('open',()=>{conns.push(c);try{c.send(stateMsg())}catch(e){};refreshBuzz()});
     c.on('data',d=>{if(!d||typeof d!=='object')return;if(typeof d.team==='number'&&d.team>=0&&d.team<5)c.team=d.team;
       if(d.t==='hello'){try{c.send(stateMsg())}catch(e){};refreshBuzz()}
-      else if(d.t==='buzz'&&d.round===L.round)buzzIn(d.team)});
+      else if(d.t==='buzz'&&d.round===L.round)buzzIn(d.team)
+      else if(d.t==='guess'&&typeof d.team==='number'){const now=Date.now();if(c.lastG&&now-c.lastG<600){try{c.send({t:'res',word:String(d.word||''),ok:'slow'})}catch(e){};return}c.lastG=now;const r=wGuess(d.team,d.word);try{c.send({t:'res',word:String(d.word||'').slice(0,40),ok:r})}catch(e){}}});
     c.on('close',()=>{conns=conns.filter(x=>x!==c);refreshBuzz()});
     c.on('error',()=>{conns=conns.filter(x=>x!==c);refreshBuzz()});
   });
@@ -570,12 +667,12 @@ function phoneStart(){
   connected=false;pp=new Peer(POPT);
   clearTimeout(pTimer);pTimer=setTimeout(()=>{if(!connected)phoneStart()},9000);
   pp.on('open',()=>{pconn=pp.connect(HOST,{reliable:true});
-    pconn.on('open',()=>{connected=true;clearTimeout(pTimer);try{pconn.send({t:'hello',team:V.team})}catch(e){};render()});
-    pconn.on('data',d=>{if(d&&d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;render()}});
+    pconn.on('open',()=>{connected=true;ME.err='';clearTimeout(pTimer);try{pconn.send({t:'hello',team:V.team})}catch(e){};render()});
+    pconn.on('data',d=>{if(!d)return;if(d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;renderPhone()}else if(d.t==='res'){const k=ME.res.findIndex(r=>r.ok==='…');const it={w:d.word,ok:d.ok==='slow'?false:d.ok};if(k>=0)ME.res[k]=it;else ME.res.unshift(it);if(d.ok===true)try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){};renderPhone()}});
     pconn.on('close',()=>{connected=false;render();setTimeout(phoneStart,2000)});
     pconn.on('error',()=>{connected=false;render()});
   });
-  pp.on('error',()=>{connected=false;render();clearTimeout(pTimer);pTimer=setTimeout(phoneStart,3000)});
+  pp.on('error',e=>{connected=false;ME.err=e&&e.type||'';render();clearTimeout(pTimer);pTimer=setTimeout(phoneStart,3000)});
 }
 if(V.v==='buzzer')phoneStart();else hostStart();
 }
