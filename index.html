@@ -36,16 +36,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 /* cover */
 .cover{min-height:calc(100vh - 130px);display:grid;align-content:center;gap:28px;position:relative;z-index:2}
-.host{position:fixed;bottom:0;height:min(78vh,860px);max-width:26vw;object-fit:contain;object-position:bottom;z-index:1;pointer-events:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7)) contrast(1.05);-webkit-mask-image:linear-gradient(to top,transparent 0,#000 18%);mask-image:linear-gradient(to top,transparent 0,#000 18%);animation:hostIn 1.2s cubic-bezier(.2,.8,.2,1) both}
-.host.l{left:0;object-position:bottom left;rotate:4deg;transform-origin:bottom left}
-.host.r{right:0;object-position:bottom right;rotate:-4deg;transform-origin:bottom right}
-.host.flip{transform:scaleX(-1)}
-body:has(.host) .cover{max-width:min(1100px,52vw);margin:0 auto;text-align:center;justify-items:center}
-body:has(.host) .cover .h{font-size:clamp(60px,8.4vw,170px)}
-body:has(.host) .cover .meta{flex-direction:column;align-items:center;justify-content:center}
-body:has(.host) .cover .foot{justify-content:center;gap:30px;flex-wrap:wrap}
-body:has(.host) .cover .rule{width:100%}
-body:has(.host) .cover .tt{font-size:clamp(30px,3.4vw,64px);white-space:nowrap}
+.hwrap{position:relative}
+.hosts{position:absolute;right:0;bottom:-28px;height:min(calc(100% + 90px),23vw);display:flex;align-items:flex-end;gap:0;pointer-events:none;z-index:1}
+.host{height:100%;width:auto;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 9%);mask-image:linear-gradient(to top,transparent 0,#000 9%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.65)) contrast(1.05);animation:hostIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+.host.l{margin-right:-4%;rotate:3deg;transform-origin:bottom center}
+.host.r{rotate:-3deg;transform-origin:bottom center;animation-delay:.15s}
+.cover .rule{position:relative;z-index:2}
 @keyframes hostIn{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
 .qsign{width:min(320px,30vw);justify-self:center;border-radius:12px;background:#fff;padding:10px}
 .qlsol{display:grid;justify-items:center;gap:18px}.qlsol img{max-height:30vh;max-width:70vw;border-radius:18px;border:4px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.6);animation:hostIn .8s both}
@@ -485,7 +481,7 @@ function scorebar(){
   return `<div class="sbar"><button class="logo" data-a="home" aria-label="Zum Dashboard">End of Year<b>Games 2026</b></button>${S.teams.map((tm,i)=>`<div class="st${rk[i]===1&&t[i]>0?' lead':''}" style="--tc:${tm.c}"><span class="rk">#${rk[i]}</span><div class="ic">${tm.i}</div><div class="nm">${esc(tm.n)}</div><div class="pl">${tm.p.map(esc).join(' & ')}${last&&last[i]?` <span class="dl">+${last[i]}</span>`:''}</div><div class="pts">${t[i]}<small>Punkte</small></div></div>`).join('')}</div>
   <div class="tabs"><button class="tab" data-a="tab" data-t="dash" aria-current="${V.v==='dash'}">Dashboard</button><button class="tab" data-a="tab" data-t="ana" aria-current="${V.v==='ana'}">Analytics</button><button class="tab" data-a="tab" data-t="connect" aria-current="${V.v==='connect'}">📱 Handys ${phoneCount()}/5</button><span class="sp"></span>${S.mode==='live'?'<span class="mode live">● Live</span><button class="tab" data-a="golend">■ Spiel beenden</button>':'<span class="mode test">Testmodus</span><button class="tab" data-a="golive" style="border-color:var(--red)">▶ Spiel offiziell starten</button>'}<button class="tab" data-a="cover">Deckblatt</button><button class="tab" data-a="teams">Teams</button></div>`;
 }
-function vCover(){return `<img class="host l" src="img/host-l.png" alt=""><img class="host r" src="img/host-r.png" alt=""><section class="cover"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span></div></section>`}
+function vCover(){return `<section class="cover"><div class="hwrap"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><div class="hosts"><img class="host l" src="img/host-l.png?v=2" alt="Timo"><img class="host r" src="img/host-r.png?v=2" alt="Tim"></div></div><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span><span style="opacity:.35">Stand 12.12. · v14</span></div></section>`}
 let drawing=false;
 function vTeams(){
   const t=S.teams;
