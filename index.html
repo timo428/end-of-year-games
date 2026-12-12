@@ -179,7 +179,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .bzt .b{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .bzt .b button{border:0;border-radius:10px;min-height:44px;font:900 18px Montserrat;color:#fff}
 .bx{background:#c62835}.bp{background:#16874f}
-.bzt .mn{background:none;border:0;color:var(--sage);font:700 12px Montserrat;min-height:28px}
+.bzt .mn{background:none;border:1px solid var(--line);border-radius:8px;color:var(--sage);font:800 13px Montserrat;min-height:30px;min-width:40px}
+.bzt .kor{display:flex;align-items:center;justify-content:center;gap:8px;font:700 10px Montserrat;color:var(--sage);text-transform:uppercase;letter-spacing:.1em}
+.bzdec{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.bzdec .btn{font-size:22px;padding:18px 30px;color:#fff;border:0}.bzdec .ok{background:#16874f}.bzdec .no{background:#c62835}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#555;margin-right:4px;vertical-align:1px}.dot.on{background:#3ddc84}
 .qrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .qrc{border-radius:20px;background:rgba(10,14,20,.75);border:2px solid var(--line);padding:18px;display:grid;gap:10px;justify-items:center;text-align:center}
@@ -481,7 +483,7 @@ function scorebar(){
   return `<div class="sbar"><button class="logo" data-a="home" aria-label="Zum Dashboard">End of Year<b>Games 2026</b></button>${S.teams.map((tm,i)=>`<div class="st${rk[i]===1&&t[i]>0?' lead':''}" style="--tc:${tm.c}"><span class="rk">#${rk[i]}</span><div class="ic">${tm.i}</div><div class="nm">${esc(tm.n)}</div><div class="pl">${tm.p.map(esc).join(' & ')}${last&&last[i]?` <span class="dl">+${last[i]}</span>`:''}</div><div class="pts">${t[i]}<small>Punkte</small></div></div>`).join('')}</div>
   <div class="tabs"><button class="tab" data-a="tab" data-t="dash" aria-current="${V.v==='dash'}">Dashboard</button><button class="tab" data-a="tab" data-t="ana" aria-current="${V.v==='ana'}">Analytics</button><button class="tab" data-a="tab" data-t="connect" aria-current="${V.v==='connect'}">📱 Handys ${phoneCount()}/5</button><span class="sp"></span>${S.mode==='live'?'<span class="mode live">● Live</span><button class="tab" data-a="golend">■ Spiel beenden</button>':'<span class="mode test">Testmodus</span><button class="tab" data-a="golive" style="border-color:var(--red)">▶ Spiel offiziell starten</button>'}<button class="tab" data-a="cover">Deckblatt</button><button class="tab" data-a="teams">Teams</button></div>`;
 }
-function vCover(){return `<section class="cover"><div class="hwrap"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><div class="hosts"><img class="host l" src="img/host-l.png?v=2" alt="Timo"><img class="host r" src="img/host-r.png?v=2" alt="Tim"></div></div><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span><span style="opacity:.35">Stand 12.12. · v14</span></div></section>`}
+function vCover(){return `<section class="cover"><div class="hwrap"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><div class="hosts"><img class="host l" src="img/host-l.png?v=2" alt="Timo"><img class="host r" src="img/host-r.png?v=2" alt="Tim"></div></div><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span><span style="opacity:.35">Stand 12.12. · v15</span></div></section>`}
 let drawing=false;
 function vTeams(){
   const t=S.teams;
@@ -828,9 +830,9 @@ function phoneCount(){return S.teams?S.teams.filter((_,i)=>phonesOf(i)>0).length
 function buzzPanel(gid){if(L.gid!==gid||!L.open)newRound(gid);return `<div class="bzp" id="bzp">${buzzInner(gid)}</div>`}
 function buzzInner(gid){
   if(!S.teams)return '';const f=L.first!==null?S.teams[L.first]:null,sc=S.scores[gid]||[];
-  return `<div class="bzhead" style="color:${f?f.c:'var(--sage)'}">${f?'🔔 '+f.i+' '+esc(f.n)+' ist dran!':L.open?'Buzzer sind scharf':'Buzzer sind zu'}</div>
-  <div class="bzrow">${S.teams.map((t,i)=>{const lk=L.locked.includes(i);return `<div class="bzt${L.first===i?' first':''}${lk?' lock':''}" style="border-color:${t.c}"><div class="n">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${lk?'gesperrt':phonesOf(i)?'Handy da':'kein Handy'}</div><div class="p">${sc[i]||0}</div><div class="b"><button class="bx" data-a="bzlock" data-i="${i}" aria-label="${esc(t.n)} sperren">✕</button><button class="bp" data-a="bzplus" data-i="${i}" aria-label="Punkt für ${esc(t.n)}">+${bzVal()}</button></div><button class="mn" data-a="bzminus" data-i="${i}">−1 korrigieren</button></div>`}).join('')}</div>
-  <div class="row" style="justify-content:center"><button class="btn ghost" data-a="bzround">Neue Runde · alle frei</button><span class="note">Rot = Team für diese Runde sperren · Grün = Punkt · Tasten 1–5 buzzern zum Testen</span></div>`;
+  return `<div class="bzhead" style="color:${f?f.c:'var(--sage)'}">${f?'🔔 '+f.i+' '+esc(f.n)+' ist dran!':L.open?'Buzzer sind scharf':'Buzzer sind zu'}</div>${f?`<div class="bzdec"><button class="btn ok" data-a="bzright">✓ Richtig · +${bzVal()} Punkt</button><button class="btn no" data-a="bzwrong">✗ Falsch · Team sperren</button></div>`:L.last?`<div class="note" style="text-align:center">${esc(L.last)}</div>`:''}
+  <div class="bzrow">${S.teams.map((t,i)=>{const lk=L.locked.includes(i);return `<div class="bzt${L.first===i?' first':''}${lk?' lock':''}" style="border-color:${t.c}"><div class="n">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${lk?'gesperrt':phonesOf(i)?'Handy da':'kein Handy'}</div><div class="p">${sc[i]||0}</div><div class="kor"><button class="mn" data-a="bzminus" data-i="${i}">−1</button><span>Korrektur</span><button class="mn" data-a="bzplus" data-i="${i}">+1</button></div></div>`}).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-a="bzround">Neue Runde · alle frei</button><span class="note">Punkte gibt’s erst nach „Richtig“ · Tasten 1–5 buzzern zum Testen</span></div>`;
 }
 function refreshBuzz(){const e=document.getElementById('bzp');if(e)e.innerHTML=buzzInner(L.gid);const h=document.querySelector('[data-t=connect]');if(h)h.textContent='📱 Handys '+phoneCount()+'/5';if(V.v==='connect')render()}
 function addPt(gid,i,d){if(!gid)return;const n=N(),old=S.scores[gid]||[];S.scores[gid]=new Array(n).fill(0).map((_,k)=>+old[k]||0);S.scores[gid][i]=Math.max(0,S.scores[gid][i]+d);save();ptsSync()}
@@ -977,7 +979,9 @@ document.addEventListener('click',e=>{
   else if(a==='tstop')tStop();
   else if(a==='tpause')tPause();
   else if(a==='bzlock'){const i=+d.i;if(!L.locked.includes(i))L.locked.push(i);if(L.first===i)L.first=null;liveWrite();refreshBuzz()}
-  else if(a==='bzplus'){addPt(L.gid,+d.i,bzVal());refreshBuzz()}
+  else if(a==='bzplus'){addPt(L.gid,+d.i,1);refreshBuzz()}
+  else if(a==='bzright'){if(L.first===null)return;const i=L.first,t=S.teams[i];addPt(L.gid,i,bzVal());newRound(L.gid);L.last='✓ '+t.i+' '+t.n+' hatte recht · +'+bzVal();liveWrite();refreshBuzz();if(L.gid==='qt')rePlay()}
+  else if(a==='bzwrong'){if(L.first===null)return;const i=L.first,t=S.teams[i];if(!L.locked.includes(i))L.locked.push(i);L.first=null;L.last='✗ '+t.i+' '+t.n+' lag falsch · gesperrt, die anderen dürfen buzzern';liveWrite();refreshBuzz()}
   else if(a==='bzminus'){addPt(L.gid,+d.i,-1);refreshBuzz()}
   else if(a==='bzround'){newRound(L.gid);if(L.gid==='qt')rePlay()}
   else if(a==='press'){if(connected&&LV&&LV.open&&V.team!=null){ME.pressed=LV.round;try{upSend({t:'buzz',team:V.team,round:LV.round})}catch(e){};try{navigator.vibrate&&navigator.vibrate(80)}catch(e){};render()}}
