@@ -273,6 +273,25 @@ body.phonev #app{padding:14px 14px 24px}
 .thr.next{border-color:var(--gold)}.thr.next .c{color:var(--gold)}
 .qtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .hint{font-family:Anton;font-size:clamp(30px,3.4vw,54px);text-transform:uppercase;text-align:center}
+.qq{font-weight:800;font-size:clamp(24px,2.6vw,44px);line-height:1.25;max-width:1200px;text-wrap:balance}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.qst{font-weight:800;font-size:16px;padding:8px 14px;border-radius:99px;border:2px solid var(--tc);background:rgba(10,14,20,.8);color:var(--sage)}
+.qst.in{background:var(--tc);color:#fff}.qst.sk{color:var(--gold)}
+.qans{font-family:Anton;text-transform:uppercase;font-size:clamp(30px,3.4vw,58px);color:#7fe0ad;text-wrap:balance}.qans small{display:block;font:700 16px Montserrat;text-transform:none;color:var(--sage)}
+.qres{display:grid;gap:8px;width:min(1100px,100%)}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(10,14,20,.8);border:2px solid var(--tc);text-align:left;animation:pop .5s both}
+.qr.ok{background:rgba(31,164,99,.22);border-color:#3ddc84}.qr.no{opacity:.55}
+.qr .tn{font-family:Anton;text-transform:uppercase;font-size:22px;color:var(--tc)}.qr .aw{font-weight:800;font-size:20px}.qr .aw small{color:var(--sage);font-weight:700}
+.qr .pt{font-family:Anton;font-size:28px;color:var(--gold)}
+.hints{display:grid;gap:8px;width:min(1100px,100%)}
+.hc{border-radius:14px;padding:10px 16px;background:rgba(10,14,20,.6);border:1px solid var(--line);text-align:left;opacity:.6}
+.hc p{margin:4px 0 0;font-weight:700;font-size:16px}
+.hc.cur{opacity:1;border:2px solid var(--gold);background:rgba(245,196,81,.08)}.hc.cur p{font-size:clamp(20px,2vw,30px);line-height:1.3}
+.kwrap{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.kwrap figure{margin:0;display:grid;gap:6px}.kwrap figcaption{font:800 13px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kimg{height:clamp(240px,40vh,460px);width:auto;border-radius:14px;border:4px solid #000;box-shadow:0 20px 50px rgba(0,0,0,.6)}.kimg.big{height:clamp(300px,52vh,600px)}
+.rng{align-items:center}.rng input{min-width:0}.rng span{font-family:Anton;font-size:24px}
+@media(max-width:800px){.qr{grid-template-columns:1fr}}
 @media(max-width:800px){.qrow{grid-template-columns:1fr 1fr}.qrow .qpts{grid-column:1/-1}.thr{grid-template-columns:40px 40px 1fr}.thr .c{grid-column:1/-1;text-align:left}.dl2{grid-template-columns:50px 1fr}}
 @media(max-width:800px){.smr{grid-template-columns:1fr 1fr;}.smr .tn{grid-column:1/-1}}
 @media(max-width:800px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -294,7 +313,7 @@ const TD=[{n:'Rentiere',i:'🦌',c:'#E5323F'},{n:'Schneemänner',i:'⛄',c:'#4FA
 const G=[
  {id:'gtw',n:'Guess the Word',e:'🧩',k:'brain',t:'12:30',d:'12:30–13:00',m:1,c:1,r:[['🖼️','Auf dem TV erscheint ein Bilderrätsel aus Bildern und Silben.'],['✍️','Alle Teams schreiben gleichzeitig ihre Lösung auf.'],['⏱️','30 Sekunden pro Rätsel, dann Stifte runter.'],['✅','1 Punkt pro richtiger Lösung.'],['⚖️','Gleichstand: Backup-Rätsel – wer zuerst richtig ruft, gewinnt.']]},
  {id:'qs',n:'Quiet Shooter',e:'🎯',k:'act',t:'13:00',d:'13:00–13:45',m:1,c:1,r:[['🔀','5 Runden: Jedes Team stellt einmal den Schützen – Reihenfolge und Schütze werden ausgelost.'],['🙈','Der Schütze hat die Augen verbunden und 8 Schuss in der Nerfgun.'],['🤫','Aus jedem der anderen 4 Teams bewegt sich eine Person leise im Raum.'],['🎯','Als Erste:r getroffen = 0 Punkte, als Zweite:r = 1, als Dritte:r = 2, Last Man Standing = 3.'],['➖','Schafft der Schütze keine 3 Treffer: −1 Punkt für sein Team pro fehlendem Treffer.'],['🥽','Schutzbrille auf, Gläser weg, nicht verstecken.']]},
- {id:'qt',n:'Quiz Time',e:'❓',k:'brain',t:'14:00',d:'14:00–15:00',m:1,c:1,r:[['🧩','4 Mini-Spiele, die Punkte aller vier werden zusammengezählt.'],['🔔','Wer die Antwort weiß, buzzert. Falsch = für diese Frage gesperrt.'],['🅰️','Die sehr sehr leichten Fünf, Schätzen mit Spanne, Kinderfoto-Quiz: 1 Punkt pro richtiger Antwort.'],['🪜','Hinweisleiter: Richtig nach Hinweis 1 = 5 Punkte, nach Hinweis 2 = 4 … nach Hinweis 5 = 1.']]},
+ {id:'qt',n:'Quiz Time',e:'❓',k:'brain',t:'14:00',d:'14:00–15:00',m:1,c:1,r:[['🧩','4 Mini-Spiele in zufälliger Reihenfolge – alle Punkte zählen zusammen.'],['✍️','Die leichten Zehn: Jedes Team tippt seine Antwort, jede richtige = 1 Punkt.'],['🪜','Hinweisleiter: Antwort einloggen oder nächsten Hinweis abwarten. Richtig nach Hinweis 1 = 5 Punkte … nach Hinweis 5 = 1.'],['📏','Schätzen mit Spanne: Von–bis tippen. Die engste Spanne, in der die Lösung liegt, holt 1 Punkt.'],['👶','Kinderfoto-Quiz: Buzzern. Richtig = 1 Punkt, falsch = für dieses Foto gesperrt.']]},
  {id:'gtd',n:'Guess the Drawing',e:'✏️',k:'act',t:'15:00',d:'15:00–15:30',m:1,c:1,r:[['🔁','3 Runden: Jede:r zeichnet einmal, in Runde 3 entscheidet das Los, wer nochmal malt.'],['🎧','Die Rater:innen gehen raus, Kopfhörer auf.'],['✏️','Die Zeichner:innen malen 9 Begriffe in 90 Sekunden ins 3×3-Raster.'],['🚫','Keine Buchstaben, keine Zahlen.'],['🔍','Die Rater:innen schreiben in 60 Sekunden alle Begriffe auf.'],['✅','1 Punkt pro erratenem Begriff – max. 9 pro Runde.']]},
  {id:'sis',n:'Der Song im Song',e:'🎵',k:'brain',t:'16:30',d:'16:30–17:00',m:1,c:1,r:[['🎵','15 Song-Ausschnitte laufen.'],['🔔','Wer zuerst buzzert, darf antworten – 5 Sekunden Zeit.'],['🎤','Interpret 1 Punkt, Titel 1 Punkt.'],['❌','Falsch = Team für diesen Song gesperrt, der Song läuft weiter.'],['⏱️','30 Sekunden kein Buzzer = Auflösung.']]},
  {id:'wwm',n:'Wer weiß mehr?',e:'🗣️',k:'brain',t:'17:00',d:'17:00–17:30',m:1,c:1,r:[['📂','Eine Kategorie, 30 verdeckte Begriffe auf dem Fernseher.'],['📱','Jedes Team schickt per Handy Begriffe – so viele es will.'],['🔄','Treffer: Die Kachel dreht sich um und färbt sich in eurer Teamfarbe.'],['⚡','Wer einen Begriff zuerst schickt, bekommt die Kachel.'],['🏆','Wer am Ende einer Kategorie die meisten Kacheln hat, gewinnt die Runde: 1 Punkt.']]},
@@ -332,18 +351,70 @@ const R=[
 function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let RBO=null,WP=null;
 const RQ={p:'den Spieler?',s:'die Stadt?',e:'was auf den Tisch kommt?'};
-const QTM=[['A','Die sehr sehr leichten Fünf','5 Fragen · 20 Sek.'],['B','Hinweisleiter','4 Begriffe · 5 Hinweise'],['C','Schätzen mit Spanne','6 Fragen · 45 Sek.'],['D','Kinderfoto-Quiz','10 Fotos · 15 Sek.']];
 const WWC=[
- {n:'Mondfinsternis – Kollegah',w:['Mondfinsternis','Business','Kette','Club','Toilette','Blick','Album','Mutter','Villa','zerbersten','Rippen','Cornflakes','Rapper','Städte','City','Uzi','Gun','Gang','Jeep','Rotlicht','Kugeln','Luft','Hood','Magazin','Gucci','Jacket','Muskeln','Steroide','Bodybuilder','Punches']},
- {n:'Länder Europas',w:['Deutschland','Frankreich','Italien','Spanien','Portugal','Niederlande|Holland','Belgien','Luxemburg','Österreich','Schweiz','Polen','Tschechien|Tschechische Republik','Dänemark','Schweden','Norwegen','Finnland','Island','Irland','Großbritannien|England|UK|Vereinigtes Königreich','Griechenland','Kroatien','Ungarn','Rumänien','Bulgarien','Slowakei','Slowenien','Serbien','Albanien','Ukraine','Estland']},
- {n:'Hamburger Stadtteile',w:['Eimsbüttel','Altona','St. Pauli|Sankt Pauli','Ottensen','Winterhude','Eppendorf','Barmbek','Wandsbek','Harburg','Bergedorf','Blankenese','Sternschanze|Schanze','Hoheluft','Uhlenhorst','Rotherbaum','Harvestehude','HafenCity','Hammerbrook','St. Georg|Sankt Georg','Wilhelmsburg','Veddel','Billstedt','Horn','Hamm','Rahlstedt','Volksdorf','Niendorf','Lokstedt','Bahrenfeld','Othmarschen']},
- {n:'Automarken',w:['Volkswagen|VW','BMW','Mercedes|Mercedes-Benz|Benz','Audi','Porsche','Opel','Ford','Toyota','Honda','Nissan','Mazda','Hyundai','Kia','Tesla','Volvo','Skoda','Seat','Renault','Peugeot','Citroën|Citroen','Fiat','Ferrari','Lamborghini','Maserati','Bugatti','Bentley','Rolls-Royce|Rolls Royce','Jaguar','Mini','Dacia']},
- {n:'Bundesliga-Vereine',w:['Bayern München|Bayern|FC Bayern','Borussia Dortmund|Dortmund|BVB','Schalke 04|Schalke','Hamburger SV|HSV','Werder Bremen|Werder|Bremen','VfB Stuttgart|Stuttgart','Mönchengladbach|Gladbach|Borussia Mönchengladbach','Bayer Leverkusen|Leverkusen','Eintracht Frankfurt|Frankfurt','1. FC Köln|Köln|FC Köln','Hertha BSC|Hertha','VfL Wolfsburg|Wolfsburg','SC Freiburg|Freiburg','Mainz 05|Mainz','TSG Hoffenheim|Hoffenheim','FC Augsburg|Augsburg','Union Berlin|Union','RB Leipzig|Leipzig','FC St. Pauli|St. Pauli|Sankt Pauli','Hannover 96|Hannover','1. FC Kaiserslautern|Kaiserslautern|Lautern','VfL Bochum|Bochum','1. FC Nürnberg|Nürnberg','Fortuna Düsseldorf|Düsseldorf|Fortuna','Arminia Bielefeld|Bielefeld','Holstein Kiel|Kiel','1. FC Heidenheim|Heidenheim','Darmstadt 98|Darmstadt','Karlsruher SC|KSC|Karlsruhe','Eintracht Braunschweig|Braunschweig']}
+ {n:'Mitglieder des Bundeskabinetts',s:'Alle 18 · Stand Dezember 2026 · Personen, nicht Ministerien',w:['Friedrich Merz','Lars Klingbeil','Alexander Dobrindt','Johann Wadephul','Boris Pistorius','Katherina Reiche|Katharina Reiche','Dorothee Bär','Stefanie Hubig','Karin Prien','Alexander Schweitzer','Karsten Wildberger','Steffen Bilger','Carsten Schneider','Carsten Linnemann','Alois Rainer','Reem Alabali Radovan|Alabali Radovan|Alabali-Radovan|Alabali','Verena Hubertz','Nina Warken']},
+ {n:'Mitgliedstaaten der EU',s:'Alle 27 · Kandidatenländer zählen nicht',w:['Belgien','Deutschland','Frankreich','Italien','Luxemburg','Niederlande|Holland','Dänemark','Irland','Griechenland','Portugal','Spanien','Finnland','Österreich','Schweden','Estland','Lettland','Litauen','Malta','Polen','Slowakei','Slowenien','Tschechien|Tschechische Republik','Ungarn','Zypern','Bulgarien','Rumänien','Kroatien']},
+ {n:'Deutsche Fußballmeister seit 1963/64',s:'Alle 13 Vereine · nur Bundesliga-Titel, keine DDR-Meister',w:['FC Bayern München|Bayern|Bayern München|FC Bayern|FCB','Borussia Dortmund|Dortmund|BVB','Borussia Mönchengladbach|Gladbach|Mönchengladbach','SV Werder Bremen|Werder|Werder Bremen|Bremen','Hamburger SV|HSV|Hamburg','VfB Stuttgart|Stuttgart','1. FC Kaiserslautern|Kaiserslautern|Lautern|FCK','1. FC Köln|Köln|FC Köln','Eintracht Braunschweig|Braunschweig','TSV 1860 München|1860|1860 München|Sechzig','1. FC Nürnberg|Nürnberg|FCN','VfL Wolfsburg|Wolfsburg','Bayer 04 Leverkusen|Leverkusen|Bayer Leverkusen']},
+ {n:'Die 20 größten Staaten nach Fläche',s:'Grönland zählt nicht – kein eigener Staat',w:['Russland','Kanada','USA|Vereinigte Staaten|Amerika|US','China','Brasilien','Australien','Indien','Argentinien','Kasachstan','Algerien','DR Kongo|Kongo|Demokratische Republik Kongo','Saudi-Arabien|Saudi Arabien|Saudiarabien','Mexiko','Indonesien','Sudan','Libyen','Iran','Mongolei','Peru','Tschad']},
+ {n:'Olympische Sommerspiele – Sportarten',s:'Alle 32 von Paris 2024 · Schwimmen, Radsport, Turnen zählen je als eine',w:['Badminton','Basketball|3x3','Bogenschießen','Boxen','Breaking|Breakdance','Fechten','Fußball','Gewichtheben','Golf','Handball','Hockey|Feldhockey','Judo','Kanu|Kanusport|Kanufahren|Kajak','Leichtathletik','Moderner Fünfkampf|Fünfkampf','Radsport|Radfahren|BMX|Mountainbike|Bahnrad|Straßenrad','Reiten|Reitsport|Dressur|Springreiten|Vielseitigkeit','Ringen','Rudern','Rugby','Schießen|Sportschießen','Schwimmen|Wasserspringen|Wasserball|Synchronschwimmen|Turmspringen|Freiwasserschwimmen','Segeln','Skateboard|Skateboarding|Skaten','Sportklettern|Klettern','Surfen|Wellenreiten','Taekwondo','Tennis','Tischtennis','Triathlon','Turnen|Kunstturnen|Trampolin|Rhythmische Sportgymnastik','Volleyball|Beachvolleyball']},
+ {n:'Die 25 meistgestreamten Künstler auf Spotify',s:'Nach Lead-Streams · Gastbeiträge zählen nicht',w:['Taylor Swift','Bad Bunny','Drake','The Weeknd|Weeknd','Ariana Grande','Billie Eilish','Kendrick Lamar','Eminem','Ed Sheeran','Kanye West|Kanye|Ye','Rihanna','Bruno Mars','Post Malone','Justin Bieber','BTS','Coldplay','Travis Scott','J Balvin|J. Balvin|Balvin','Dua Lipa','Imagine Dragons','Lana Del Rey|Lana del Rey','David Guetta','Juice WRLD|Juice World','Lady Gaga','Daddy Yankee']},
+ {n:'Deutsche Städte über 300.000 Einwohner',s:'Alle 23 · Stand 31.12.2025 · Frankfurt = Frankfurt am Main',w:['Berlin','Hamburg','München','Köln','Frankfurt am Main|Frankfurt','Düsseldorf','Leipzig','Stuttgart','Dortmund','Bremen','Essen','Dresden','Nürnberg','Hannover','Duisburg','Bochum','Wuppertal','Bielefeld','Bonn','Mannheim','Karlsruhe','Münster','Augsburg']}
 ];
+const QTM=[['A','Die leichten Zehn','Alle tippen ihre Antwort · 1 Punkt pro richtiger Antwort'],['B','Hinweisleiter','Antwort einloggen oder nächsten Hinweis · 5 bis 1 Punkte'],['C','Schätzen mit Spanne','Von–bis tippen · die engste richtige Spanne gewinnt'],['D','Kinderfoto-Quiz','Buzzern · falsch = für dieses Foto gesperrt']];
+const SIGN='<svg viewBox="0 0 120 106" width="220" height="194" aria-label="Verkehrsschild"><path d="M60 6 L114 100 H6 Z" fill="#fff" stroke="#d2121d" stroke-width="10" stroke-linejoin="round"/><path d="M42 50 L78 86 M78 50 L42 86" stroke="#111" stroke-width="9" stroke-linecap="square"/></svg>';
+const QA=[
+ {q:'Wie viel Zentiliter (cl) ergeben einen Liter (l)?',show:'100',num:100},
+ {q:'Nenne ein Gemälde von Leonardo da Vinci (außer der „Mona Lisa“)!',show:'Das letzte Abendmahl · Dame mit dem Hermelin · Johannes der Täufer · Felsgrottenmadonna · Die Verkündigung · Vitruvianischer Mensch',a:['Das letzte Abendmahl','Abendmahl','Dame mit dem Hermelin','Hermelin','Johannes der Täufer','Felsgrottenmadonna','Madonna in der Felsengrotte','Felsengrotte','Verkündigung','Vitruvianischer Mensch','Vitruvian']},
+ {q:'In welchem Land liegt die Millionenstadt Mekka?',show:'Saudi-Arabien',a:['Saudi-Arabien','Saudi Arabien','Saudiarabien']},
+ {q:'Welchen Ozean überquere ich auf dem kürzesten Weg von San Francisco nach Tokio?',show:'Pazifik (Pazifischer Ozean)',a:['Pazifik','Pazifischer Ozean','Pazifischen Ozean','Stiller Ozean']},
+ {q:'Wofür steht das „TS“ beim Hamburger Royal TS?',show:'Tomate – Salat',a:['Tomate Salat','Tomate und Salat','Tomaten Salat']},
+ {q:'Was bedeutet die Abkürzung IT?',show:'Informationstechnologie',a:['Informationstechnologie','Informationstechnik','Information Technology']},
+ {q:'Was ist die Wurzel aus 81?',show:'9',num:9},
+ {q:'Jeder hat schon mal eine SMS-TAN bekommen. Wofür steht TAN?',show:'Transaktions-Authentifizierungsnummer (Transaction Authentication Number)',a:['Transaktions-Authentifizierungsnummer','Transaktionsauthentifizierungsnummer','Transaction Authentication Number','Transaktionsnummer']},
+ {q:'Worauf weist dieses Verkehrsschild hin?',svg:1,show:'Kreuzung mit „Rechts vor Links“',a:['Rechts vor Links','Kreuzung mit Rechts vor Links','Kreuzung rechts vor links']},
+ {q:'Wie schreibt man … ? (Wort wird vorgelesen)',show:'M-e-e-r-r-e-t-t-i-c-h',a:['Meerrettich'],strict:1},
+ {q:'Susanne und ihre drei Freunde essen in sechs Minuten acht Äpfel. Wie viele Freundinnen müssen noch kommen, damit die acht Äpfel in zwei Minuten gegessen sind?',show:'8 (4 Personen × 3 = 12, also 8 mehr)',num:8},
+ {q:'Wen brachte angeblich ein vom Baum fallender Apfel auf seine Theorie zur Schwerkraft? (Vor- und Nachname)',show:'Isaac Newton',a:['Isaac Newton','Isaak Newton'],strict:1},
+ {q:'Nenne eines der alkoholischen Getränke, die Otto in „Wir haben Grund zum Feiern“ aufzählt!',show:'z. B. Faber Krönung, Grappa, Calvados, Tequila, Asbach Uralt, Jägermeister, Underberg, Ramazotti …',a:['Faber Krönung','Deinhard Lila','Grappa','Calvados','Tequila','Asbach Uralt','Asbach','Spätburgunder','Wermut','Pernod','Williams-Birne','Williams Birne','Dujardin','Hennessy','Rémy Martin','Remy Martin','Fernet-Branca','Fernet Branca','Underberg','Portwein','Bordeaux','Johnnie Walker','Jägermeister','Amaretto','Keller Geister','Kellergeister','Scharlachberg','Doppelkorn','Bommerlunder','Ballantines','Birnenschnaps','Apfelwein','Whisky','Whisky Sour','Ramazotti','Ramazzotti','Ratzeputz','Rum','Gin','Campari','Grand Marnier','Doornkaat','Mariacron','Klosterfrau Melissengeist','Melissengeist','Kölnisch Wasser','Pitralon']},
+ {q:'Wie heißt der Erfinder des modernen Buchdrucks? (Vor- und Nachname)',show:'Johannes Gutenberg',a:['Johannes Gutenberg','Johann Gutenberg'],strict:1},
+ {q:'Bilde das Imperfekt von „Ich brate“!',show:'Ich briet',a:['Ich briet','briet'],strict:1},
+ {q:'Welche ist die nächstkleinere Längeneinheit nach einem Millimeter?',show:'Mikrometer',a:['Mikrometer','µm','Mikron']},
+ {q:'In welcher physikalischen Einheit wird für gewöhnlich die Leistung angegeben?',show:'Watt',a:['Watt'],strict:1},
+ {q:'Wofür steht die Abkürzung „AC“ auf einem Taschenrechner?',show:'All Clear',a:['All Clear','Allclear']},
+ {q:'Wie lautet der Plural von Marathon?',show:'Marathons',a:['Marathons'],strict:1},
+ {q:'Was mache ich am Cheep-Cheep-Strand, der Kuhmuh-Weide, im Ticktack-Trauma oder in der Gruselwusel-Villa?',show:'Mario Kart spielen',a:['Mario Kart','Mario Kart spielen','Mariokart']}
+];
+const QL=[
+ {w:'Freiheitsstatue',a:['Freiheitsstatue','Statue of Liberty','Lady Liberty','Freiheits Statue'],h:['Ich entstand im 19. Jahrhundert als Zeichen einer besonderen Freundschaft zwischen zwei Nationen und musste für meine große Reise in über 300 Einzelteile zerlegt werden.','Ursprünglich sah ich ganz anders aus: Meine äußere Hülle bestand aus rötlich-braunem Kupfer, bevor Luft und Wetter mir im Laufe der Jahrzehnte meine heutige Farbe gaben.','An meinem Bau war derselbe französische Ingenieur beteiligt, der nur wenige Jahre später ein weltberühmtes Bauwerk in Paris entwarf.','Ich stehe auf einer kleinen Insel, trage eine Krone mit sieben Zacken und halte in meiner linken Hand eine Tafel mit dem Datum der amerikanischen Unabhängigkeitserklärung.','Ich bin das wohl bekannteste Wahrzeichen von New York und halte eine brennende Fackel hoch in den Himmel.']},
+ {w:'Kartoffel',a:['Kartoffel','Kartoffeln','Erdapfel','Potato'],h:['Ursprünglich stamme ich aus den Anden in Südamerika. Als ich im 16. Jahrhundert nach Europa kam, hielt man mich zunächst für giftig und bewunderte mich wegen meiner Blüten nur als Zierpflanze.','Obwohl ich das wichtigste Teil meiner Pflanze bin, bekommst du mich beim Wachstum gar nicht zu sehen. Meine oberirdischen grünen Teile und meine Beeren solltest du auf keinen Fall essen.','Ich gehöre zur Familie der Nachtschattengewächse, bin also eng mit der Tomate verwandt, und trage je nach Sorte klangvolle Namen wie Linda, Sieglinde oder Annabelle.','Je nach Region nennt man mich auch Erdapfel, Grumbeere oder Tüffel. Meistens habe ich eine braune Schale und ein gelbes Inneres voller Stärke.','Ich bin eines der beliebtesten Grundnahrungsmittel überhaupt: Aus mir macht man Püree, Klöße, Chips und natürlich Pommes frites.']},
+ {w:'Freddie Mercury',a:['Freddie Mercury','Freddy Mercury','Mercury','Farrokh Bulsara'],h:['Ich wurde 1946 auf der ostafrikanischen Insel Sansibar als Farrokh Bulsara geboren, verbrachte einen großen Teil meiner Kindheit in einem Internat nahe Mumbai und floh mit meiner Familie 1964 vor einer Revolution nach England.','Vor meinem musikalischen Durchbruch studierte ich Grafikdesign am Ealing Art College in London – eine Fähigkeit, die ich später nutzte, um das ikonische Wappen-Logo meiner eigenen Band selbst zu entwerfen.','Stimmwissenschaftler untersuchten meine Aufnahmen und stellten fest, dass ich über einen außergewöhnlichen Stimmumfang von fast vier Oktaven sowie ein ungewöhnlich schnelles Vibrato verfügte. Außerdem hatte ich vier überzählige Schneidezähne.','Mein legendärer 20-minütiger Auftritt beim Benefizkonzert ‚Live Aid‘ im Jahr 1985 im Londoner Wembley-Stadion wird von vielen Experten bis heute als die beste Live-Performance der Rockgeschichte bezeichnet.','Ich war der extravagante Frontmann der britischen Rockband Queen und schrieb Welthits wie ‚Bohemian Rhapsody‘, ‚We Are the Champions‘ und ‚Don’t Stop Me Now‘.']},
+ {w:'Island',a:['Island','Iceland'],h:['Ich liege geologisch genau auf einer konstruktiven Plattengrenze, sodass meine Landmasse jedes Jahr um etwa zwei Zentimeter auseinandergezogen wird. Zudem verfüge ich über eines der ältesten noch existierenden Parlamente der Welt, das bereits im Jahr 930 gegründet wurde.','Auf meinem Staatsgebiet gibt es keine einzige Eisenbahnlinie und kein stehendes Heer. Dafür decke ich meinen gesamten Strom- und Wärmebedarf fast zu 100 Prozent aus erneuerbaren Energien – vor allem aus Wasserkraft und Geothermie.','Obwohl mein Name etwas anderes vermuten lässt, bin ich deutlich grüner und milder als mein riesiger, eisbedeckter Nachbar im Westen. Dennoch bedecken Gletscher wie der Vatnajökull rund elf Prozent meiner Fläche.','Bei mir gibt es mehr Schafe als Einwohner, und die meisten Menschen tragen hier keinen klassischen vererbbaren Nachnamen, sondern einen Namen, der sich aus dem Vornamen des Vaters oder der Mutter zusammensetzt.','Ich bin ein dünn besiedelter Inselstaat im Nordatlantik, bekannt für aktive Vulkane, heiße Quellen, Geysire und meine Hauptstadt Reykjavík.']},
+ {w:'Hamburg',a:['Hamburg'],h:['Meine Ursprünge gehen auf eine im 9. Jahrhundert errichtete Missionsburg zurück, die nach einem sächsischen Wort für ‚Ufer‘ oder ‚Wald‘ benannt wurde. Über Jahrhunderte hinweg schützte ich meine Unabhängigkeit gegen dänische Könige, bevor ich schließlich ein souveräner Stadtstaat wurde.','Im Mai 1842 wütete in mir eine der größten Brandkatastrophen der modernen europäischen Geschichte: Ein Feuer zerstörte über drei Tage hinweg rund ein Viertel meines damaligen Stadtgebiets, was ironischerweise den Weg für eine der ersten modernen Kanalisationen auf dem europäischen Festland ebnete.','Obwohl ich gar nicht direkt am offenen Meer liege, bin ich der wichtigste Außenhandelsplatz meines Landes. Zudem habe ich mehr Brücken als Venedig, Amsterdam und London zusammen – nämlich rund 2.500 Stück.','Mein historischer Lagerhauskomplex aus rotem Backstein steht auf tausenden Eichenpfählen und gehört seit 2015 zum UNESCO-Weltkulturerbe. Gleich daneben sorgt ein spektakuläres Konzerthaus mit wellenförmigem Glasdach für Schlagzeilen.','Ich bin nach Berlin die zweitgrößte Stadt Deutschlands, liege an Elbe und Alster und bin weltbekannt für meinen riesigen Hafen, den ‚Michel‘ und die Reeperbahn.']},
+ {w:'Titanic (der Film)',a:['Titanic'],h:['Mein ursprünglicher Arbeitstitel während der Dreharbeiten in Baja California lautete ‚Planet Ice‘, um neugierige Fans und Paparazzi vom Set fernzuhalten. Für meinen Soundtrack setzte mein Komponist bewusst auf die norwegische Sängerin Sissel Kyrkjebø, deren wortloser Gesang die melancholische Atmosphäre prägt.','Obwohl ich auf einem historischen Ereignis basiere, wurde meine Handlung als fiktive Rahmengeschichte konzipiert, in der eine 101-jährige Überlebende ihre Erinnerungen schildert. Fast alle Nebenfiguren der Besatzung und der ersten Klasse sind jedoch realen historischen Persönlichkeiten nachempfunden.','Für die Innenausstattung meines gigantischen Nachbaus wurden exakt dieselben Teppichhersteller und Kronleuchter-Firmen beauftragt, die bereits 1911 das echte Vorbild in Belfast ausgestattet hatten. Außerdem wurde mein Set nur zu rund 90 Prozent in Originalgröße gebaut – dadurch wirkten die Schauspieler optisch größer und das Objekt noch gewaltiger.','Eine bestimmte Requisite in mir – das ‚Herz des Ozeans‘ – ist an den berühmten blauen Hope-Diamanten angelehnt, existiert in der Realität aber gar nicht auf dem Grund des Atlantiks. Am Ende meiner Handlung wird dieses Schmuckstück heimlich von einem Forschungsschiff aus ins Meer geworfen.','Ich bin ein über dreistündiges US-amerikanisches Historien- und Katastrophendrama aus dem Jahr 1997, das mit 14 Oscar-Nominierungen und 11 Auszeichnungen – darunter Bester Film und Beste Regie – Kino-Geschichte schrieb.']}
+];
+const QS=[
+ {c:'Geografie & Natur',q:'Wie lang ist der Rhein insgesamt – von der Quelle in den Schweizer Alpen bis zur Mündung in die Nordsee?',v:1233,u:'km'},
+ {c:'Geografie & Natur',q:'Wie tief ist der Marianengraben am Challengertief, der tiefste bekannte Punkt der Weltmeere?',v:10984,u:'m'},
+ {c:'Geografie & Natur',q:'Wie viele einzelne Inseln gehören offiziell zu Schweden?',v:267570,u:'Inseln',x:'Nur knapp 1.000 davon sind bewohnt.'},
+ {c:'Sport & Spiele',q:'Wie viele Minuten dauerte das längste Tennis-Match der Geschichte (Isner gegen Mahut, Wimbledon 2010)?',v:665,u:'Minuten',x:'Exakt 11 Stunden und 5 Minuten.'},
+ {c:'Sport & Spiele',q:'Wie hoch hängt ein Basketballkorb im offiziellen Regelwerk – vom Boden bis zur Oberkante des Rings?',v:305,u:'cm'},
+ {c:'Sport & Spiele',q:'Wie viele offizielle Sitzplätze hat das Londoner Wembley-Stadion bei Fußballspielen?',v:90000,u:'Plätze'},
+ {c:'Sport & Spiele',q:'Wie viele Runden fahren die Piloten beim Großen Preis von Monaco?',v:78,u:'Runden'},
+ {c:'Geschichte, Kultur & Technik',q:'Wie viele Jahre dauerte der „Hundertjährige Krieg“ zwischen England und Frankreich?',v:116,u:'Jahre',x:'1337 bis 1453.'},
+ {c:'Geschichte, Kultur & Technik',q:'Aus wie vielen Tasten besteht ein moderner Standard-Konzertflügel?',v:88,u:'Tasten',x:'52 weiße und 36 schwarze.'},
+ {c:'Geschichte, Kultur & Technik',q:'Wie viele Knochen hat ein ausgewachsener menschlicher Körper im Standardfall?',v:206,u:'Knochen'},
+ {c:'Film & Serien',q:'Wie viele Episoden umfasst „Friends“ über alle zehn Staffeln (ohne Reunion)?',v:236,u:'Episoden'},
+ {c:'Film & Serien',q:'Wie viele Oscars gewannen die drei „Herr der Ringe“-Filme zusammen?',v:17,u:'Oscars'},
+ {c:'Film & Serien',q:'Wie viele Minuten beträgt die offizielle Kinolaufzeit von „Titanic“ (1997)?',v:194,u:'Minuten',x:'3 Stunden und 14 Minuten.'},
+ {c:'Musik',q:'Wie viele Nummer-eins-Singles erreichte Capital Bra in den deutschen Charts (inklusive Features)?',v:22,u:'Nummer-eins-Hits'},
+ {c:'Musik',q:'Wie viele Tracks sind auf der Standard-Edition von Kollegahs Album „King“ (2014)?',v:20,u:'Tracks'},
+ {c:'Musik',q:'Aus wie vielen Wörtern besteht Eminems „Rap God“ laut Guinness-Buch der Rekorde?',v:1560,u:'Wörter'}
+];
+const QK=[['Beyoncé','Beyonce|Beyonce Knowles'],['George Clooney','Clooney'],['Tom Hanks','Hanks'],['Queen Elizabeth II.','Queen Elizabeth|Elizabeth|Queen|Elisabeth'],['Michael Jackson','Jackson'],['Elton John','Elton'],['Boris Johnson','Johnson'],['Jogi Löw','Joachim Löw|Löw'],['Angela Merkel','Merkel'],['Lionel Messi','Messi'],['Dirk Nowitzki','Nowitzki'],['Brad Pitt','Pitt'],['Arnold Schwarzenegger','Schwarzenegger|Arnie'],['Taylor Swift','Swift'],['Donald Trump','Trump']];
 const norm=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const stem=x=>x.length>4?x.replace(/(en|n|e|s)$/,''):x;
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
-function wMatch(g,entry){const ng=norm(g);if(!ng)return false;return entry.split('|').some(a=>{const na=norm(a);return ng===na||stem(ng)===stem(na)||(na.length>=6&&lev(ng,na)<=1)})}
+function wMatch(g,entry){const ng=norm(g);if(!ng)return false;return entry.split('|').some(a=>{const na=norm(a);const tk=String(a).trim().split(/\s+/);const lt=tk.length>1?norm(tk[tk.length-1]):'';if(lt.length>=4&&ng===lt)return true;return ng===na||stem(ng)===stem(na)||(na.length>=6&&lev(ng,na)<=1)})}
 const wLabel=e=>e.split('|')[0];
 const TC=['#ffd9a8','#bfe3ff','#d7f5c9','#ffd0e4','#e6dcff','#fff1a8','#c9f2ee'];
 
@@ -514,16 +585,67 @@ function gtdHTML(){
   <div class="row" style="justify-content:center"><button class="btn ghost" data-a="gtddraw">Zeichner neu auslosen</button></div></div>`;
 }
 /* --- Quiz Time --- */
-let QT={m:0,hint:1};
+let QT={seq:null,si:0,m:0,i:0,ord:null,rev:false};
+const QN=[QA.length,QL.length,QS.length,QK.length];
+function qOrd(m){return QT.ord&&QT.ord[m]?QT.ord[m]:[...Array(QN[m]).keys()]}
+function qIdx(){return qOrd(QT.m)[QT.i]}
+function qzOf(m,idx){if(!S.qz)S.qz={};const k='ABCD'[m]+idx;if(!S.qz[k])S.qz[k]={ans:{},ok:{},skip:{},hint:1,phase:'ask',done:false};return S.qz[k]}
+function qCur(){return qzOf(QT.m,qIdx())}
+function qMatch(item,txt){if(txt==null||txt==='')return false;
+  if(item.num!=null){const d=String(txt).replace(',','.').match(/-?\d+(\.\d+)?/);return d?+d[0]===item.num:false}
+  const n=norm(txt);if(!n)return false;
+  return item.a.some(a=>{const na=norm(a);if(item.strict)return n===na;return n===na||stem(n)===stem(na)||(na.length>=6&&lev(n,na)<=1)||(na.length>=5&&n.includes(na))||wMatch(txt,a)})}
+const qNum=v=>{const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isFinite(x)?x:null};
+const fmtN=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:2});
+function qcWin(st,v){const rows=S.teams.map((_,t)=>{const a=st.ans[t];if(!a)return null;const lo=Math.min(a[0],a[1]),hi=Math.max(a[0],a[1]);return {t,lo,hi,w:hi-lo,in:v>=lo&&v<=hi}}).filter(Boolean);const ins=rows.filter(r=>r.in);const mw=ins.length?Math.min(...ins.map(r=>r.w)):null;return {rows:rows.sort((a,b)=>(b.in-a.in)||(a.w-b.w)),win:ins.filter(r=>r.w===mw).map(r=>r.t)}}
+function qChips(st,mode){return `<div class="qchips">${S.teams.map((t,i)=>{let c='',l='… überlegt';if(mode==='B'){if(st.ans[i]){c='in';l='🔒 Antwort bei Hinweis '+st.ans[i].h}else if(st.skip[i]===st.hint){c='sk';l='⏭ will nächsten Hinweis'}}else if(st.ans[i]!=null){c='in';l='✓ abgegeben'}return `<span class="qst ${c}" style="--tc:${t.c}">${t.i} ${esc(t.n)} · ${l}</span>`}).join('')}</div>`}
 function qtHTML(){
-  const q=QTM[QT.m];
-  return `<div style="display:grid;gap:16px;width:100%;justify-items:center;text-align:center"><div class="qtabs">${QTM.map((x,i)=>`<button class="tab" data-a="qtm" data-i="${i}" aria-current="${QT.m===i}">${x[0]} · ${x[1]}</button>`).join('')}</div>
-  <h2 class="h" style="font-size:clamp(40px,4.6vw,80px)"><span class="bar">${q[1]}</span></h2><div class="note">${q[2]}</div>
-  ${QT.m===1?`<div class="hint">Hinweis <span class="gold">${QT.hint}</span> / 5 · richtig jetzt = <span class="gold">${6-QT.hint} Pkt</span></div><div class="row" style="justify-content:center"><button class="btn gold" data-a="qthint" ${QT.hint>=5?'disabled':''}>Nächster Hinweis ▶</button></div>`:''}
-  <div class="ph" style="width:min(900px,100%)">Fragen folgen – sobald du sie schickst, baue ich sie hier ein.</div>
-  ${buzzPanel('qt')}</div>`;
+  const m=QT.m,n=QN[m],idx=qIdx(),st=qCur(),Q=QTM[m];let body='';
+  if(m===0){const it=QA[idx];
+    body=`<div class="qq">${esc(it.q)}</div>${it.svg?`<div>${SIGN}</div>`:''}`;
+    if(st.phase==='ask'&&!st.done)body+=qChips(st,'A')+`<div class="row" style="justify-content:center"><button class="btn red" data-a="qareveal">Auflösen</button></div>`;
+    else body+=`<div class="qans">✅ ${esc(it.show)}</div><div class="qres">${S.teams.map((t,i)=>{const a=st.ans[i],ok=!!st.ok[i];return `<div class="qr ${ok?'ok':''}" style="--tc:${t.c};animation-delay:${i*.25}s"><span class="tn">${t.i} ${esc(t.n)}</span><span class="aw">${a!=null?esc(a):'– keine Antwort –'}</span>${st.done?`<span class="pt">${ok?'+1':'0'}</span>`:`<button class="btn ${ok?'gold':'ghost'}" data-a="qaok" data-t="${i}">${ok?'✓ richtig':'✗ falsch'}</button>`}</div>`}).join('')}</div>${st.done?'<span class="tag ok" style="justify-self:center">✓ Punkte vergeben</span>':'<div class="row" style="justify-content:center"><button class="btn red" data-a="qaaward">Punkte vergeben</button><span class="note">Antippen schaltet richtig/falsch um</span></div>'}`}
+  else if(m===2){const it=QS[idx];
+    body=`<span class="tag" style="justify-self:center">${esc(it.c)}</span><div class="qq">${esc(it.q)}</div><div class="note">Antwort in ${esc(it.u)} · von–bis</div>`;
+    if(st.phase==='ask'&&!st.done)body+=qChips(st,'C')+`<div class="row" style="justify-content:center"><button class="btn red" data-a="qareveal">Auflösen</button></div>`;
+    else{const r=qcWin(st,it.v);body+=`<div class="qans">✅ ${fmtN(it.v)} ${esc(it.u)}${it.x?` <small>${esc(it.x)}</small>`:''}</div><div class="qres">${r.rows.map((x,k)=>{const t=S.teams[x.t],w=r.win.includes(x.t);return `<div class="qr ${w?'ok':x.in?'':'no'}" style="--tc:${t.c};animation-delay:${k*.3}s"><span class="tn">${t.i} ${esc(t.n)}</span><span class="aw">${fmtN(x.lo)} – ${fmtN(x.hi)}</span><span class="pt">${w?'🏆 +1':x.in?'drin · Spanne '+fmtN(x.w):'daneben'}</span></div>`}).join('')||'<p class="note">Keine Antworten</p>'}</div>${st.done?'<span class="tag ok" style="justify-self:center">✓ Punkte vergeben</span>':'<div class="row" style="justify-content:center"><button class="btn red" data-a="qaaward">Punkte vergeben</button></div>'}`}}
+  else if(m===1){const it=QL[idx];
+    if(st.phase==='ask'){const dec=S.teams.filter((_,i)=>st.ans[i]||st.skip[i]===st.hint).length;
+      body=`<div class="lab">Begriff ${QT.i+1} / ${n} · Hinweis ${st.hint} / 5 · richtig jetzt = ${6-st.hint} Punkte</div><div class="hints">${it.h.slice(0,st.hint).map((h,k)=>`<div class="hc ${k===st.hint-1?'cur':''}"><span class="tag">Hinweis ${k+1}</span><p>${esc(h)}</p></div>`).reverse().join('')}</div>${qChips(st,'B')}
+      <div class="row" style="justify-content:center">${st.hint<5?`<button class="btn ${dec>=N()?'red':'ghost'}" data-a="qlnext">Nächster Hinweis ▶ · ${dec}/${N()} entschieden</button>`:''}<button class="btn ${st.hint>=5||S.teams.every((_,i)=>st.ans[i])?'red':'ghost'}" data-a="qlshow">🔥 Showdown</button></div>`}
+    else{const rows=S.teams.map((t,i)=>({t,i,a:st.ans[i]})).sort((x,y)=>(x.a?x.a.h:9)-(y.a?y.a.h:9));
+      body=`<div class="lab">Gesucht war</div><h2 class="h" style="font-size:clamp(48px,6vw,110px)"><span class="bar">${esc(it.w)}</span></h2><div class="qres">${rows.map((r,k)=>{const ok=!!st.ok[r.i];return `<div class="qr ${ok?'ok':r.a?'no':''}" style="--tc:${r.t.c};animation-delay:${k*.6}s"><span class="tn">${r.t.i} ${esc(r.t.n)}</span><span class="aw">${r.a?esc(r.a.w)+` <small>· Hinweis ${r.a.h}</small>`:'– keine Antwort –'}</span>${st.done?`<span class="pt">${ok?'+'+(6-r.a.h):'0'}</span>`:r.a?`<button class="btn ${ok?'gold':'ghost'}" data-a="qaok" data-t="${r.i}">${ok?'✓ +'+(6-r.a.h):'✗ falsch'}</button>`:'<span class="pt">0</span>'}</div>`}).join('')}</div>${st.done?'<span class="tag ok" style="justify-self:center">✓ Punkte vergeben</span>':'<div class="row" style="justify-content:center"><button class="btn red" data-a="qaaward">Punkte vergeben</button></div>'}`}}
+  else{const k=QK[idx];
+    body=`<div class="kwrap">${QT.rev?`<figure><img class="kimg" src="kf/k${idx+1}.jpg" alt="Als Kind"><figcaption>Als Kind</figcaption></figure><figure><img class="kimg" src="kf/k${idx+1}h.jpg" alt="Heute"><figcaption>Heute</figcaption></figure>`:`<img class="kimg big" src="kf/k${idx+1}.jpg" alt="Kinderfoto">`}</div>
+    ${QT.rev?`<h2 class="h" style="font-size:clamp(44px,5vw,90px)"><span class="bar">${esc(k[0])}</span></h2>`:'<div class="qq">Wer ist das?</div>'}
+    <div class="row" style="justify-content:center"><button class="btn ${QT.rev?'ghost':'gold'}" data-a="qkrev">${QT.rev?'Verstecken':'Auflösen'}</button></div>${buzzPanel('qt')}`}
+  return `<div style="display:grid;gap:16px;width:100%;justify-items:center;text-align:center"><div class="qtabs">${QTM.map((x,i)=>`<button class="tab" data-a="qtm" data-i="${i}" aria-current="${m===i}">${x[0]} · ${x[1]}</button>`).join('')}</div>
+  <div class="lab">Mini-Spiel ${(QT.seq?QT.seq.indexOf(m):m)+1} von 4 · ${m===1?'Begriff':m===3?'Foto':'Frage'} ${QT.i+1} / ${n}</div>
+  <h2 class="h" style="font-size:clamp(36px,4vw,70px)"><span class="bar">${Q[1]}</span></h2><div class="note">${Q[2]}</div>
+  ${body}
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost" data-a="qnav" data-d="-1" ${QT.i?'':'disabled'}>◀ Zurück</button><button class="btn ghost" data-a="qnav" data-d="1" ${QT.i<n-1?'':'disabled'}>Weiter ▶</button>${QT.seq&&QT.seq.indexOf(m)<3?'<button class="btn gold" data-a="qnext">Nächstes Mini-Spiel ▶</button>':''}${m!==3?'<button class="btn ghost" data-a="qreset">Frage zurücksetzen</button>':''}</div></div>`;
 }
-function bzVal(){return L.gid==='qt'&&QT.m===1?6-QT.hint:1}
+function bzVal(){return 1}
+function qAnswer(t,k,kind,v){
+  if(!S.teams||!S.teams[t]||QT.m===3)return 'closed';
+  const cur='ABCD'[QT.m]+qIdx();if(k!==cur)return 'closed';const st=qCur();
+  if(st.done||st.phase!=='ask')return 'closed';
+  if(QT.m===0){if(st.ans[t]!=null)return 'dup';st.ans[t]=String(v||'').trim().slice(0,80)||'–'}
+  else if(QT.m===2){if(st.ans[t]!=null)return 'dup';const a=Array.isArray(v)?v.map(qNum):[null,null];if(a[0]==null||a[1]==null)return false;st.ans[t]=a}
+  else if(QT.m===1){if(st.ans[t])return 'dup';if(kind==='s')st.skip[t]=st.hint;else st.ans[t]={w:String(v||'').trim().slice(0,80)||'–',h:st.hint}}
+  save();rePlay();liveWrite();return true;
+}
+function qReveal(){const st=qCur();if(QT.m===0){const it=QA[qIdx()];S.teams.forEach((_,i)=>st.ok[i]=qMatch(it,st.ans[i]))}if(QT.m===1){const it=QL[qIdx()];S.teams.forEach((_,i)=>st.ok[i]=!!st.ans[i]&&qMatch({a:it.a},st.ans[i].w));st.phase='show'}else st.phase='reveal'}
+function qAward(){const st=qCur();if(st.done)return;
+  if(QT.m===0)S.teams.forEach((_,i)=>{if(st.ok[i])addPt('qt',i,1)});
+  if(QT.m===1)S.teams.forEach((_,i)=>{if(st.ok[i]&&st.ans[i])addPt('qt',i,6-st.ans[i].h)});
+  if(QT.m===2)qcWin(st,QS[qIdx()].v).win.forEach(i=>addPt('qt',i,1));
+  st.done=true;save()}
+function qzMsg(){const m=QT.m,idx=qIdx(),st=qCur(),k='ABCD'[m]+idx,teams=S.teams.map((_,i)=>i);
+  if(m===0)return st.phase==='ask'&&!st.done?{mode:'qtext',qz:{k,q:QA[idx].q,sub:teams.map(i=>st.ans[i]!=null)}}:{mode:'qwait',qz:{txt:'👀 Auflösung auf dem Fernseher'}};
+  if(m===2)return st.phase==='ask'&&!st.done?{mode:'qrange',qz:{k,q:QS[idx].q,u:QS[idx].u,sub:teams.map(i=>st.ans[i]!=null)}}:{mode:'qwait',qz:{txt:'👀 Auflösung auf dem Fernseher'}};
+  if(m===1)return st.phase==='ask'?{mode:'qladder',qz:{k,hint:st.hint,ans:teams.map(i=>st.ans[i]?st.ans[i].h:0),skip:teams.map(i=>st.skip[i]===st.hint)}}:{mode:'qwait',qz:{txt:'🔥 Showdown auf dem Fernseher'}};
+  return null}
 /* --- Treasure Hunt start clock --- */
 const THSTEP=5*60;
 function thOf(){if(!S.th)S.th={acc:0,t0:null};return S.th}
@@ -615,17 +737,17 @@ function smReveal(cat){
       const h=document.querySelector('.hdr .sbar');if(h){const tmp=document.createElement('div');tmp.innerHTML=scorebar();const ns=tmp.querySelector('.sbar');if(ns)h.replaceWith(ns)}
       SMV.tm.push(setTimeout(()=>go2(i+1),1300))},1100))},1100))};
 }
-function wsOf(c){if(!S.ww)S.ww={};if(!S.ww[c])S.ww[c]={rev:{}};return S.ww[c]}
+function wsOf(c){if(!S.ww2)S.ww2={};if(!S.ww2[c])S.ww2[c]={rev:{}};return S.ww2[c]}
 function wCounts(c){const cnt=new Array(N()).fill(0);if(c<0)return cnt;Object.values(wsOf(c).rev).forEach(t=>{if(t>=0)cnt[t]++});return cnt}
 function wwm(){
   if(WD.cat<0)return `<div><h2 class="h gh">Wähle eine <span class="gold">Kategorie</span></h2><div class="cards" style="margin-top:22px">${WWC.map((c,i)=>{const r=Object.keys(wsOf(i).rev).length;return `<button class="cbtn" data-a="wwc" data-i="${i}"><span class="lab">Kategorie ${i+1}${r?` · ${r}/${c.w.length} aufgedeckt`:''}</span><div class="h">${esc(c.n)}</div></button>`}).join('')}</div></div>`;
   const c=WWC[WD.cat],ws=wsOf(WD.cat);
-  return `<div style="display:grid;gap:16px;width:100%"><div class="wwtop"><h2 class="h" style="font-size:clamp(40px,4.4vw,76px)"><span class="bar">${esc(c.n)}</span></h2></div>
+  return `<div style="display:grid;gap:16px;width:100%"><div class="wwtop"><h2 class="h" style="font-size:clamp(40px,4.4vw,76px)"><span class="bar">${esc(c.n)}</span></h2></div><div class="note" style="text-align:center;font-size:17px">Kategorie ${WD.seq?WD.seq.indexOf(WD.cat)+1:WD.cat+1} / ${WWC.length} · ${esc(c.s||'')} · ${c.w.length} Begriffe</div>
   <div class="wwc" id="wwcount">${wCountHTML()}</div>
-  <div class="wgrid">${(WP&&WP[WD.cat]||c.w.map((_,k)=>k)).map((k,pos)=>{const w=c.w[k];const t=ws.rev[k];const tm=t>=0&&S.teams[t];return `<div class="wt${t>=0?' on':t===-1?' gone':''}" id="wt${k}" style="--tc:${tm?tm.c:'#444'}"><div class="in"><div class="f">${pos+1}</div><div class="b">${tm?`<i>${tm.i}</i>`:''}${esc(wLabel(w))}</div></div></div>`}).join('')}</div>
+  <div class="wgrid" style="grid-template-columns:repeat(${c.w.length>24?8:c.w.length>18?6:5},minmax(0,1fr))">${(WP&&WP[WD.cat]||c.w.map((_,k)=>k)).map((k,pos)=>{const w=c.w[k];const t=ws.rev[k];const tm=t>=0&&S.teams[t];return `<div class="wt${t>=0?' on':t===-1?' gone':''}" id="wt${k}" style="--tc:${tm?tm.c:'#444'}"><div class="in"><div class="f">${pos+1}</div><div class="b">${tm?`<i>${tm.i}</i>`:''}${esc(wLabel(w))}</div></div></div>`}).join('')}</div>
   <div class="wwin" id="wwin">${wWinText()}</div>
   <div class="wfeed" id="wfeed">${wFeedHTML()}</div>
-  <div class="row" style="justify-content:center"><button class="btn ${WD.open?'ghost':'red'}" data-a="wwopen">${WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben'}</button><button class="btn ghost" data-a="wwall">Rest auflösen</button><button class="btn ghost" data-a="wwback">Andere Kategorie</button></div>
+  <div class="row" style="justify-content:center"><button class="btn ${WD.open?'ghost':'red'}" data-a="wwopen">${WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben'}</button><button class="btn ghost" data-a="wwall">Rest auflösen</button><button class="btn ghost" data-a="wwback">Übersicht</button>${(WD.seq?WD.seq.indexOf(WD.cat):WD.cat)<WWC.length-1?'<button class="btn gold" data-a="wwnext">Nächste Kategorie ▶</button>':''}</div>
   <div class="manual"><span class="note">Ohne Handy eintragen:</span><select id="wwteam">${S.teams.map((t,i)=>`<option value="${i}">${t.i} ${esc(t.n)}</option>`).join('')}</select><input id="wwword" placeholder="Begriff" aria-label="Begriff"><button class="btn ghost" data-a="wwman">Prüfen</button></div></div>`;
 }
 function wCountHTML(){const cnt=wCounts(WD.cat);return S.teams.map((t,i)=>`<span style="--tc:${t.c}">${t.i} ${cnt[i]}</span>`).join('')}
@@ -659,20 +781,21 @@ function previewStars(){
 }
 /* buzzer */
 let L={gid:null,round:0,open:false,locked:[],first:null,val:1};
-const BZG=id=>id==='gtw'||id==='sis'||id==='qt';let LV=null;let hp=null,hostOK=false,conns=[],pp=null,pconn=null,connected=false;
+const BZG=id=>id==='qt'?QT.m===3:(id==='gtw'||id==='sis');let LV=null;let hp=null,hostOK=false,conns=[],pp=null,pconn=null,connected=false;
 function curGame(){if(V.v==='game')return G.find(x=>x.id===V.g);const i=nowIdx();return G[i]||null}
 function stateMsg(){
   const g=curGame(),t=totals();let mode='cover';
   if(V.v==='game'&&g&&ST[g.id]&&BZG(g.id))mode='buzz';
   if(V.v==='game'&&g&&g.id==='wwm'&&ST.wwm&&WD.cat>=0)mode='words';
+  let qz=null;if(V.v==='game'&&g&&g.id==='qt'&&ST.qt&&S.teams){const r=qzMsg();if(r){mode=r.mode;qz=r.qz}}
   let sm=null;if(V.v==='game'&&g&&g.id==='sm'&&ST.sm&&S.teams){mode='sm';const c=smCat(),st=smOf(c);sm={c,i:SMV.pos,n:SMC[c].n,x:SMC[c].x||[],phase:st.done?'done':SMV.phase,d:S.teams.map((_,i)=>{const a=st.ans[i]||[];return [a[0]!=null,a[1]!=null]}),r:st.done?st.res:{}}}
   const gp=g&&S.scores[g.id]?S.scores[g.id]:[];
   return {t:'state',mode,game:g?{id:g.id,n:g.n,e:g.e,d:g.d,live:V.v==='game'&&!!ST[g.id]}:null,gid:L.gid,round:L.round,open:L.open,locked:L.locked,first:L.first,
-    names:S.teams?S.teams.map(x=>[x.n,x.i,x.c]):[],stars:S.teams?t:[],gp,cat:WD.cat>=0?WWC[WD.cat].n:'',wopen:WD.open,wc:wCounts(WD.cat),sm};
+    names:S.teams?S.teams.map(x=>[x.n,x.i,x.c]):[],stars:S.teams?t:[],gp,cat:WD.cat>=0?WWC[WD.cat].n:'',wopen:WD.open,wc:wCounts(WD.cat),sm,qz};
 }
 let lwT=null;
 function liveWrite(){clearTimeout(lwT);lwT=setTimeout(()=>{const m=stateMsg();conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})},60)}
-function newRound(gid){L={gid,round:(L.round||0)+1,open:true,locked:[],first:null,val:1};if(gid==='qt')QT.hint=1;liveWrite();refreshBuzz()}
+function newRound(gid){L={gid,round:(L.round||0)+1,open:true,locked:[],first:null,val:1};liveWrite();refreshBuzz()}
 function closeBuzz(){if(L.open){L.open=false;L.first=null;liveWrite()}}
 function buzzIn(i){if(!S.teams||!S.teams[i]||!L.open||L.first!==null||L.locked.includes(i))return;L.first=i;if(audio&&!audio.paused)audio.pause();liveWrite();refreshBuzz()}
 function phonesOf(i){return conns.filter(c=>c.open&&c.team===i).length}
@@ -708,6 +831,19 @@ function renderPhone(){
     const lk=(lv.locked||[]).includes(ti);let st='',can=false;
     if(!lv.open)st='Warte auf die nächste Runde';else if(lk)st='Gesperrt für diese Runde';else if(lv.first===ti)st='Ihr seid dran! Antwort sagen';else if(typeof lv.first==='number')st=(names[lv.first]?names[lv.first][1]+' '+names[lv.first][0]:'Ein Team')+' war schneller';else if(ME.pressed===lv.round)st='Gebuzzert …';else{st='Bereit';can=true}
     mhtml=`<div class="lab">${esc(lv.game?lv.game.e+' '+lv.game.n:'')}</div><button class="bigbz" data-a="press" ${can?'':'disabled'}>Buzz</button><div class="pst" style="color:${lv.first===ti?'var(--gold)':'var(--cr)'}">${esc(st)}</div>`}
+  else if(['qtext','qrange','qladder','qwait'].includes(lv.mode)){
+    const z=lv.qz||{};let form='',body='';
+    if(lv.mode==='qwait')body=`<p class="pst">${esc(z.txt||'')}</p>`;
+    else if(lv.mode==='qladder'){const a=(z.ans||[])[ti],sk=(z.skip||[])[ti];
+      body=`<div class="pst" style="min-height:0;color:var(--gold)">Hinweis ${z.hint} / 5</div><p class="note">Jetzt richtig = ${6-z.hint} Punkte · steht auf dem Fernseher</p>`;
+      if(a)body+=`<p class="pst">🔒 Antwort eingeloggt bei Hinweis ${a}</p>`;else if(sk)body+=`<p class="pst">⏭ Ihr wartet auf Hinweis ${z.hint+1}</p>`;
+      else form=`<form id="qform" data-k="${esc(z.k)}" data-kind="t" autocomplete="off"><input id="qin" placeholder="Eure Antwort" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80"><button id="qbtn">Einloggen</button></form><button class="btn ghost" data-a="qskip" style="width:100%;margin-top:10px">⏭ Nächster Hinweis</button>`}
+    else{const sub=(z.sub||[])[ti];body=`<p style="font-weight:700;font-size:18px;margin:0">${esc(z.q||'')}</p>${z.u?`<p class="note">Antwort in ${esc(z.u)}</p>`:''}`;
+      if(sub)body+=`<p class="pst">✅ Abgegeben – warte auf die Auflösung</p>`;
+      else form=lv.mode==='qtext'?`<form id="qform" data-k="${esc(z.k)}" data-kind="t" autocomplete="off"><input id="qin" placeholder="Eure Antwort" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80"><button id="qbtn">Abgeben</button></form>`:`<form id="qform" data-k="${esc(z.k)}" data-kind="r" autocomplete="off" class="rng"><input id="qlo" inputmode="decimal" placeholder="von"><span>–</span><input id="qhi" inputmode="decimal" placeholder="bis"><button id="qbtn">Abgeben</button></form>`}
+    mhtml=`<div class="lab">❓ Quiz Time</div>${body}`;
+    const ik=form?lv.mode+':'+z.k+':'+(z.hint||''):'';if(ik!==ME.inKey){ME.inKey=ik;inp.innerHTML=form}
+  }
   else if(lv.mode==='sm'&&lv.sm){
     const q=lv.sm,d=(q.d||[])[ti]||[false,false];const pk=q.c+':'+q.i;if(ME.smKey!==pk){ME.smKey=pk;ME.p2=false}
     let slot=-1,body='';
@@ -726,15 +862,20 @@ function renderPhone(){
     mhtml=`<div class="lab">${esc(lv.game?lv.game.e+' '+lv.game.n:'')}</div><div style="font-family:Anton;font-size:34px;text-transform:uppercase">${esc(lv.cat)}</div><div class="pst" style="min-height:0;color:var(--gold)">${mine} Kachel${mine===1?'':'n'}</div>${lv.wopen?'':'<p class="note">Eingaben sind gerade gestoppt.</p>'}<div class="ph-res">${ME.res.slice(0,5).map(r=>`<div>${r.ok===true?'✅':r.ok==='dup'?'↩︎':r.ok==='closed'?'⏸':'❌'} ${esc(r.w)}${r.ok==='dup'?' – schon vergeben':r.ok==='closed'?' – gestoppt':''}</div>`).join('')}</div>`}
   else{const g=lv.game;mhtml=g?`<div class="ph-cov" style="display:grid;gap:10px;justify-items:center"><div class="lab">${g.live?'Läuft gerade':'Als Nächstes'} · ${esc(g.d)}</div><div class="em">${esc(g.e)}</div><h2 class="h"><span class="bar">${esc(g.n)}</span></h2><p class="note">${g.live?'Schaut auf den Fernseher.':'Gleich geht’s los.'}</p></div>`:`<p class="pst">🏆 Fertig!</p>`}
   main.innerHTML=mhtml;
-  if(lv.mode!=='sm'&&key!==ME.inKey){ME.inKey=key;inp.innerHTML=key?`<form id="wform" autocomplete="off"><input id="wword" placeholder="Begriff eingeben" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button>Senden</button></form>`:''}
+  if(!['sm','qtext','qrange','qladder','qwait'].includes(lv.mode)&&key!==ME.inKey){ME.inKey=key;inp.innerHTML=key?`<form id="wform" autocomplete="off"><input id="wword" placeholder="Begriff eingeben" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button>Senden</button></form>`:''}
   const st=lv.stars||[];const order=names.map((_,i)=>i).sort((x,y)=>(st[y]||0)-(st[x]||0));
   tm.innerHTML=connected&&names.length?`<div class="lab" style="text-align:left">Tabelle</div>`+order.map(i=>`<div class="${i===ti?'me':''}" style="color:${esc(names[i][2])}"><span>${esc(names[i][1])}</span><span>${esc(names[i][0])}</span><b>${st[i]||0} Pkt</b></div>`).join(''):'';
 }
+document.addEventListener('submit',e=>{if(e.target.id!=='qform')return;e.preventDefault();const f=e.target,b=document.getElementById('qbtn');if(!pconn||!connected)return;
+  let v;if(f.dataset.kind==='r'){const lo=document.getElementById('qlo').value.trim(),hi=document.getElementById('qhi').value.trim();if(!/^-?[\d.]+(,\d+)?$|^-?\d+(\.\d+)?$/.test(lo)||!/^-?[\d.]+(,\d+)?$|^-?\d+(\.\d+)?$/.test(hi)){b.textContent='Nur Zahlen!';return}v=[lo,hi]}else{v=document.getElementById('qin').value.trim();if(!v)return}
+  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Endgültig!';b.style.background='var(--gold)';b.style.color='#111';return}
+  try{pconn.send({t:'qa',team:V.team,k:f.dataset.k,kind:f.dataset.kind,v})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'});
 document.addEventListener('submit',e=>{if(e.target.id!=='smform')return;e.preventDefault();const i=document.getElementById('smword'),b=document.getElementById('smbtn');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Endgültig!';b.style.background='var(--gold)';b.style.color='#111';return}
   try{pconn.send({t:'sm',team:V.team,cat:+e.target.dataset.c,slot:+e.target.dataset.slot,word:w.slice(0,40)})}catch(x){};i.value='';i.blur();ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird eingereicht …</p>'});
 document.addEventListener('change',e=>{const x=e.target;if(x.dataset.qs!==undefined){const q=qsOf(),r=q.rounds[+x.dataset.qs];if(r){if(x.value)r.pl[+x.dataset.t]=+x.value;else delete r.pl[+x.dataset.t];qsSync();rePlay()}}});
 document.addEventListener('input',e=>{const x=e.target;if(x.dataset.gtd!==undefined){const g=gtdOf(),i=+x.dataset.gtd;g.pts[i]=g.pts[i]||[null,null,null];let v=x.value===''?null:Math.max(0,Math.min(9,+x.value));g.pts[i][+x.dataset.r]=v;S.scores.gtd=gtdCalc();save();ptsSync();const c=document.getElementById('gsum'+i);if(c)c.textContent=S.scores.gtd[i]}});
+document.addEventListener('input',e=>{if(['qin','qlo','qhi'].includes(e.target.id)){const b=document.getElementById('qbtn');if(b&&b.dataset.ok==='1'){b.dataset.ok='';b.textContent=document.getElementById('qlo')||(LV&&LV.mode==='qladder')?(LV&&LV.mode==='qladder'?'Einloggen':'Abgeben'):'Abgeben';b.style.background='';b.style.color=''}}});
 document.addEventListener('input',e=>{if(e.target.id==='smword'){const b=document.getElementById('smbtn');if(b&&b.dataset.ok==='1'){b.dataset.ok='';b.textContent='Einreichen';b.style.background='';b.style.color=''}}});
 document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const i=document.getElementById('wword');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;try{pconn.send({t:'guess',team:V.team,word:w.slice(0,40)})}catch(x){};ME.res.unshift({w,ok:'…'});ME.res=ME.res.slice(0,8);i.value='';i.focus();renderPhone()});
 /* analytics */
@@ -804,9 +945,9 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
   if(a==='home')go('dash');else if(a==='tab')go(d.t);else if(a==='cover')go('cover');else if(a==='teams')go('teams');
   else if(a==='draw'){if(S.teams&&doneGames().length&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich? Punkte gehen verloren – nochmal tippen';return}draw()}
-  else if(a==='game'){tStop();smClear();ST={};WD={cat:-1,open:false,feed:[]};SMV={pos:0,order:null,phase:'input',tm:[]};QT={m:0,hint:1};go('game',{g:d.g})}
+  else if(a==='game'){tStop();smClear();ST={};WD={cat:-1,open:false,feed:[]};SMV={pos:0,order:null,phase:'input',tm:[]};QT={seq:null,si:0,m:0,i:0,ord:null,rev:false};go('game',{g:d.g})}
   else if(a==='jump'){const el=document.getElementById(d.s);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  else if(a==='gstart'){ST[V.g]=1;if(V.g==='gtw')RBO={p:shuf(R.filter(r=>r.k==='p').length),s:shuf(R.filter(r=>r.k==='s').length),e:shuf(R.filter(r=>r.k==='e').length)};if(V.g==='wwm')WP=WWC.map(c=>shuf(c.w.length));if(V.g==='sm'){SMV.order=shuf(SMC.length);SMV.pos=0;SMV.phase='input'}liveWrite();if(V.g==='gtw'){RB.i=0;RB.sol=false;newRound('gtw')}rePlay()}
+  else if(a==='gstart'){ST[V.g]=1;if(V.g==='gtw')RBO={p:shuf(R.filter(r=>r.k==='p').length),s:shuf(R.filter(r=>r.k==='s').length),e:shuf(R.filter(r=>r.k==='e').length)};if(V.g==='wwm'){WP=WWC.map(c=>shuf(c.w.length));const sq=shuf(WWC.length);WD={cat:sq[0],open:false,feed:[],seq:sq}}if(V.g==='qt'){const sq=shuf(4);QT={seq:sq,si:0,m:sq[0],i:0,ord:QN.map(n=>shuf(n)),rev:false};if(QT.m===3)newRound('qt')}if(V.g==='sm'){SMV.order=shuf(SMC.length);SMV.pos=0;SMV.phase='input'}liveWrite();if(V.g==='gtw'){RB.i=0;RB.sol=false;newRound('gtw')}rePlay()}
   else if(a==='tstart'){const g=G.find(x=>x.id===V.g);tStart(+d.s,g&&g.id==='qs'?10:0)}
   else if(a==='tstop')tStop();
   else if(a==='tpause')tPause();
@@ -821,8 +962,9 @@ document.addEventListener('click',e=>{
   else if(a==='splay'){const f=SG.files[+d.i];if(!f)return;if(audio)audio.pause();audio=new Audio(URL.createObjectURL(f));audio.play().catch(()=>{});SG.cur=+d.i;SG.rev=-1;newRound('sis');rePlay()}
   else if(a==='spause'){if(audio){audio.paused?audio.play().catch(()=>{}):audio.pause()}}
   else if(a==='srev'){SG.rev=SG.cur;rePlay()}
-  else if(a==='wwc'){WD={cat:+d.i,open:false,feed:[]};rePlay();liveWrite()}
-  else if(a==='wwback'){WD={cat:-1,open:false,feed:[]};rePlay();liveWrite()}
+  else if(a==='wwc'){WD={cat:+d.i,open:false,feed:[],seq:WD.seq};rePlay();liveWrite()}
+  else if(a==='wwnext'){const sq=WD.seq||WWC.map((_,i)=>i);const k=sq.indexOf(WD.cat)+1;if(k<sq.length){WD={cat:sq[k],open:false,feed:[],seq:WD.seq};rePlay();liveWrite();window.scrollTo(0,document.getElementById('s-play').offsetTop-140)}}
+  else if(a==='wwback'){WD={cat:-1,open:false,feed:[],seq:WD.seq};rePlay();liveWrite()}
   else if(a==='wwopen'){WD.open=!WD.open;b.textContent=WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben';b.className='btn '+(WD.open?'ghost':'red');liveWrite()}
   else if(a==='wwall'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich auflösen?';return}const ws=wsOf(WD.cat);WWC[WD.cat].w.forEach((_,k)=>{if(ws.rev[k]===undefined){ws.rev[k]=-1;wUpdate(k)}});WD.open=false;save();wFinish(WD.cat);rePlay()}
   else if(a==='smforce'){smReveal(smCat())}
@@ -833,8 +975,16 @@ document.addEventListener('click',e=>{
   else if(a==='qsredraw'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Runden-Ergebnisse werden gelöscht';return}S.qs=null;qsSync();rePlay()}
   else if(a==='qsdone'||a==='qsopen'){const q=qsOf(),r=q.rounds[+d.r];if(r){r.done=a==='qsdone';qsSync();rePlay()}}
   else if(a==='gtddraw'){const g=gtdOf();if(g.dr&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}g.dr=S.teams.map(()=>{const f=Math.random()<.5?0:1;return [f,1-f,Math.random()<.5?0:1]});save();rePlay()}
-  else if(a==='qtm'){QT.m=+d.i;QT.hint=1;newRound('qt');rePlay()}
-  else if(a==='qthint'){QT.hint=Math.min(5,QT.hint+1);rePlay()}
+  else if(a==='qtm'){QT.m=+d.i;QT.i=0;QT.rev=false;if(QT.m===3)newRound('qt');rePlay();liveWrite()}
+  else if(a==='qnext'){const sq=QT.seq||[0,1,2,3];const k=sq.indexOf(QT.m)+1;if(k<4){QT.m=sq[k];QT.i=0;QT.rev=false;if(QT.m===3)newRound('qt');rePlay();liveWrite()}}
+  else if(a==='qnav'){QT.i=Math.max(0,Math.min(QN[QT.m]-1,QT.i+ +d.d));QT.rev=false;if(QT.m===3)newRound('qt');rePlay();liveWrite()}
+  else if(a==='qareveal'||a==='qlshow'){qReveal();save();rePlay();liveWrite()}
+  else if(a==='qaok'){const st=qCur(),t=+d.t;if(!st.done){st.ok[t]=!st.ok[t];save();rePlay()}}
+  else if(a==='qaaward'){qAward();rePlay();liveWrite()}
+  else if(a==='qlnext'){const st=qCur();st.hint=Math.min(5,st.hint+1);save();rePlay();liveWrite()}
+  else if(a==='qkrev'){QT.rev=!QT.rev;rePlay()}
+  else if(a==='qreset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Antworten weg';return}const st=qCur();if(st.done&&QT.m!==3){}S.qz['ABCD'[QT.m]+qIdx()]={ans:{},ok:{},skip:{},hint:1,phase:'ask',done:false};save();rePlay();liveWrite()}
+  else if(a==='qskip'){if(pconn&&connected&&LV&&LV.qz){try{pconn.send({t:'qa',team:V.team,k:LV.qz.k,kind:'s'})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'}}
   else if(a==='thrun'){const t=thOf();if(t.t0){t.acc+=Date.now()-t.t0;t.t0=null}else t.t0=Date.now();save();rePlay();thStart()}
   else if(a==='threset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}S.th={acc:0,t0:null};save();rePlay();thStart()}
   else if(a==='golive'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Alles wird auf 0 gesetzt – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:'live'};save();go('teams');setTimeout(draw,400)}
@@ -867,6 +1017,7 @@ function hostStart(){
     c.on('data',d=>{if(!d||typeof d!=='object')return;if(typeof d.team==='number'&&d.team>=0&&d.team<5)c.team=d.team;
       if(d.t==='hello'){try{c.send(stateMsg())}catch(e){};refreshBuzz()}
       else if(d.t==='buzz'&&d.round===L.round)buzzIn(d.team)
+      else if(d.t==='qa'&&typeof d.team==='number'){const r=qAnswer(d.team,String(d.k||''),d.kind,d.v);try{c.send({t:'qack',ok:r})}catch(e){}}
       else if(d.t==='sm'&&typeof d.team==='number'){const r=smAnswer(d.team,d.cat,d.slot,d.word);try{c.send({t:'smack',ok:r})}catch(e){}}
       else if(d.t==='guess'&&typeof d.team==='number'){const now=Date.now();if(c.lastG&&now-c.lastG<600){try{c.send({t:'res',word:String(d.word||''),ok:'slow'})}catch(e){};return}c.lastG=now;const r=wGuess(d.team,d.word);try{c.send({t:'res',word:String(d.word||'').slice(0,40),ok:r})}catch(e){}}});
     c.on('close',()=>{conns=conns.filter(x=>x!==c);refreshBuzz()});
@@ -883,7 +1034,7 @@ function phoneStart(){
   clearTimeout(pTimer);pTimer=setTimeout(()=>{if(!connected)phoneStart()},9000);
   pp.on('open',()=>{pconn=pp.connect(HOST,{reliable:true});
     pconn.on('open',()=>{connected=true;ME.err='';clearTimeout(pTimer);try{pconn.send({t:'hello',team:V.team})}catch(e){};render()});
-    pconn.on('data',d=>{if(!d)return;if(d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;renderPhone()}else if(d.t==='smack'){ME.inKey='';renderPhone()}else if(d.t==='res'){const k=ME.res.findIndex(r=>r.ok==='…');const it={w:d.word,ok:d.ok==='slow'?false:d.ok};if(k>=0)ME.res[k]=it;else ME.res.unshift(it);if(d.ok===true)try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){};renderPhone()}});
+    pconn.on('data',d=>{if(!d)return;if(d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;renderPhone()}else if(d.t==='smack'||d.t==='qack'){ME.inKey='';renderPhone()}else if(d.t==='res'){const k=ME.res.findIndex(r=>r.ok==='…');const it={w:d.word,ok:d.ok==='slow'?false:d.ok};if(k>=0)ME.res[k]=it;else ME.res.unshift(it);if(d.ok===true)try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){};renderPhone()}});
     pconn.on('close',()=>{connected=false;render();setTimeout(phoneStart,2000)});
     pconn.on('error',()=>{connected=false;render()});
   });
