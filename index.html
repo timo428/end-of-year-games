@@ -243,6 +243,37 @@ body.phonev #app{padding:14px 14px 24px}
 .smr.hit{border-color:#3ddc84;box-shadow:0 0 26px rgba(61,220,132,.35)}
 .cd{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:rgba(6,10,16,.7);font-family:Anton;font-size:min(40vw,420px);color:var(--gold);pointer-events:none}
 .cd span{animation:pop .9s}
+.mode{display:inline-flex;align-items:center;gap:8px;font:900 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.mode.live{background:var(--red);color:#fff;animation:tw 1.6s infinite}.mode.test{background:rgba(255,255,255,.08);color:var(--sage)}
+.qsr{display:grid;gap:12px}
+.qcard{border-radius:18px;border:2px solid var(--line);background:rgba(10,14,20,.75);padding:14px 16px;display:grid;gap:10px}
+.qcard.done{border-color:#3ddc84}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:Anton;text-transform:uppercase;font-size:24px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 200px 70px;gap:10px;align-items:center}
+.qrow .n{font-family:Anton;text-transform:uppercase;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow select,.gin{font:800 17px Montserrat;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:rgba(0,0,0,.45);color:var(--cr);min-height:44px;width:100%}
+.qpts{font-family:Anton;font-size:26px;text-align:right}
+.drawlist{display:grid;gap:8px;max-width:900px;width:100%}
+.dl2{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(10,14,20,.75);border:2px solid var(--line);font-family:Anton;text-transform:uppercase;font-size:24px}
+.dl2 .sh{color:var(--gold)}
+.roll{animation:tw .15s infinite}
+.gtab{width:100%;border-collapse:separate;border-spacing:6px}
+.gtab th{font:800 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);text-align:left}
+.gtab td{background:rgba(10,14,20,.7);border-radius:12px;padding:8px 10px;vertical-align:middle}
+.gtab .nm{font-family:Anton;text-transform:uppercase;font-size:20px}
+.gtab .dr{font-weight:800;font-size:13px;color:var(--gold);margin-bottom:4px}
+.gtab .sum{font-family:Anton;font-size:30px;color:var(--gold);text-align:center}
+.thclock{font-family:Anton;font-size:clamp(80px,10vw,160px);line-height:1;color:var(--cr);text-align:center;font-variant-numeric:tabular-nums}
+.thl{display:grid;gap:10px;width:100%;max-width:1100px}
+.thr{display:grid;grid-template-columns:60px 50px minmax(0,1fr) 220px;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(10,14,20,.75);border:3px solid var(--line)}
+.thr .r{font-family:Anton;font-size:34px;color:var(--sage)}.thr .i{font-size:36px}
+.thr .t{font-family:Anton;text-transform:uppercase;font-size:28px;line-height:1}
+.thr .c{font-family:Anton;font-size:40px;text-align:right;font-variant-numeric:tabular-nums}
+.thr.go{border-color:#3ddc84;background:rgba(31,164,99,.18)}.thr.go .c{color:#7fe0ad}
+.thr.next{border-color:var(--gold)}.thr.next .c{color:var(--gold)}
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hint{font-family:Anton;font-size:clamp(30px,3.4vw,54px);text-transform:uppercase;text-align:center}
+@media(max-width:800px){.qrow{grid-template-columns:1fr 1fr}.qrow .qpts{grid-column:1/-1}.thr{grid-template-columns:40px 40px 1fr}.thr .c{grid-column:1/-1;text-align:left}.dl2{grid-template-columns:50px 1fr}}
 @media(max-width:800px){.smr{grid-template-columns:1fr 1fr;}.smr .tn{grid-column:1/-1}}
 @media(max-width:800px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.bzrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -262,13 +293,13 @@ const PLAYERS=['Marc','Khoa','Tobi','Lukas','Markus','Julz','Henry','Schmüsli',
 const TD=[{n:'Rentiere',i:'🦌',c:'#E5323F'},{n:'Schneemänner',i:'⛄',c:'#4FA8F0'},{n:'Lebkuchen',i:'🍪',c:'#E9A93A'},{n:'Tannen',i:'🎄',c:'#1FA463'},{n:'Glocken',i:'🔔',c:'#D9569B'}];
 const G=[
  {id:'gtw',n:'Guess the Word',e:'🧩',k:'brain',t:'12:30',d:'12:30–13:00',m:1,c:1,r:[['🖼️','Auf dem TV erscheint ein Bilderrätsel aus Bildern und Silben.'],['✍️','Alle Teams schreiben gleichzeitig ihre Lösung auf.'],['⏱️','30 Sekunden pro Rätsel, dann Stifte runter.'],['✅','1 Punkt pro richtiger Lösung.'],['⚖️','Gleichstand: Backup-Rätsel – wer zuerst richtig ruft, gewinnt.']]},
- {id:'qs',n:'Quiet Shooter',e:'🎯',k:'act',t:'13:00',d:'13:00–13:45',m:1,c:1,r:[['🙈','Pro Runde ein:e Schütz:in: Augen verbunden, Nerfgun in der Hand.'],['🤫','Aus jedem anderen Team bewegt sich eine Person leise im Raum.'],['👣','Alle 10 Sekunden ruft der Game Master „Schritt!“ – alle müssen sich bewegen.'],['⏱️','Max. 2 Minuten oder 6 Darts pro Runde.'],['🏆','Überleben bringt 3 Punkte, als Zweite:r getroffen 1, als Erste:r 0.'],['🥽','Schutzbrille auf, Gläser weg, nicht verstecken.']]},
- {id:'qt',n:'Quiz Time',e:'❓',k:'brain',t:'14:00',d:'14:00–15:00',m:2,c:1,r:[['🧩','4 Mini-Spiele, jedes wird einzeln gewertet.'],['⭐','Quiz Time zählt doppelt.'],['🅰️','Die sehr sehr leichten Fünf: 20 Sekunden pro Frage – Vorsicht, Falle.'],['🪜','Hinweisleiter: Je früher richtig, desto mehr Punkte. Falsch = raus.'],['📏','Schätzen mit Spanne: Die engste Spanne mit der Lösung gewinnt.'],['👶','Kinderfoto-Quiz: Wer ist das? 15 Sekunden pro Foto.']]},
- {id:'gtd',n:'Guess the Drawing',e:'✏️',k:'act',t:'15:00',d:'15:00–15:30',m:1,c:1,r:[['🎧','Die Rater:innen gehen raus, Kopfhörer auf.'],['✏️','Die Zeichner:innen malen 9 Begriffe in 90 Sekunden ins 3×3-Raster.'],['🚫','Keine Buchstaben, keine Zahlen.'],['🔍','Die Rater:innen schreiben in 60 Sekunden alle Begriffe auf.'],['🔁','2 Runden, dann Rollen tauschen.'],['✅','1 Punkt pro Begriff – der Wortstamm reicht.']]},
+ {id:'qs',n:'Quiet Shooter',e:'🎯',k:'act',t:'13:00',d:'13:00–13:45',m:1,c:1,r:[['🔀','5 Runden: Jedes Team stellt einmal den Schützen – Reihenfolge und Schütze werden ausgelost.'],['🙈','Der Schütze hat die Augen verbunden und 8 Schuss in der Nerfgun.'],['🤫','Aus jedem der anderen 4 Teams bewegt sich eine Person leise im Raum.'],['🎯','Als Erste:r getroffen = 0 Punkte, als Zweite:r = 1, als Dritte:r = 2, Last Man Standing = 3.'],['➖','Schafft der Schütze keine 3 Treffer: −1 Punkt für sein Team pro fehlendem Treffer.'],['🥽','Schutzbrille auf, Gläser weg, nicht verstecken.']]},
+ {id:'qt',n:'Quiz Time',e:'❓',k:'brain',t:'14:00',d:'14:00–15:00',m:1,c:1,r:[['🧩','4 Mini-Spiele, die Punkte aller vier werden zusammengezählt.'],['🔔','Wer die Antwort weiß, buzzert. Falsch = für diese Frage gesperrt.'],['🅰️','Die sehr sehr leichten Fünf, Schätzen mit Spanne, Kinderfoto-Quiz: 1 Punkt pro richtiger Antwort.'],['🪜','Hinweisleiter: Richtig nach Hinweis 1 = 5 Punkte, nach Hinweis 2 = 4 … nach Hinweis 5 = 1.']]},
+ {id:'gtd',n:'Guess the Drawing',e:'✏️',k:'act',t:'15:00',d:'15:00–15:30',m:1,c:1,r:[['🔁','3 Runden: Jede:r zeichnet einmal, in Runde 3 entscheidet das Los, wer nochmal malt.'],['🎧','Die Rater:innen gehen raus, Kopfhörer auf.'],['✏️','Die Zeichner:innen malen 9 Begriffe in 90 Sekunden ins 3×3-Raster.'],['🚫','Keine Buchstaben, keine Zahlen.'],['🔍','Die Rater:innen schreiben in 60 Sekunden alle Begriffe auf.'],['✅','1 Punkt pro erratenem Begriff – max. 9 pro Runde.']]},
  {id:'sis',n:'Der Song im Song',e:'🎵',k:'brain',t:'16:30',d:'16:30–17:00',m:1,c:1,r:[['🎵','15 Song-Ausschnitte laufen.'],['🔔','Wer zuerst buzzert, darf antworten – 5 Sekunden Zeit.'],['🎤','Interpret 1 Punkt, Titel 1 Punkt.'],['❌','Falsch = Team für diesen Song gesperrt, der Song läuft weiter.'],['⏱️','30 Sekunden kein Buzzer = Auflösung.']]},
- {id:'wwm',n:'Wer weiß mehr?',e:'🗣️',k:'brain',t:'17:00',d:'17:00–17:30',m:1,c:1,r:[['📂','Eine Kategorie, 30 verdeckte Begriffe auf dem Fernseher.'],['📱','Jedes Team schickt per Handy Begriffe – so viele es will.'],['🔄','Treffer: Die Kachel dreht sich um und färbt sich in eurer Teamfarbe.'],['⚡','Wer einen Begriff zuerst schickt, bekommt die Kachel.'],['🏆','Jede Kachel = 1 Punkt. Die meisten Kacheln gewinnen die Kategorie.']]},
+ {id:'wwm',n:'Wer weiß mehr?',e:'🗣️',k:'brain',t:'17:00',d:'17:00–17:30',m:1,c:1,r:[['📂','Eine Kategorie, 30 verdeckte Begriffe auf dem Fernseher.'],['📱','Jedes Team schickt per Handy Begriffe – so viele es will.'],['🔄','Treffer: Die Kachel dreht sich um und färbt sich in eurer Teamfarbe.'],['⚡','Wer einen Begriff zuerst schickt, bekommt die Kachel.'],['🏆','Wer am Ende einer Kategorie die meisten Kacheln hat, gewinnt die Runde: 1 Punkt.']]},
  {id:'sm',n:'Soulmates',e:'💞',k:'brain',t:'17:30',d:'17:30–18:00',m:1,c:1,r:[['📱','Pro Team ein Handy. Die Kategorie steht auf dem Fernseher.'],['✍️','Spieler:in 1 tippt ein Wort und reicht ein – endgültig, kein Zurück.'],['🙈','Handy weitergeben: Spieler:in 2 tippt, ohne das erste Wort zu sehen.'],['⏳','Sind alle Teams fertig: Countdown, dann wird Team für Team aufgedeckt.'],['💞','Gleiches Wort = 1 Punkt. Tippfehler, Plural und Nachname allein zählen.'],['🚫','Wer das „außer“-Wort tippt, bekommt keinen Punkt.']]},
- {id:'th',n:'Treasure Hunt',e:'🎁',k:'act',t:'18:00',d:'18:00–19:30',m:0,c:1,fin:1,r:[['🏁','Start nach Gesamtranking: Platz 1 sofort, jeder weitere Platz 3 Minuten später.'],['📱','Die Rätsel kommen per WhatsApp.'],['🔓','Jede richtige Lösung schaltet die nächste Station frei.'],['🍺','Letzte Station: Arian’s Pub – Codewort sagen, Objekt abholen.'],['🏠','Wer zuerst mit dem Objekt in der Wohnung ist, gewinnt.'],['💡','Joker nach 10 Minuten: ein Tipp gegen 2 Minuten Strafzeit.']]}
+ {id:'th',n:'Treasure Hunt',e:'🎁',k:'act',t:'18:00',d:'18:00–19:30',m:0,c:1,fin:1,r:[['🏁','Start nach Gesamtpunktestand: Platz 1 sofort, jeder weitere Platz 5 Minuten später.'],['📱','Die Rätsel kommen per WhatsApp.'],['🔓','Jede richtige Lösung schaltet die nächste Station frei.'],['🍺','Letzte Station: Arian’s Pub – Codewort sagen, Objekt abholen.'],['🏠','Wer zuerst mit dem Objekt in der Wohnung ist, gewinnt.'],['💡','Joker nach 10 Minuten: ein Tipp gegen 2 Minuten Strafzeit.']]}
 ];
 const AG=[['11:45','🎄','Ankommen & Intro'],'gtw','qs',['13:45','☕','Pause'],'qt','gtd',['15:30','🍽️','Late Lunch'],'sis','wwm','sm','th'];
 const SC=G.filter(g=>g.m>0);
@@ -319,7 +350,7 @@ const TC=['#ffd9a8','#bfe3ff','#d7f5c9','#ffd0e4','#e6dcff','#fff1a8','#c9f2ee']
 const HOST='jas-eoy26-sartorius17-x7q2k';
 const POPT=/[?&]local\b/.test(location.search)?{host:'127.0.0.1',port:9000,path:'/myapp',secure:false}:{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={teams:null,scores:{},done:{},winner:null};
+let S={teams:null,scores:{},done:{},winner:null,mode:'test'};
 let V={v:'cover',g:null,step:0,tab:'dash'};
 
 try{const l=localStorage.getItem('eoy26');if(l)S=JSON.parse(l)}catch(e){}
@@ -331,7 +362,7 @@ const N=()=>S.teams?S.teams.length:5;
 function starsFor(gid){
   const g=G.find(x=>x.id===gid);if(!S.done[gid]||!g.m)return null;
   const p=S.scores[gid]||[];
-  return p.map(v=>{const rk=1+p.filter(o=>(+o||0)>(+v||0)).length;return (N()-rk+1)*g.m});
+  return p.map(v=>{const rk=1+p.filter(o=>(+o||0)>(+v||0)).length;return N()-rk});
 }
 function totals(){const t=new Array(N()).fill(0);SC.forEach(g=>{const s=starsFor(g.id);if(s)s.forEach((v,i)=>t[i]+=v)});return t}
 function ranks(arr){return arr.map(v=>1+arr.filter(o=>o>v).length)}
@@ -359,10 +390,10 @@ function tStop(){clearInterval(TM.iv);TM.iv=null;TM.left=0;TM.paused=false;paint
 /* views */
 function scorebar(){
   const t=totals(),rk=ranks(t),cg=cum(),last=cg.length>1?cg[cg.length-1].map((v,i)=>v-cg[cg.length-2][i]):null;
-  return `<div class="sbar"><button class="logo" data-a="home" aria-label="Zum Dashboard">End of Year<b>Games 2026</b></button>${S.teams.map((tm,i)=>`<div class="st${rk[i]===1&&t[i]>0?' lead':''}" style="--tc:${tm.c}"><span class="rk">#${rk[i]}</span><div class="ic">${tm.i}</div><div class="nm">${esc(tm.n)}</div><div class="pl">${tm.p.map(esc).join(' & ')}${last&&last[i]?` <span class="dl">+${last[i]}</span>`:''}</div><div class="pts">${t[i]}<small>Sterne</small></div></div>`).join('')}</div>
-  <div class="tabs"><button class="tab" data-a="tab" data-t="dash" aria-current="${V.v==='dash'}">Dashboard</button><button class="tab" data-a="tab" data-t="ana" aria-current="${V.v==='ana'}">Analytics</button><button class="tab" data-a="tab" data-t="connect" aria-current="${V.v==='connect'}">📱 Handys ${phoneCount()}/5</button><span class="sp"></span><button class="tab" data-a="cover">Deckblatt</button><button class="tab" data-a="teams">Teams</button></div>`;
+  return `<div class="sbar"><button class="logo" data-a="home" aria-label="Zum Dashboard">End of Year<b>Games 2026</b></button>${S.teams.map((tm,i)=>`<div class="st${rk[i]===1&&t[i]>0?' lead':''}" style="--tc:${tm.c}"><span class="rk">#${rk[i]}</span><div class="ic">${tm.i}</div><div class="nm">${esc(tm.n)}</div><div class="pl">${tm.p.map(esc).join(' & ')}${last&&last[i]?` <span class="dl">+${last[i]}</span>`:''}</div><div class="pts">${t[i]}<small>Punkte</small></div></div>`).join('')}</div>
+  <div class="tabs"><button class="tab" data-a="tab" data-t="dash" aria-current="${V.v==='dash'}">Dashboard</button><button class="tab" data-a="tab" data-t="ana" aria-current="${V.v==='ana'}">Analytics</button><button class="tab" data-a="tab" data-t="connect" aria-current="${V.v==='connect'}">📱 Handys ${phoneCount()}/5</button><span class="sp"></span>${S.mode==='live'?'<span class="mode live">● Live</span><button class="tab" data-a="golend">■ Spiel beenden</button>':'<span class="mode test">Testmodus</span><button class="tab" data-a="golive" style="border-color:var(--red)">▶ Spiel offiziell starten</button>'}<button class="tab" data-a="cover">Deckblatt</button><button class="tab" data-a="teams">Teams</button></div>`;
 }
-function vCover(){return `<section class="cover"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><button class="btn red" data-a="${S.teams?'home':'teams'}">${S.teams?'Weiter zum Dashboard':'Teams auslosen'} →</button></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span></div></section>`}
+function vCover(){return `<section class="cover"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span></div></section>`}
 let drawing=false;
 function vTeams(){
   const t=S.teams;
@@ -375,7 +406,7 @@ function vTeams(){
 async function draw(){
   if(drawing)return;drawing=true;
   const sh=PLAYERS.slice();for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}
-  S={teams:null,scores:{},done:{},winner:null};render();
+  S={teams:null,scores:{},done:{},winner:null,mode:S.mode||'test'};render();
   const chips=[...document.querySelectorAll('.pchip')],wait=ms=>new Promise(r=>setTimeout(r,ms));
   const teams=TD.map(d=>({n:d.n,i:d.i,c:d.c,p:[]}));
   for(let k=0;k<sh.length;k++){
@@ -395,7 +426,7 @@ function vDash(){
   return scorebar()+`<div class="dash"><section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 class="h" style="font-size:clamp(40px,4vw,64px)">Tages<span class="gold">plan</span></h2><span class="lab">🧠 Brain · 🏃 Activity</span></div><hr class="rule" style="margin-bottom:12px"><div class="ag">${AG.map(a=>{
     if(Array.isArray(a))return `<div class="ai x"><span class="tm">${a[0]}</span><span class="em">${a[1]}</span><span class="nm">${a[2]}</span></div>`;
     const g=G.find(x=>x.id===a),dn=g.m?S.done[g.id]:!!S.winner,now=nx&&nx.id===g.id;
-    let tag='';if(dn){const s=starsFor(g.id);const w=s?s.indexOf(Math.max(...s)):S.winner;tag=`<span class="tag ok">✓ ${S.teams[w]?S.teams[w].i:''}</span>`}else if(g.fin)tag='<span class="tag">Finale</span>';else if(g.m===2)tag='<span class="tag">⭐×2</span>';
+    let tag='';if(dn){const s=starsFor(g.id);const w=s?s.indexOf(Math.max(...s)):S.winner;tag=`<span class="tag ok">✓ ${S.teams[w]?S.teams[w].i:''}</span>`}else if(g.fin)tag='<span class="tag">Finale</span>';
     return `<button class="ai g${now?' now':''}${dn?' done':''}" data-a="game" data-g="${g.id}"><span class="tm">${g.t}</span><span class="em">${g.k==='brain'?'🧠':'🏃'}</span><span class="nm">${g.n}</span>${tag}</button>`}).join('')}</div></section>
   <aside class="side"><div class="panel"><div class="lab">Tabelle</div><div class="lb">${order.map(i=>`<div class="lbr" style="--tc:${S.teams[i].c}"><span class="r">${rk[i]}</span><span class="i">${S.teams[i].i}</span><div><div class="t">${esc(S.teams[i].n)}</div><div class="trk"><i style="width:${t[i]/max*100}%"></i></div></div><span class="v">${t[i]}</span></div>`).join('')}</div></div>
   <div class="panel">${momentum()}</div>
@@ -407,7 +438,7 @@ function momentum(){
   const rNow=ranks(c[L]),rOld=ranks(base),climb=rNow.map((r,i)=>rOld[i]-r);
   let bi=climb.indexOf(Math.max(...climb));if(climb[bi]<=0)bi=gain.indexOf(Math.max(...gain));
   const tm=S.teams[bi];
-  return `<div class="lab">Momentum · letzte ${Math.min(2,L)} Spiele</div><div class="mom" style="color:${tm.c}">${tm.i} ${esc(tm.n)} ${climb[bi]>0?'holt auf':'ist heiß'}</div><p class="note" style="font-size:15px">+${gain[bi]} Sterne${climb[bi]>0?` · ${climb[bi]} Platz${climb[bi]>1?'e':''} nach oben`:''} · jetzt Platz ${rNow[bi]}</p>`;
+  return `<div class="lab">Momentum · letzte ${Math.min(2,L)} Spiele</div><div class="mom" style="color:${tm.c}">${tm.i} ${esc(tm.n)} ${climb[bi]>0?'holt auf':'ist heiß'}</div><p class="note" style="font-size:15px">+${gain[bi]} Punkte${climb[bi]>0?` · ${climb[bi]} Platz${climb[bi]>1?'e':''} nach oben`:''} · jetzt Platz ${rNow[bi]}</p>`;
 }
 /* game */
 const SECS=g=>g.c?[['s-cover','Deckblatt'],['s-rules','Regeln'],['s-play','Spiel'],['s-pts','Punkte']]:[['s-cover','Deckblatt'],['s-rules','Regeln'],['s-pts','Punkte']];
@@ -418,12 +449,12 @@ function playHTML(g){
 }
 function vGame(){
   const g=G.find(x=>x.id===V.g),sx=SECS(g);
-  const cover=`<div class="gcov"><div class="lab">${g.k==='brain'?'🧠 Brain':'🏃 Activity'} · ${g.d}</div><div class="em">${g.e}</div><h1 class="h"><span class="bar">${g.n}</span></h1>${g.m===2?'<span class="tag">Zählt doppelt ⭐×2</span>':''}${g.fin?'<span class="tag">Finale</span>':''}<div class="scrollhint" style="margin-top:30px">▼ Runter zu den Regeln</div></div>`;
+  const cover=`<div class="gcov"><div class="lab">${g.k==='brain'?'🧠 Brain':'🏃 Activity'} · ${g.d}</div><div class="em">${g.e}</div><h1 class="h"><span class="bar">${g.n}</span></h1>${g.fin?'<span class="tag">Finale</span>':''}<div class="scrollhint" style="margin-top:30px">▼ Runter zu den Regeln</div></div>`;
   const rules=`<div><div class="lab">${g.e} ${g.n}</div><h2 class="h gh">So <span class="gold">geht’s</span></h2><div class="rules">${g.r.map(r=>`<div class="rc"><div class="i">${r[0]}</div><p>${r[1]}</p></div>`).join('')}</div></div>`;
   return `<div class="hdr">${scorebar()}<div class="gnav2"><button class="tab" data-a="home">← Dashboard</button><span class="gt">${g.e} ${g.n}</span>${sx.map(([id,l])=>`<button class="tab" data-a="jump" data-s="${id}">${l}</button>`).join('')}</div></div>
   <section class="gsec" id="s-cover">${cover}</section><section class="gsec" id="s-rules">${rules}</section>${g.c?`<section class="gsec" id="s-play">${playHTML(g)}</section>`:''}<section class="gsec" id="s-pts">${points(g)}</section>`;
 }
-function rePlay(){const g=G.find(x=>x.id===V.g),e=document.getElementById('s-play');if(g&&e){e.innerHTML=playHTML(g);paintT()}else render()}
+function rePlay(){const g=G.find(x=>x.id===V.g),e=document.getElementById('s-play');if(g&&e){e.innerHTML=playHTML(g);paintT();if(g.id==='th')thStart()}else render()}
 function curSec(){const ss=[...document.querySelectorAll('.gsec')];let k=0;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<window.innerHeight*.4)k=i});return {ss,k}}
 let RB={f:'p',i:0,sol:false};
 function content(g){
@@ -433,17 +464,84 @@ function content(g){
     <div class="rcard">${r.x.map(x=>typeof x==='string'?`<span class="op">${x}</span>`:`<div class="tile"><span>${x[0]}</span><small>${x[1]}</small></div>`).join('')}</div>
     <div class="ans"><b>${r.a}</b><p>${r.h}</p></div>
     <div class="row" style="justify-content:center"><button class="btn ghost" data-a="rbm" data-d="-1">◀</button><button class="btn gold" data-a="rbs">Auflösen</button><button class="btn ghost" data-a="rbm" data-d="1">▶</button><span class="lab">${RB.i%L.length+1} / ${L.length}</span><button class="btn ghost" data-a="tstart" data-s="30">⏱ 30 Sek.</button><button class="btn ghost" data-a="tpause">${TM.paused?'▶ Weiter':'⏸ Pause'}</button><span class="tmr" id="tmr" style="font-size:44px">${fmt(TM.iv?TM.left:30)}</span></div>${buzzPanel('gtw')}</div>`}
-  if(g.id==='qs')return `<div class="gcov"><div class="lab">Runde läuft · max. 6 Darts</div>${tmrHTML(120)}<div class="shout" id="shout"></div><p class="note">Beim Start ruft der Bildschirm alle 10 Sekunden „Schritt!“.</p></div>`;
-  if(g.id==='qt')return `<div><h2 class="h gh">4 <span class="gold">Mini-Spiele</span></h2><div class="cards" style="margin-top:22px">${QTM.map(q=>`<div class="cbtn"><span class="tag" style="justify-self:start">${q[0]}</span><div class="h">${q[1]}</div><div class="note">${q[2]}</div><div class="ph">Inhalt folgt</div></div>`).join('')}</div></div>`;
-  if(g.id==='gtd')return `<div class="gcov"><div class="lab">Zeichnen 90 Sek. · Raten 60 Sek.</div>${tmrHTML([90,60])}</div>`;
+  if(g.id==='qs')return qsHTML();
+  if(g.id==='qt')return qtHTML();
+  if(g.id==='gtd')return gtdHTML();
   if(g.id==='sis')return songs();
   if(g.id==='wwm')return wwm();
   if(g.id==='sm')return soul();
-  if(g.id==='th'){const t=totals(),o=S.teams.map((x,i)=>i).sort((a,b)=>t[b]-t[a]);
-    return `<div><h2 class="h gh">Start<span class="gold">reihenfolge</span></h2><div class="lb" style="max-width:820px;margin-top:20px">${o.map((i,k)=>`<div class="lbr" style="--tc:${S.teams[i].c}"><span class="r">${k+1}</span><span class="i">${S.teams[i].i}</span><div class="t">${esc(S.teams[i].n)}<div class="note">${S.teams[i].p.map(esc).join(' & ')} · ${t[i]} Sterne</div></div><span class="v">${k?'+'+k*3+' Min':'Sofort'}</span></div>`).join('')}</div><p class="note">Gleichstand im Ranking: Stechen mit einer Schätzfrage.</p></div>`}
+  if(g.id==='th')return thHTML();
   return '';
 }
 let SG={files:[],cur:-1,buzz:null,lock:[]};let audio=null;
+/* --- Quiet Shooter --- */
+function qsOf(){if(!S.qs)S.qs={order:null,shooter:null,rounds:[]};return S.qs}
+function qsCalc(){const q=qsOf(),pts=new Array(N()).fill(0);if(!q.order)return pts;
+  q.rounds.forEach((r,ri)=>{if(!r||!r.done)return;const sh=q.order[ri];let hits=0;Object.entries(r.pl||{}).forEach(([t,v])=>{v=+v;if(v>=1&&v<=3){hits++;pts[+t]+=v-1}else if(v===4)pts[+t]+=3});pts[sh]-=Math.max(0,3-hits)});return pts}
+function qsSync(){S.scores.qs=qsCalc();save();ptsSync()}
+let QSR=false;
+function qsHTML(){
+  const q=qsOf();
+  if(!q.order)return `<div class="gcov"><div class="lab">Vor dem Start</div><h2 class="h gh">Wer <span class="gold">schießt</span> wann?</h2><div class="drawlist" id="qsdraw">${S.teams.map((t,i)=>`<div class="dl2"><span class="r">R${i+1}</span><span>?</span><span class="sh">?</span></div>`).join('')}</div><button class="btn red" data-a="qsdraw">🎲 Reihenfolge &amp; Schützen auslosen</button></div>`;
+  const pts=qsCalc();
+  return `<div style="display:grid;gap:18px;width:100%"><div class="gcov" style="gap:10px"><div class="lab">2 Minuten pro Runde · alle 10 Sek. „Schritt!“</div>${tmrHTML(120)}<div class="shout" id="shout"></div></div>
+  <div class="qsr">${q.order.map((sh,ri)=>{const r=q.rounds[ri]||{pl:{}},st=S.teams[sh],sn=st.p[q.shooter[ri]];return `<div class="qcard${r.done?' done':''}"><div class="qhead"><span class="tag">Runde ${ri+1}</span><span style="color:${st.c}">🎯 ${esc(sn)} · ${st.i} ${esc(st.n)}</span><span style="flex:1"></span>${r.done?`<span class="tag ok">✓ gewertet</span><button class="btn ghost" data-a="qsopen" data-r="${ri}">Bearbeiten</button>`:`<button class="btn gold" data-a="qsdone" data-r="${ri}">Runde werten</button>`}</div>
+    ${S.teams.map((t,ti)=>ti===sh?'':`<div class="qrow"><span class="n" style="color:${t.c}">${t.i} ${esc(t.n)}</span><select data-qs="${ri}" data-t="${ti}" aria-label="Platz ${esc(t.n)} Runde ${ri+1}" ${r.done?'disabled':''}>${[['','– Ergebnis –'],['1','1. getroffen · 0'],['2','2. getroffen · 1'],['3','3. getroffen · 2'],['4','überlebt · 3']].map(([v,l])=>`<option value="${v}" ${String(r.pl[ti]||'')===v?'selected':''}>${l}</option>`).join('')}</select><span class="qpts">${r.pl[ti]?(+r.pl[ti]===4?3:+r.pl[ti]-1):''}</span></div>`).join('')}
+    <div class="note">Treffer: ${Object.values(r.pl).filter(v=>+v>=1&&+v<=3).length} / 3 · Schützen-Team: ${-Math.max(0,3-Object.values(r.pl).filter(v=>+v>=1&&+v<=3).length)} Pkt${r.done?'':' (zählt erst nach „Runde werten“)'}</div></div>`}).join('')}</div>
+  <div class="wwc">${S.teams.map((t,i)=>`<span style="--tc:${t.c}">${t.i} ${pts[i]}</span>`).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-a="qsredraw">Neu auslosen</button></div></div>`;
+}
+async function qsDraw(){
+  if(QSR)return;QSR=true;const n=N(),order=shuf(n),shooter=order.map(()=>Math.random()<.5?0:1);
+  const box=document.getElementById('qsdraw');const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  if(box){const rows=[...box.children];
+    for(let ri=0;ri<n;ri++){const row=rows[ri],cells=row.children;
+      for(let k=0;k<10;k++){const tt=S.teams[Math.floor(Math.random()*n)];cells[1].innerHTML=`<span class="roll" style="color:${tt.c}">${tt.i} ${esc(tt.n)}</span>`;await wait(70)}
+      const t=S.teams[order[ri]];cells[1].innerHTML=`<span class="pop" style="color:${t.c}">${t.i} ${esc(t.n)}</span>`;
+      for(let k=0;k<8;k++){cells[2].innerHTML=`<span class="roll">${esc(t.p[k%2])}</span>`;await wait(90)}
+      cells[2].innerHTML=`<span class="pop">🎯 ${esc(t.p[shooter[ri]])}</span>`;await wait(350)}}
+  const q=qsOf();q.order=order;q.shooter=shooter;q.rounds=order.map(()=>({pl:{},done:false}));QSR=false;qsSync();await wait(900);rePlay();
+}
+/* --- Guess the Drawing --- */
+function gtdOf(){if(!S.gtd)S.gtd={dr:null,pts:[]};return S.gtd}
+function gtdCalc(){const g=gtdOf(),pts=new Array(N()).fill(0);(g.pts||[]).forEach((r,i)=>{if(r)r.forEach(v=>pts[i]+=(+v||0))});return pts}
+function gtdHTML(){
+  const g=gtdOf();
+  if(!g.dr)return `<div class="gcov"><div class="lab">Vor dem Start</div><h2 class="h gh">Wer <span class="gold">malt</span> wann?</h2><p class="note">Runde 1 und 2: jede:r einmal. Runde 3: das Los entscheidet.</p><button class="btn red" data-a="gtddraw">🎲 Zeichner auslosen</button></div>`;
+  const sum=gtdCalc();
+  return `<div style="display:grid;gap:18px;width:100%"><div class="gcov" style="gap:10px"><div class="lab">Zeichnen 90 Sek. · Raten 60 Sek.</div>${tmrHTML([90,60])}</div>
+  <table class="gtab"><thead><tr><th>Team</th><th>Runde 1</th><th>Runde 2</th><th>Runde 3</th><th>Summe</th></tr></thead><tbody>${S.teams.map((t,i)=>`<tr><td class="nm" style="color:${t.c}">${t.i} ${esc(t.n)}</td>${[0,1,2].map(r=>`<td><div class="dr">✏️ ${esc(t.p[g.dr[i][r]])}</div><input class="gin" type="number" inputmode="numeric" min="0" max="9" data-gtd="${i}" data-r="${r}" value="${esc((g.pts[i]||[])[r]??'')}" placeholder="0–9" aria-label="${esc(t.n)} Runde ${r+1}"></td>`).join('')}<td class="sum" id="gsum${i}">${sum[i]}</td></tr>`).join('')}</tbody></table>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-a="gtddraw">Zeichner neu auslosen</button></div></div>`;
+}
+/* --- Quiz Time --- */
+let QT={m:0,hint:1};
+function qtHTML(){
+  const q=QTM[QT.m];
+  return `<div style="display:grid;gap:16px;width:100%;justify-items:center;text-align:center"><div class="qtabs">${QTM.map((x,i)=>`<button class="tab" data-a="qtm" data-i="${i}" aria-current="${QT.m===i}">${x[0]} · ${x[1]}</button>`).join('')}</div>
+  <h2 class="h" style="font-size:clamp(40px,4.6vw,80px)"><span class="bar">${q[1]}</span></h2><div class="note">${q[2]}</div>
+  ${QT.m===1?`<div class="hint">Hinweis <span class="gold">${QT.hint}</span> / 5 · richtig jetzt = <span class="gold">${6-QT.hint} Pkt</span></div><div class="row" style="justify-content:center"><button class="btn gold" data-a="qthint" ${QT.hint>=5?'disabled':''}>Nächster Hinweis ▶</button></div>`:''}
+  <div class="ph" style="width:min(900px,100%)">Fragen folgen – sobald du sie schickst, baue ich sie hier ein.</div>
+  ${buzzPanel('qt')}</div>`;
+}
+function bzVal(){return L.gid==='qt'&&QT.m===1?6-QT.hint:1}
+/* --- Treasure Hunt start clock --- */
+const THSTEP=5*60;
+function thOf(){if(!S.th)S.th={acc:0,t0:null};return S.th}
+function thEl(){const t=thOf();return Math.floor((t.acc+(t.t0?Date.now()-t.t0:0))/1000)}
+let thIv=null;
+function thHTML(){
+  const t=totals(),o=S.teams.map((x,i)=>i).sort((a,b)=>t[b]-t[a]),run=!!thOf().t0;
+  return `<div style="display:grid;gap:18px;width:100%;justify-items:center"><div class="lab">Startreihenfolge nach Gesamtpunktestand · alle 5 Minuten startet das nächste Team</div>
+  <div class="thclock" id="thclock">${fmt(thEl())}</div>
+  <div class="row" style="justify-content:center"><button class="btn ${run?'ghost':'red'}" data-a="thrun">${run?'⏸ Pause':thEl()?'▶ Weiter':'▶ Startuhr starten'}</button><button class="btn ghost" data-a="threset">↺ Zurücksetzen</button></div>
+  <div class="thl">${o.map((i,k)=>`<div class="thr" id="thr${k}" style="--tc:${S.teams[i].c}"><span class="r">${k+1}.</span><span class="i">${S.teams[i].i}</span><div><div class="t" style="color:${S.teams[i].c}">${esc(S.teams[i].n)}</div><div class="note">${S.teams[i].p.map(esc).join(' & ')} · ${t[i]} Punkte</div></div><span class="c" id="thc${k}"></span></div>`).join('')}</div>
+  <p class="note">Gleichstand im Ranking: Stechen mit einer Schätzfrage.</p></div>`;
+}
+function thTick(){const c=document.getElementById('thclock');if(!c){clearInterval(thIv);thIv=null;return}const e=thEl();c.textContent=fmt(e);
+  for(let k=0;k<N();k++){const row=document.getElementById('thr'+k),cell=document.getElementById('thc'+k);if(!row)continue;const st=k*THSTEP,left=st-e;
+    row.classList.toggle('go',left<=0&&(e>0||k===0)&&(thOf().t0||e>0));row.classList.toggle('next',left>0&&left<=THSTEP&&!!thOf().t0);
+    cell.textContent=(e===0&&!thOf().t0)?(k?'+'+k*5+' Min':'Sofort'):left<=0?'🏃 LOS!':'in '+fmt(left)}}
+function thStart(){if(!thIv)thIv=setInterval(thTick,500);thTick()}
 function songs(){
   return `<div style="display:grid;gap:18px;justify-items:center;text-align:center">${buzzPanel('sis')}
   <div class="row" style="justify-content:center"><label class="btn gold" style="display:inline-flex;align-items:center">🎵 Songs laden<input type="file" id="sfile" accept="audio/*" multiple hidden></label><button class="btn ghost" data-a="spause">⏯ Pause</button></div>
@@ -532,38 +630,40 @@ function wwm(){
 }
 function wCountHTML(){const cnt=wCounts(WD.cat);return S.teams.map((t,i)=>`<span style="--tc:${t.c}">${t.i} ${cnt[i]}</span>`).join('')}
 function wFeedHTML(){return WD.feed.slice(0,6).map(f=>`<span style="border-color:${S.teams[f.t]?S.teams[f.t].c:'#555'}">${S.teams[f.t]?S.teams[f.t].i:''} ${esc(f.w)} ${f.ok===true?'✅':f.ok==='dup'?'↩︎ schon weg':'❌'}</span>`).join('')}
-function wWinText(){if(WD.cat<0)return '';const c=WWC[WD.cat],ws=wsOf(WD.cat);if(Object.keys(ws.rev).length<c.w.length)return '';const cnt=wCounts(WD.cat),mx=Math.max(...cnt);if(mx<=0)return 'Keiner hat getroffen';const w=cnt.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);return '🏆 '+w.map(i=>S.teams[i].i+' '+esc(S.teams[i].n)).join(' & ')+' gewinnt die Kategorie'}
+function wWinText(){if(WD.cat<0)return '';const c=WWC[WD.cat],ws=wsOf(WD.cat);if(Object.keys(ws.rev).length<c.w.length)return '';const cnt=wCounts(WD.cat),mx=Math.max(...cnt);if(mx<=0)return 'Keiner hat getroffen';const w=cnt.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);return '🏆 '+w.map(i=>S.teams[i].i+' '+esc(S.teams[i].n)).join(' & ')+' gewinnt die Kategorie · +1 Punkt'}
 function wUpdate(k){const ws=wsOf(WD.cat),el=document.getElementById('wt'+k);if(el){const t=ws.rev[k],tm=t>=0&&S.teams[t];el.style.setProperty('--tc',tm?tm.c:'#444');el.querySelector('.b').innerHTML=(tm?`<i>${tm.i}</i>`:'')+esc(wLabel(WWC[WD.cat].w[k]));void el.offsetWidth;el.classList.add(t>=0?'on':'gone')}
   const a=document.getElementById('wwcount');if(a)a.innerHTML=wCountHTML();const b=document.getElementById('wwin');if(b)b.innerHTML=wWinText();const f=document.getElementById('wfeed');if(f)f.innerHTML=wFeedHTML();
   const h=document.querySelector('.hdr .sbar');if(h){const tmp=document.createElement('div');tmp.innerHTML=scorebar();const ns=tmp.querySelector('.sbar');if(ns)h.replaceWith(ns)}}
+function wFinish(cat){const ws=wsOf(cat);if(ws.won)return;const cnt=wCounts(cat),mx=Math.max(...cnt);ws.won=true;if(mx>0)cnt.forEach((v,i)=>{if(v===mx)addPt('wwm',i,1)});save();const b=document.getElementById('wwin');if(b)b.innerHTML=wWinText()}
 function wGuess(t,word){
   if(WD.cat<0||!WD.open||!S.teams||!S.teams[t])return 'closed';
   word=String(word||'').slice(0,40).trim();if(!word)return false;
   const c=WWC[WD.cat],ws=wsOf(WD.cat);let res=false,hit=-1;
   c.w.forEach((e,k)=>{if(res===true)return;if(wMatch(word,e)){if(ws.rev[k]===undefined){res=true;hit=k}else if(res===false)res='dup'}});
-  if(res===true){ws.rev[hit]=t;addPt('wwm',t,1)}
+  if(res===true){ws.rev[hit]=t;save();if(Object.keys(ws.rev).length>=c.w.length)wFinish(WD.cat)}
   WD.feed.unshift({t,w:res===true?wLabel(c.w[hit]):word,ok:res});WD.feed=WD.feed.slice(0,12);
   wUpdate(hit);if(res===true&&hit>=0){}liveWrite();return res;
 }
 function points(g){
   if(g.fin)return `<div style="max-width:900px"><h2 class="h gh">Wer hat den <span class="gold">Schatz?</span></h2><div class="tplay" style="justify-content:flex-start;margin-top:22px">${S.teams.map((t,i)=>`<button class="tp${S.winner===i?'':''}" data-a="win" data-i="${i}" style="border-color:${t.c};${S.winner===i?'background:'+t.c:''}">${t.i} ${esc(t.n)}</button>`).join('')}</div>${S.winner!=null?`<div class="mom" style="margin-top:26px">🏆 ${S.teams[S.winner].i} ${esc(S.teams[S.winner].n)} gewinnt die End of Year Games 2026!</div>`:''}</div>`;
-  const p=S.scores[g.id]||[],tmp=p.length?p:new Array(N()).fill('');
-  return `<div style="max-width:900px;width:100%"><h2 class="h gh">Punkte <span class="gold">eintragen</span></h2><p class="note">Spielpunkte eintragen, die Sterne rechnet das Dashboard: Platz 1 = ${N()*g.m} ⭐, Platz ${N()} = ${g.m} ⭐. Gleichstand teilt sich den besseren Platz.</p>
-  <table class="ptab"><tbody>${S.teams.map((t,i)=>`<tr><td style="font-size:30px">${t.i}</td><td><b style="font-family:Anton;font-size:26px;text-transform:uppercase">${esc(t.n)}</b><div class="note">${t.p.map(esc).join(' & ')}</div></td><td><input type="number" inputmode="numeric" min="0" data-pin="${i}" value="${esc(tmp[i])}" aria-label="Punkte ${esc(t.n)}"></td><td class="stars" id="ps${i}"></td></tr>`).join('')}</tbody></table>
-  <div class="row" style="margin-top:20px"><button class="btn red" data-a="psave">Wertung speichern</button>${S.done[g.id]?'<span class="tag ok">✓ gespeichert</span><button class="btn ghost" data-a="preset">Wertung löschen</button>':''}</div></div>`;
+  const p=S.scores[g.id]||[],tmp=new Array(N()).fill(0).map((_,i)=>p[i]!=null?p[i]:0),dn=S.done[g.id];
+  return `<div style="max-width:900px;width:100%"><div class="lab">Prüfschritt</div><h2 class="h gh">Punkte prüfen &amp; <span class="gold">Spiel beenden</span></h2><p class="note">Links stehen die Spielpunkte aus dem Spiel – bei Bedarf hier korrigieren. Rechts die Punkte für die Gesamtwertung: Platz 1 = ${N()-1}, Platz ${N()} = 0. Gleichstand teilt sich den besseren Platz.</p>
+  <table class="ptab"><tbody>${S.teams.map((t,i)=>`<tr><td style="font-size:30px">${t.i}</td><td><b style="font-family:Anton;font-size:26px;text-transform:uppercase">${esc(t.n)}</b><div class="note">${t.p.map(esc).join(' & ')}</div></td><td><input type="number" inputmode="numeric" data-pin="${i}" value="${esc(tmp[i])}" aria-label="Spielpunkte ${esc(t.n)}"></td><td class="stars" id="ps${i}"></td></tr>`).join('')}</tbody></table>
+  <div class="row" style="margin-top:20px">${dn?'<span class="tag ok">✓ Spiel beendet – Punkte übernommen</span><button class="btn ghost" data-a="psave">Korrektur übernehmen</button><button class="btn ghost" data-a="preset">Spiel wieder öffnen</button>':'<button class="btn red" data-a="pfinish">Spiel beenden &amp; Punkte übernehmen</button>'}</div></div>`;
 }
 function previewStars(){
   const g=G.find(x=>x.id===V.g);if(!g||!g.m)return;
   const ins=[...document.querySelectorAll('[data-pin]')],p=ins.map(x=>x.value===''?null:+x.value);
   if(p.some(v=>v===null)){ins.forEach((x,i)=>{const e=document.getElementById('ps'+i);if(e)e.textContent=''});return}
-  p.forEach((v,i)=>{const rk=1+p.filter(o=>o>v).length;const e=document.getElementById('ps'+i);if(e)e.textContent=((N()-rk+1)*g.m)+' ⭐'});
+  p.forEach((v,i)=>{const rk=1+p.filter(o=>o>v).length;const e=document.getElementById('ps'+i);if(e)e.textContent='→ '+(N()-rk)+' Pkt'});
 }
 /* buzzer */
-let L={gid:null,round:0,open:false,locked:[],first:null};let LV=null;let hp=null,hostOK=false,conns=[],pp=null,pconn=null,connected=false;
+let L={gid:null,round:0,open:false,locked:[],first:null,val:1};
+const BZG=id=>id==='gtw'||id==='sis'||id==='qt';let LV=null;let hp=null,hostOK=false,conns=[],pp=null,pconn=null,connected=false;
 function curGame(){if(V.v==='game')return G.find(x=>x.id===V.g);const i=nowIdx();return G[i]||null}
 function stateMsg(){
   const g=curGame(),t=totals();let mode='cover';
-  if(V.v==='game'&&g&&ST[g.id]&&(g.id==='gtw'||g.id==='sis'))mode='buzz';
+  if(V.v==='game'&&g&&ST[g.id]&&BZG(g.id))mode='buzz';
   if(V.v==='game'&&g&&g.id==='wwm'&&ST.wwm&&WD.cat>=0)mode='words';
   let sm=null;if(V.v==='game'&&g&&g.id==='sm'&&ST.sm&&S.teams){mode='sm';const c=smCat(),st=smOf(c);sm={c,i:SMV.pos,n:SMC[c].n,x:SMC[c].x||[],phase:st.done?'done':SMV.phase,d:S.teams.map((_,i)=>{const a=st.ans[i]||[];return [a[0]!=null,a[1]!=null]}),r:st.done?st.res:{}}}
   const gp=g&&S.scores[g.id]?S.scores[g.id]:[];
@@ -572,7 +672,7 @@ function stateMsg(){
 }
 let lwT=null;
 function liveWrite(){clearTimeout(lwT);lwT=setTimeout(()=>{const m=stateMsg();conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})},60)}
-function newRound(gid){L={gid,round:(L.round||0)+1,open:true,locked:[],first:null};liveWrite();refreshBuzz()}
+function newRound(gid){L={gid,round:(L.round||0)+1,open:true,locked:[],first:null,val:1};if(gid==='qt')QT.hint=1;liveWrite();refreshBuzz()}
 function closeBuzz(){if(L.open){L.open=false;L.first=null;liveWrite()}}
 function buzzIn(i){if(!S.teams||!S.teams[i]||!L.open||L.first!==null||L.locked.includes(i))return;L.first=i;if(audio&&!audio.paused)audio.pause();liveWrite();refreshBuzz()}
 function phonesOf(i){return conns.filter(c=>c.open&&c.team===i).length}
@@ -581,11 +681,12 @@ function buzzPanel(gid){if(L.gid!==gid||!L.open)newRound(gid);return `<div class
 function buzzInner(gid){
   if(!S.teams)return '';const f=L.first!==null?S.teams[L.first]:null,sc=S.scores[gid]||[];
   return `<div class="bzhead" style="color:${f?f.c:'var(--sage)'}">${f?'🔔 '+f.i+' '+esc(f.n)+' ist dran!':L.open?'Buzzer sind scharf':'Buzzer sind zu'}</div>
-  <div class="bzrow">${S.teams.map((t,i)=>{const lk=L.locked.includes(i);return `<div class="bzt${L.first===i?' first':''}${lk?' lock':''}" style="border-color:${t.c}"><div class="n">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${lk?'gesperrt':phonesOf(i)?'Handy da':'kein Handy'}</div><div class="p">${sc[i]||0}</div><div class="b"><button class="bx" data-a="bzlock" data-i="${i}" aria-label="${esc(t.n)} sperren">✕</button><button class="bp" data-a="bzplus" data-i="${i}" aria-label="Punkt für ${esc(t.n)}">+1</button></div><button class="mn" data-a="bzminus" data-i="${i}">−1 korrigieren</button></div>`}).join('')}</div>
+  <div class="bzrow">${S.teams.map((t,i)=>{const lk=L.locked.includes(i);return `<div class="bzt${L.first===i?' first':''}${lk?' lock':''}" style="border-color:${t.c}"><div class="n">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${lk?'gesperrt':phonesOf(i)?'Handy da':'kein Handy'}</div><div class="p">${sc[i]||0}</div><div class="b"><button class="bx" data-a="bzlock" data-i="${i}" aria-label="${esc(t.n)} sperren">✕</button><button class="bp" data-a="bzplus" data-i="${i}" aria-label="Punkt für ${esc(t.n)}">+${bzVal()}</button></div><button class="mn" data-a="bzminus" data-i="${i}">−1 korrigieren</button></div>`}).join('')}</div>
   <div class="row" style="justify-content:center"><button class="btn ghost" data-a="bzround">Neue Runde · alle frei</button><span class="note">Rot = Team für diese Runde sperren · Grün = Punkt · Tasten 1–5 buzzern zum Testen</span></div>`;
 }
 function refreshBuzz(){const e=document.getElementById('bzp');if(e)e.innerHTML=buzzInner(L.gid);const h=document.querySelector('[data-t=connect]');if(h)h.textContent='📱 Handys '+phoneCount()+'/5';if(V.v==='connect')render()}
-function addPt(gid,i,d){if(!gid)return;const n=N(),old=S.scores[gid]||[];S.scores[gid]=new Array(n).fill(0).map((_,k)=>+old[k]||0);S.scores[gid][i]=Math.max(0,S.scores[gid][i]+d);save()}
+function addPt(gid,i,d){if(!gid)return;const n=N(),old=S.scores[gid]||[];S.scores[gid]=new Array(n).fill(0).map((_,k)=>+old[k]||0);S.scores[gid][i]=Math.max(0,S.scores[gid][i]+d);save();ptsSync()}
+function ptsSync(){if(V.v!=='game')return;const g=G.find(x=>x.id===V.g);if(!g||!g.m||S.done[g.id])return;const p=S.scores[g.id]||[];document.querySelectorAll('[data-pin]').forEach(x=>{if(document.activeElement!==x)x.value=p[+x.dataset.pin]!=null?p[+x.dataset.pin]:0});previewStars()}
 function vConnect(){
   return scorebar()+`<div><h2 class="h gh">Handys <span class="gold">verbinden</span></h2><p class="note" style="font-size:16px;max-width:900px">Jedes Team scannt seinen Code mit einem Handy, ohne App und ohne Login. Am besten sind alle Handys im WLAN. Grüner Punkt = Handy ist verbunden.</p>
   <div class="qrg" style="margin-top:20px">${S.teams.map((t,i)=>`<div class="qrc" style="border-color:${t.c}"><div class="q" id="qr${i}"></div><div style="font-family:Anton;font-size:28px;text-transform:uppercase;color:${t.c}">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${phonesOf(i)?'verbunden':'wartet auf Handy'}</div></div>`).join('')}</div>
@@ -627,30 +728,32 @@ function renderPhone(){
   main.innerHTML=mhtml;
   if(lv.mode!=='sm'&&key!==ME.inKey){ME.inKey=key;inp.innerHTML=key?`<form id="wform" autocomplete="off"><input id="wword" placeholder="Begriff eingeben" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button>Senden</button></form>`:''}
   const st=lv.stars||[];const order=names.map((_,i)=>i).sort((x,y)=>(st[y]||0)-(st[x]||0));
-  tm.innerHTML=connected&&names.length?`<div class="lab" style="text-align:left">Tabelle</div>`+order.map(i=>`<div class="${i===ti?'me':''}" style="color:${esc(names[i][2])}"><span>${esc(names[i][1])}</span><span>${esc(names[i][0])}</span><b>${st[i]||0} ⭐</b></div>`).join(''):'';
+  tm.innerHTML=connected&&names.length?`<div class="lab" style="text-align:left">Tabelle</div>`+order.map(i=>`<div class="${i===ti?'me':''}" style="color:${esc(names[i][2])}"><span>${esc(names[i][1])}</span><span>${esc(names[i][0])}</span><b>${st[i]||0} Pkt</b></div>`).join(''):'';
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='smform')return;e.preventDefault();const i=document.getElementById('smword'),b=document.getElementById('smbtn');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Endgültig!';b.style.background='var(--gold)';b.style.color='#111';return}
   try{pconn.send({t:'sm',team:V.team,cat:+e.target.dataset.c,slot:+e.target.dataset.slot,word:w.slice(0,40)})}catch(x){};i.value='';i.blur();ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird eingereicht …</p>'});
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.qs!==undefined){const q=qsOf(),r=q.rounds[+x.dataset.qs];if(r){if(x.value)r.pl[+x.dataset.t]=+x.value;else delete r.pl[+x.dataset.t];qsSync();rePlay()}}});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.gtd!==undefined){const g=gtdOf(),i=+x.dataset.gtd;g.pts[i]=g.pts[i]||[null,null,null];let v=x.value===''?null:Math.max(0,Math.min(9,+x.value));g.pts[i][+x.dataset.r]=v;S.scores.gtd=gtdCalc();save();ptsSync();const c=document.getElementById('gsum'+i);if(c)c.textContent=S.scores.gtd[i]}});
 document.addEventListener('input',e=>{if(e.target.id==='smword'){const b=document.getElementById('smbtn');if(b&&b.dataset.ok==='1'){b.dataset.ok='';b.textContent='Einreichen';b.style.background='';b.style.color=''}}});
 document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const i=document.getElementById('wword');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;try{pconn.send({t:'guess',team:V.team,word:w.slice(0,40)})}catch(x){};ME.res.unshift({w,ok:'…'});ME.res=ME.res.slice(0,8);i.value='';i.focus();renderPhone()});
 /* analytics */
 function vAna(){
   const dg=doneGames(),t=totals(),rk=ranks(t),c=cum();
-  if(!dg.length)return scorebar()+`<div class="panel" style="text-align:center;padding:50px"><h2 class="h gh">Noch keine <span class="gold">Punkte</span></h2><p class="note" style="font-size:17px">Sobald das erste Spiel gewertet ist, füllen sich die Grafiken. Zum Ausprobieren:</p><button class="btn gold" data-a="demo">Demo-Daten laden</button></div>`;
+  if(!dg.length)return scorebar()+`<div class="panel" style="text-align:center;padding:50px"><h2 class="h gh">Noch keine <span class="gold">Punkte</span></h2><p class="note" style="font-size:17px">Sobald das erste Spiel gewertet ist, füllen sich die Grafiken. Zum Ausprobieren:</p>${S.mode==='live'?'':'<button class="btn gold" data-a="demo">Demo-Daten laden</button>'}</div>`;
   const o=S.teams.map((x,i)=>i).sort((a,b)=>t[b]-t[a]);
   const gap=t[o[0]]-(t[o[1]]||0);
   const L=c.length-1,base=c[Math.max(0,L-2)];
   const climb=ranks(base).map((r,i)=>r-ranks(c[L])[i]),cb=climb.indexOf(Math.max(...climb));
   return scorebar()+`<div class="ana">
-  <div class="kpis"><div class="panel kpi"><div class="lab">Führung</div><div class="v" style="color:${S.teams[o[0]].c}">${S.teams[o[0]].i} ${esc(S.teams[o[0]].n)}</div><div class="n">${t[o[0]]} Sterne</div></div>
-  <div class="panel kpi"><div class="lab">Abstand 1 → 2</div><div class="v">${gap} ⭐</div><div class="n">${gap<=3?'Hauchdünn – alles offen':'Ein kleines Polster'}</div></div>
+  <div class="kpis"><div class="panel kpi"><div class="lab">Führung</div><div class="v" style="color:${S.teams[o[0]].c}">${S.teams[o[0]].i} ${esc(S.teams[o[0]].n)}</div><div class="n">${t[o[0]]} Punkte</div></div>
+  <div class="panel kpi"><div class="lab">Abstand 1 → 2</div><div class="v">${gap} Pkt</div><div class="n">${gap<=3?'Hauchdünn – alles offen':'Ein kleines Polster'}</div></div>
   <div class="panel kpi"><div class="lab">Gewertet</div><div class="v">${dg.length} / ${SC.length}</div><div class="n">Spiele bis zum Finale</div></div>
   <div class="panel kpi"><div class="lab">Aufholjagd</div><div class="v" style="color:${climb[cb]>0?S.teams[cb].c:'var(--cr)'}">${climb[cb]>0?S.teams[cb].i+' +'+climb[cb]+' Pl.':'—'}</div><div class="n">${climb[cb]>0?esc(S.teams[cb].n)+' klettert':'Noch kein Platzwechsel'}</div></div></div>
-  <div class="panel wide"><div class="lab">Das Rennen · Sterne nach jedem Spiel</div><div class="fig">${race(c,dg)}</div><div class="legend">${S.teams.map(x=>`<span><i style="background:${x.c}"></i>${x.i} ${esc(x.n)}</span>`).join('')}</div></div>
-  <div class="panel wide"><div class="lab">Team-Formkurve · Sterne pro Spiel</div>${heat(dg)}<p class="note">▲ Das letzte Spiel lief besser als der eigene Schnitt · ▼ schlechter.</p></div>
-  <div class="panel wide"><div class="lab">Sterne pro Spiel</div><div class="fig">${bars(dg)}</div></div>
-  <div class="wide row"><button class="btn ghost" data-a="demo">Demo-Daten neu laden</button><button class="btn ghost" data-a="wipe">Alle Punkte löschen</button></div></div>`;
+  <div class="panel wide"><div class="lab">Das Rennen · Punkte nach jedem Spiel</div><div class="fig">${race(c,dg)}</div><div class="legend">${S.teams.map(x=>`<span><i style="background:${x.c}"></i>${x.i} ${esc(x.n)}</span>`).join('')}</div></div>
+  <div class="panel wide"><div class="lab">Team-Formkurve · Punkte pro Spiel</div>${heat(dg)}<p class="note">▲ Das letzte Spiel lief besser als der eigene Schnitt · ▼ schlechter.</p></div>
+  <div class="panel wide"><div class="lab">Punkte pro Spiel</div><div class="fig">${bars(dg)}</div></div>
+  ${S.mode==='live'?'':'<div class="wide row"><button class="btn ghost" data-a="demo">Demo-Daten neu laden</button><button class="btn ghost" data-a="wipe">Alle Punkte löschen</button></div>'}</div>`;
 }
 function race(c,dg){
   const W=1000,H=380,pl=50,pr=120,pt=20,pb=50,mx=Math.max(5,...c[c.length-1]);
@@ -665,8 +768,8 @@ function race(c,dg){
   return s+'</svg>';
 }
 function bars(dg){
-  const W=1000,H=300,pl=10,pb=44,n=N(),gw=(W-pl*2)/dg.length,bw=Math.min(16,(gw-14)/n),mx=Math.max(...dg.map(g=>g.m))*n;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sterne pro Spiel">`;
+  const W=1000,H=300,pl=10,pb=44,n=N(),gw=(W-pl*2)/dg.length,bw=Math.min(16,(gw-14)/n),mx=Math.max(1,n-1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punkte pro Spiel">`;
   dg.forEach((g,gi)=>{const st=starsFor(g.id),x0=pl+gi*gw+(gw-bw*n)/2;st.forEach((v,ti)=>{const h=(H-pb-20)*v/mx;s+=`<rect x="${x0+ti*bw}" y="${H-pb-h}" width="${bw-2}" height="${h}" rx="3" fill="${S.teams[ti].c}"/>`});s+=`<text x="${pl+gi*gw+gw/2}" y="${H-16}" text-anchor="middle" font-size="22">${g.e}</text>`});
   return s+'</svg>';
 }
@@ -675,7 +778,7 @@ function heat(dg){
   const st={};dg.forEach(g=>st[g.id]=starsFor(g.id));
   return `<div style="overflow-x:auto"><table class="hm"><thead><tr><th>Team</th>${dg.map(g=>`<th>${g.e} ${g.n}</th>`).join('')}<th>Summe</th><th>Form</th></tr></thead><tbody>${rows.map(([p,ti])=>{
     const vals=dg.map(g=>st[g.id][ti]),avg=vals.reduce((a,b)=>a+b,0)/vals.length,last=vals[vals.length-1];
-    return `<tr><td class="p" style="color:${S.teams[ti].c};font-size:24px">${S.teams[ti].i} ${esc(p)}</td>${dg.map((g,k)=>{const v=vals[k],a=v/(N()*g.m);return `<td style="background:rgba(245,196,81,${.08+a*.8});color:${a>.55?'#111':'#F3EFE6'}">${v}</td>`}).join('')}<td style="font-family:Anton;font-size:24px;color:var(--gold)">${vals.reduce((a,b)=>a+b,0)}</td><td style="font-size:22px;color:${last>avg?'#7fe0ad':last<avg?'#ff8a94':'#8FA89C'}">${last>avg?'▲':last<avg?'▼':'■'}</td></tr>`}).join('')}</tbody></table></div>`;
+    return `<tr><td class="p" style="color:${S.teams[ti].c};font-size:24px">${S.teams[ti].i} ${esc(p)}</td>${dg.map((g,k)=>{const v=vals[k],a=v/Math.max(1,N()-1);return `<td style="background:rgba(245,196,81,${.08+a*.8});color:${a>.55?'#111':'#F3EFE6'}">${v}</td>`}).join('')}<td style="font-family:Anton;font-size:24px;color:var(--gold)">${vals.reduce((a,b)=>a+b,0)}</td><td style="font-size:22px;color:${last>avg?'#7fe0ad':last<avg?'#ff8a94':'#8FA89C'}">${last>avg?'▲':last<avg?'▼':'■'}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function demo(){
   const prof=[[4,2,6,1,3],[1,5,3,2,4],[9,4,7,5,6],[3,6,8,5,2],[2,9,6,4,7]];
@@ -686,14 +789,14 @@ function render(){
   const a=document.getElementById('app');
   if(!S.teams&&!['cover','teams','buzzer'].includes(V.v))V.v='cover';
   document.body.classList.toggle('ingame',V.v==='game');
-  if(V.v!=='buzzer'&&!(V.v==='game'&&ST[V.g]&&(V.g==='gtw'||V.g==='sis')))closeBuzz();
+  if(V.v!=='buzzer'&&!(V.v==='game'&&ST[V.g]&&BZG(V.g)))closeBuzz();
   document.body.classList.toggle('phonev',V.v==='buzzer');
   if(V.v==='buzzer'){document.getElementById('lights').style.display='none';renderPhone();return}
   if(document.getElementById('ph'))a.innerHTML='';
   a.innerHTML=V.v==='cover'?vCover():V.v==='teams'?vTeams():V.v==='game'?vGame():V.v==='ana'?vAna():V.v==='connect'?vConnect():vDash();
   document.getElementById('lights').style.display=V.v==='buzzer'?'none':'';
   if(V.v==='connect')drawQR();
-  previewStars();liveWrite();
+  previewStars();liveWrite();if(document.getElementById('thclock'))thStart();
   const f=document.getElementById('sfile');if(f)f.onchange=()=>{SG.files=[...f.files];SG.cur=-1;render()};
 }
 function go(v,extra){Object.assign(V,{v},extra||{});window.scrollTo(0,0);render()}
@@ -701,16 +804,16 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
   if(a==='home')go('dash');else if(a==='tab')go(d.t);else if(a==='cover')go('cover');else if(a==='teams')go('teams');
   else if(a==='draw'){if(S.teams&&doneGames().length&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich? Punkte gehen verloren – nochmal tippen';return}draw()}
-  else if(a==='game'){tStop();smClear();ST={};WD={cat:-1,open:false,feed:[]};SMV={pos:0,order:null,phase:'input',tm:[]};go('game',{g:d.g})}
+  else if(a==='game'){tStop();smClear();ST={};WD={cat:-1,open:false,feed:[]};SMV={pos:0,order:null,phase:'input',tm:[]};QT={m:0,hint:1};go('game',{g:d.g})}
   else if(a==='jump'){const el=document.getElementById(d.s);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='gstart'){ST[V.g]=1;if(V.g==='gtw')RBO={p:shuf(R.filter(r=>r.k==='p').length),s:shuf(R.filter(r=>r.k==='s').length),e:shuf(R.filter(r=>r.k==='e').length)};if(V.g==='wwm')WP=WWC.map(c=>shuf(c.w.length));if(V.g==='sm'){SMV.order=shuf(SMC.length);SMV.pos=0;SMV.phase='input'}liveWrite();if(V.g==='gtw'){RB.i=0;RB.sol=false;newRound('gtw')}rePlay()}
   else if(a==='tstart'){const g=G.find(x=>x.id===V.g);tStart(+d.s,g&&g.id==='qs'?10:0)}
   else if(a==='tstop')tStop();
   else if(a==='tpause')tPause();
   else if(a==='bzlock'){const i=+d.i;if(!L.locked.includes(i))L.locked.push(i);if(L.first===i)L.first=null;liveWrite();refreshBuzz()}
-  else if(a==='bzplus'){addPt(L.gid,+d.i,1);refreshBuzz()}
+  else if(a==='bzplus'){addPt(L.gid,+d.i,bzVal());refreshBuzz()}
   else if(a==='bzminus'){addPt(L.gid,+d.i,-1);refreshBuzz()}
-  else if(a==='bzround'){newRound(L.gid)}
+  else if(a==='bzround'){newRound(L.gid);if(L.gid==='qt')rePlay()}
   else if(a==='press'){if(connected&&pconn&&LV&&LV.open&&V.team!=null){ME.pressed=LV.round;try{pconn.send({t:'buzz',team:V.team,round:LV.round})}catch(e){};try{navigator.vibrate&&navigator.vibrate(80)}catch(e){};render()}}
   else if(a==='rbf'){RB={f:d.f,i:0,sol:false};tStop();newRound('gtw');rePlay()}
   else if(a==='rbm'){RB.i=Math.max(0,RB.i+ +d.d);RB.sol=false;tStop();newRound('gtw');rePlay()}
@@ -721,14 +824,24 @@ document.addEventListener('click',e=>{
   else if(a==='wwc'){WD={cat:+d.i,open:false,feed:[]};rePlay();liveWrite()}
   else if(a==='wwback'){WD={cat:-1,open:false,feed:[]};rePlay();liveWrite()}
   else if(a==='wwopen'){WD.open=!WD.open;b.textContent=WD.open?'⏸ Eingaben stoppen':'▶ Handys freigeben';b.className='btn '+(WD.open?'ghost':'red');liveWrite()}
-  else if(a==='wwall'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich auflösen?';return}const ws=wsOf(WD.cat);WWC[WD.cat].w.forEach((_,k)=>{if(ws.rev[k]===undefined){ws.rev[k]=-1;wUpdate(k)}});WD.open=false;save();rePlay()}
+  else if(a==='wwall'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich auflösen?';return}const ws=wsOf(WD.cat);WWC[WD.cat].w.forEach((_,k)=>{if(ws.rev[k]===undefined){ws.rev[k]=-1;wUpdate(k)}});WD.open=false;save();wFinish(WD.cat);rePlay()}
   else if(a==='smforce'){smReveal(smCat())}
   else if(a==='smnext'||a==='smprev'){smClear();SMV.phase='input';SMV.pos=Math.max(0,Math.min(SMC.length-1,SMV.pos+(a==='smnext'?1:-1)));rePlay();liveWrite();const c=smCat();if(!smOf(c).done&&smAllIn(c))SMV.tm.push(setTimeout(()=>smReveal(c),3000))}
   else if(a==='smreset'){smClear();const c=smCat(),st=smOf(c);S.teams.forEach((_,i)=>{if(st.res[i]==='ok')addPt('sm',i,-1)});S.sm[c]={ans:{},res:{},done:false};SMV.phase='input';save();rePlay();liveWrite()}
   else if(a==='smp2'){ME.p2=true;ME.inKey='x';renderPhone()}
+  else if(a==='qsdraw'){qsDraw()}
+  else if(a==='qsredraw'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Runden-Ergebnisse werden gelöscht';return}S.qs=null;qsSync();rePlay()}
+  else if(a==='qsdone'||a==='qsopen'){const q=qsOf(),r=q.rounds[+d.r];if(r){r.done=a==='qsdone';qsSync();rePlay()}}
+  else if(a==='gtddraw'){const g=gtdOf();if(g.dr&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}g.dr=S.teams.map(()=>{const f=Math.random()<.5?0:1;return [f,1-f,Math.random()<.5?0:1]});save();rePlay()}
+  else if(a==='qtm'){QT.m=+d.i;QT.hint=1;newRound('qt');rePlay()}
+  else if(a==='qthint'){QT.hint=Math.min(5,QT.hint+1);rePlay()}
+  else if(a==='thrun'){const t=thOf();if(t.t0){t.acc+=Date.now()-t.t0;t.t0=null}else t.t0=Date.now();save();rePlay();thStart()}
+  else if(a==='threset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}S.th={acc:0,t0:null};save();rePlay();thStart()}
+  else if(a==='golive'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Alles wird auf 0 gesetzt – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:'live'};save();go('teams');setTimeout(draw,400)}
+  else if(a==='golend'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich beenden? Nochmal tippen';return}S.mode='test';save();render()}
   else if(a==='wwman'){const t=+document.getElementById('wwteam').value,i=document.getElementById('wwword');const o=WD.open;WD.open=true;wGuess(t,i.value);WD.open=o;i.value='';i.focus()}
-  else if(a==='psave'){const p=[...document.querySelectorAll('[data-pin]')].map(x=>x.value===''?0:+x.value);S.scores[V.g]=p;S.done[V.g]=true;save();render()}
-  else if(a==='preset'){delete S.scores[V.g];delete S.done[V.g];save();render()}
+  else if(a==='psave'||a==='pfinish'){if(a==='pfinish'&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen – Spiel wird beendet';return}const p=[...document.querySelectorAll('[data-pin]')].map(x=>x.value===''?0:+x.value);S.scores[V.g]=p;S.done[V.g]=true;save();render()}
+  else if(a==='preset'){delete S.done[V.g];save();render()}
   else if(a==='win'){S.winner=+d.i;save();render()}
   else if(a==='demo')demo();
   else if(a==='wipe'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich alles löschen? Nochmal tippen';return}S.scores={};S.done={};S.winner=null;save();render()}
@@ -737,7 +850,7 @@ let tnT=null;document.addEventListener('input',e=>{if(e.target.dataset.pin!==und
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
   if(V.v==='game'){const g=G.find(x=>x.id===V.g),{ss,k}=curSec(),inPlay=ss[k]&&ss[k].id==='s-play'&&ST[g.id];
-    if((g.id==='sis'||g.id==='gtw')&&ST[g.id]&&/^[1-5]$/.test(e.key)){buzzIn(+e.key-1);return}
+    if(BZG(g.id)&&ST[g.id]&&/^[1-5]$/.test(e.key)){buzzIn(+e.key-1);return}
     if(g.id==='gtw'&&inPlay){if(e.key===' '){e.preventDefault();RB.sol=!RB.sol;rePlay();return}if(e.key==='ArrowRight'){RB.i++;RB.sol=false;tStop();newRound('gtw');rePlay();return}if(e.key==='ArrowLeft'){RB.i=Math.max(0,RB.i-1);RB.sol=false;tStop();newRound('gtw');rePlay();return}}
     if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const t=ss[Math.min(ss.length-1,k+1)];if(t)t.scrollIntoView({behavior:'smooth'})}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const t=ss[Math.max(0,k-1)];if(t)t.scrollIntoView({behavior:'smooth'})}else if(e.key==='Escape')go('dash')}
 });
