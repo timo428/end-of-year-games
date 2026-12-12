@@ -315,6 +315,7 @@ body.phonev #app{padding:14px 14px 24px}
 </style>
 <script src="peerjs.min.js"></script>
 <script src="qrcode.js"></script>
+<script src="mqtt.min.js"></script>
 </head>
 <body>
 <div class="lights" id="lights"></div>
@@ -432,6 +433,10 @@ const TC=['#ffd9a8','#bfe3ff','#d7f5c9','#ffd0e4','#e6dcff','#fff1a8','#c9f2ee']
 
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
 const POPT=Object.assign({config:ICE,debug:0},/[?&]local\b/.test(location.search)?{host:'127.0.0.1',port:9000,path:'/myapp',secure:false}:{});
+const MQB=/[?&]local\b/.test(location.search)?['ws://127.0.0.1:8883']:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const MQT=sid=>'jas-eoy26/'+String(sid||'x').replace(/[^a-z0-9]/gi,'');
+const CID=(()=>{let c=null;try{c=localStorage.getItem('eoy26cid')}catch(e){}if(!c){c=Math.random().toString(36).slice(2,10);try{localStorage.setItem('eoy26cid',c)}catch(e){}}return c})();
+let mqc=[],lastHostMsg=0;
 const newSid=()=>Math.random().toString(36).slice(2,8);
 const URLSID=(()=>{const u=new URLSearchParams(location.search).get('s');try{if(u)localStorage.setItem('eoy26psid',u);return u||localStorage.getItem('eoy26psid')}catch(e){return u}})();
 const hostId=sid=>'jas-eoy26-'+String(sid||'x7q2k').replace(/[^a-z0-9]/gi,'');
@@ -837,7 +842,7 @@ function ptsSync(){if(V.v!=='game')return;const g=G.find(x=>x.id===V.g);if(!g||!
 function vConnect(){
   return scorebar()+`<div><h2 class="h gh">Handys <span class="gold">verbinden</span></h2><p class="note" style="font-size:16px;max-width:900px">Jedes Team scannt seinen Code mit einem Handy, ohne App und ohne Login. Am besten sind alle Handys im WLAN. Grüner Punkt = Handy ist verbunden.</p>
   <div class="qrg" style="margin-top:20px">${S.teams.map((t,i)=>`<div class="qrc" style="border-color:${t.c}"><div class="q" id="qr${i}"></div><div style="font-family:Anton;font-size:28px;text-transform:uppercase;color:${t.c}">${t.i} ${esc(t.n)}</div><div class="note"><span class="dot${phonesOf(i)?' on':''}"></span>${phonesOf(i)?'verbunden':'wartet auf Handy'}</div></div>`).join('')}</div>
-  <p class="note" style="margin-top:16px">Buzzer-Server: <b style="color:${hostOK?'#7fe0ad':'#ff8a94'}">${hostOK?'bereit':'verbindet …'}</b> · Code: <b>${esc(ensureSid())}</b> · Link ohne QR: ${esc(location.origin+location.pathname)}?s=${esc(ensureSid())}#buzzer-1 bis -5</p><div class="row" style="margin-top:12px"><button class="btn ghost" data-a="newqr">🔄 Neue QR-Codes erzeugen</button><span class="note">Hilft, wenn Handys bei „Verbinde …“ hängen bleiben. Danach alle Teams neu scannen.</span></div></div>`;
+  <p class="note" style="margin-top:16px">Buzzer-Server: <b style="color:${hostOK||mqc.some(c=>c.connected)?'#7fe0ad':'#ff8a94'}">${hostOK||mqc.some(c=>c.connected)?'bereit':'verbindet …'}</b> · Code: <b>${esc(ensureSid())}</b> · Link ohne QR: ${esc(location.origin+location.pathname)}?s=${esc(ensureSid())}#buzzer-1 bis -5</p><div class="row" style="margin-top:12px"><button class="btn ghost" data-a="newqr">🔄 Neue QR-Codes erzeugen</button><span class="note">Hilft, wenn Handys bei „Verbinde …“ hängen bleiben. Danach alle Teams neu scannen.</span></div></div>`;
 }
 function drawQR(){if(typeof qrcode!=='function')return;const base=location.origin+location.pathname+'?s='+ensureSid()+(/[?&]local\b/.test(location.search)?'&local':'');S.teams.forEach((_,i)=>{const el=document.getElementById('qr'+i);if(el&&!el.childNodes.length){try{const q=qrcode(0,'M');q.addData(base+'#buzzer-'+(i+1));q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(x){el.textContent='#buzzer-'+(i+1)}}})}
 let ME={pressed:0,res:[],inKey:'',err:''};
@@ -890,18 +895,18 @@ function renderPhone(){
   const st=lv.stars||[];const order=names.map((_,i)=>i).sort((x,y)=>(st[y]||0)-(st[x]||0));
   tm.innerHTML=connected&&names.length?`<div class="lab" style="text-align:left">Tabelle</div>`+order.map(i=>`<div class="${i===ti?'me':''}" style="color:${esc(names[i][2])}"><span>${esc(names[i][1])}</span><span>${esc(names[i][0])}</span><b>${st[i]||0} Pkt</b></div>`).join(''):'';
 }
-document.addEventListener('submit',e=>{if(e.target.id!=='qform')return;e.preventDefault();const f=e.target,b=document.getElementById('qbtn');if(!pconn||!connected)return;
+document.addEventListener('submit',e=>{if(e.target.id!=='qform')return;e.preventDefault();const f=e.target,b=document.getElementById('qbtn');if(!connected)return;
   let v;if(f.dataset.kind==='r'){const lo=document.getElementById('qlo').value.trim(),hi=document.getElementById('qhi').value.trim();if(!/^-?[\d.]+(,\d+)?$|^-?\d+(\.\d+)?$/.test(lo)||!/^-?[\d.]+(,\d+)?$|^-?\d+(\.\d+)?$/.test(hi)){b.textContent='Nur Zahlen!';return}v=[lo,hi]}else{v=document.getElementById('qin').value.trim();if(!v)return}
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Endgültig!';b.style.background='var(--gold)';b.style.color='#111';return}
-  try{pconn.send({t:'qa',team:V.team,k:f.dataset.k,kind:f.dataset.kind,v})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'});
-document.addEventListener('submit',e=>{if(e.target.id!=='smform')return;e.preventDefault();const i=document.getElementById('smword'),b=document.getElementById('smbtn');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;
+  try{upSend({t:'qa',team:V.team,k:f.dataset.k,kind:f.dataset.kind,v})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'});
+document.addEventListener('submit',e=>{if(e.target.id!=='smform')return;e.preventDefault();const i=document.getElementById('smword'),b=document.getElementById('smbtn');const w=(i.value||'').trim();if(!w||!connected)return;
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Endgültig!';b.style.background='var(--gold)';b.style.color='#111';return}
-  try{pconn.send({t:'sm',team:V.team,cat:+e.target.dataset.c,slot:+e.target.dataset.slot,word:w.slice(0,40)})}catch(x){};i.value='';i.blur();ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird eingereicht …</p>'});
+  try{upSend({t:'sm',team:V.team,cat:+e.target.dataset.c,slot:+e.target.dataset.slot,word:w.slice(0,40)})}catch(x){};i.value='';i.blur();ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird eingereicht …</p>'});
 document.addEventListener('change',e=>{const x=e.target;if(x.dataset.qs!==undefined){const q=qsOf(),r=q.rounds[+x.dataset.qs];if(r){if(x.value)r.pl[+x.dataset.t]=+x.value;else delete r.pl[+x.dataset.t];qsSync();rePlay()}}});
 document.addEventListener('input',e=>{const x=e.target;if(x.dataset.gtd!==undefined){const g=gtdOf(),i=+x.dataset.gtd;g.pts[i]=g.pts[i]||[null,null,null];let v=x.value===''?null:Math.max(0,Math.min(9,+x.value));g.pts[i][+x.dataset.r]=v;S.scores.gtd=gtdCalc();save();ptsSync();const c=document.getElementById('gsum'+i);if(c)c.textContent=S.scores.gtd[i]}});
 document.addEventListener('input',e=>{if(['qin','qlo','qhi'].includes(e.target.id)){const b=document.getElementById('qbtn');if(b&&b.dataset.ok==='1'){b.dataset.ok='';b.textContent=document.getElementById('qlo')||(LV&&LV.mode==='qladder')?(LV&&LV.mode==='qladder'?'Einloggen':'Abgeben'):'Abgeben';b.style.background='';b.style.color=''}}});
 document.addEventListener('input',e=>{if(e.target.id==='smword'){const b=document.getElementById('smbtn');if(b&&b.dataset.ok==='1'){b.dataset.ok='';b.textContent='Einreichen';b.style.background='';b.style.color=''}}});
-document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const i=document.getElementById('wword');const w=(i.value||'').trim();if(!w||!pconn||!connected)return;try{pconn.send({t:'guess',team:V.team,word:w.slice(0,40)})}catch(x){};ME.res.unshift({w,ok:'…'});ME.res=ME.res.slice(0,8);i.value='';i.focus();renderPhone()});
+document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const i=document.getElementById('wword');const w=(i.value||'').trim();if(!w||!connected)return;try{upSend({t:'guess',team:V.team,word:w.slice(0,40)})}catch(x){};ME.res.unshift({w,ok:'…'});ME.res=ME.res.slice(0,8);i.value='';i.focus();renderPhone()});
 /* analytics */
 function vAna(){
   const dg=doneGames(),t=totals(),rk=ranks(t),c=cum();
@@ -979,7 +984,7 @@ document.addEventListener('click',e=>{
   else if(a==='bzplus'){addPt(L.gid,+d.i,bzVal());refreshBuzz()}
   else if(a==='bzminus'){addPt(L.gid,+d.i,-1);refreshBuzz()}
   else if(a==='bzround'){newRound(L.gid);if(L.gid==='qt')rePlay()}
-  else if(a==='press'){if(connected&&pconn&&LV&&LV.open&&V.team!=null){ME.pressed=LV.round;try{pconn.send({t:'buzz',team:V.team,round:LV.round})}catch(e){};try{navigator.vibrate&&navigator.vibrate(80)}catch(e){};render()}}
+  else if(a==='press'){if(connected&&LV&&LV.open&&V.team!=null){ME.pressed=LV.round;try{upSend({t:'buzz',team:V.team,round:LV.round})}catch(e){};try{navigator.vibrate&&navigator.vibrate(80)}catch(e){};render()}}
   else if(a==='rbf'){RB={f:d.f,i:0,sol:false};tStop();newRound('gtw');rePlay()}
   else if(a==='rbm'){RB.i=Math.max(0,RB.i+ +d.d);RB.sol=false;tStop();newRound('gtw');rePlay()}
   else if(a==='rbs'){RB.sol=!RB.sol;rePlay()}
@@ -1010,7 +1015,7 @@ document.addEventListener('click',e=>{
   else if(a==='qlnext'){const st=qCur();st.hint=Math.min(5,st.hint+1);save();rePlay();liveWrite()}
   else if(a==='qkrev'){QT.rev=!QT.rev;rePlay()}
   else if(a==='qreset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Antworten weg';return}const st=qCur();if(st.done&&QT.m!==3){}S.qz['ABCD'[QT.m]+qIdx()]={ans:{},ok:{},skip:{},hint:1,phase:'ask',done:false};save();rePlay();liveWrite()}
-  else if(a==='qskip'){if(pconn&&connected&&LV&&LV.qz){try{pconn.send({t:'qa',team:V.team,k:LV.qz.k,kind:'s'})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'}}
+  else if(a==='qskip'){if(connected&&LV&&LV.qz){try{upSend({t:'qa',team:V.team,k:LV.qz.k,kind:'s'})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'}}
   else if(a==='thrun'){const t=thOf();if(t.t0){t.acc+=Date.now()-t.t0;t.t0=null}else t.t0=Date.now();save();rePlay();thStart()}
   else if(a==='threset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}S.th={acc:0,t0:null};save();rePlay();thStart()}
   else if(a==='golive'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Alles wird auf 0 gesetzt – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:'live',sid:newSid()};hostRestart();save();go('teams');setTimeout(draw,400)}
@@ -1032,24 +1037,36 @@ document.addEventListener('keydown',e=>{
 });
 function route(){let ph=null;try{ph=localStorage.getItem('eoy26team')}catch(e){}
   if(!location.hash&&ph!=null&&URLSID&&window.innerWidth<700){history.replaceState(null,'',location.pathname+'?s='+URLSID+'#buzzer-'+(+ph+1))}
-  const m=/^#buzzer(?:-(\d))?$/.exec(location.hash||'');if(m){V.v='buzzer';V.team=m[1]?(+m[1]-1):null;try{const t=localStorage.getItem('eoy26team');if(V.team==null&&t!=null)V.team=+t;if(V.team!=null)localStorage.setItem('eoy26team',V.team)}catch(e){}if(pconn&&connected&&V.team!=null){try{pconn.send({t:'hello',team:V.team})}catch(e){}}render();return true}return false}
+  const m=/^#buzzer(?:-(\d))?$/.exec(location.hash||'');if(m){V.v='buzzer';V.team=m[1]?(+m[1]-1):null;try{const t=localStorage.getItem('eoy26team');if(V.team==null&&t!=null)V.team=+t;if(V.team!=null)localStorage.setItem('eoy26team',V.team)}catch(e){}if(connected&&V.team!=null){try{upSend({t:'hello',team:V.team})}catch(e){}}render();return true}return false}
 window.addEventListener('hashchange',()=>{route();if(V.v==='buzzer'&&!pp)phoneStart()});
 if(!route())render();
 /* realtime via PeerJS */
 let HF=0;
-function hostRestart(){try{if(hp)hp.destroy()}catch(e){};hp=null;hostOK=false;conns.forEach(c=>{try{c.close()}catch(e){}});conns=[];setTimeout(hostStart,300)}
+function hostData(c,d){if(!d||typeof d!=='object')return;if(typeof d.team==='number'&&d.team>=0&&d.team<5)c.team=d.team;
+      if(d.t==='hello'){try{c.send(stateMsg())}catch(e){};refreshBuzz()}
+      else if(d.t==='buzz'&&d.round===L.round)buzzIn(d.team)
+      else if(d.t==='qa'&&typeof d.team==='number'){const r=qAnswer(d.team,String(d.k||''),d.kind,d.v);try{c.send({t:'qack',ok:r})}catch(e){}}
+      else if(d.t==='sm'&&typeof d.team==='number'){const r=smAnswer(d.team,d.cat,d.slot,d.word);try{c.send({t:'smack',ok:r})}catch(e){}}
+      else if(d.t==='guess'&&typeof d.team==='number'){const now=Date.now();if(c.lastG&&now-c.lastG<600){try{c.send({t:'res',word:String(d.word||''),ok:'slow'})}catch(e){};return}c.lastG=now;const r=wGuess(d.team,d.word);try{c.send({t:'res',word:String(d.word||'').slice(0,40),ok:r})}catch(e){}}}
+function mqHostStart(){if(typeof mqtt==='undefined')return;mqc.forEach(x=>{try{x.end(true)}catch(e){}});mqc=[];const base=MQT(ensureSid());
+  MQB.forEach(u=>{let cl;try{cl=mqtt.connect(u,{clientId:'h'+CID+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:8000,keepalive:20,clean:true})}catch(e){return}
+    cl._base=base;mqc.push(cl);
+    cl.on('connect',()=>{cl.subscribe(base+'/up/+',{qos:0});refreshBuzz()});
+    cl.on('close',refreshBuzz);
+    cl.on('message',(t,p)=>{const cid=t.split('/').pop();let d;try{d=JSON.parse(p.toString())}catch(e){return}
+      let c=conns.find(x=>x.mq&&x.cid===cid);
+      if(!c){c={mq:1,cid,open:true,team:null,cl,send(m){try{if(this.cl.connected)this.cl.publish(base+'/down/'+cid,JSON.stringify(m))}catch(e){}},close(){this.open=false}};conns.push(c);c.send(stateMsg())}
+      c.cl=cl;c.last=Date.now();hostData(c,d);if(d.t!=='hello')return;refreshBuzz()})})}
+setInterval(()=>{if(V.v==='buzzer')return;const n=Date.now(),before=conns.length;conns=conns.filter(c=>!c.mq||n-c.last<16000);if(conns.length!==before)refreshBuzz();liveWrite()},4000);
+
+function hostRestart(){try{if(hp)hp.destroy()}catch(e){};hp=null;hostOK=false;conns.forEach(c=>{try{c.close()}catch(e){}});conns=[];setTimeout(hostStart,300);setTimeout(mqHostStart,300)}
 function hostStart(){
   if(typeof Peer!=='function'||hp)return;
   hp=new Peer(hostId(ensureSid()),POPT);hp._fails=hp._fails||0;
   hp.on('open',()=>{hostOK=true;refreshBuzz()});
   hp.on('connection',c=>{c.team=null;
     c.on('open',()=>{conns.push(c);try{c.send(stateMsg())}catch(e){};refreshBuzz()});
-    c.on('data',d=>{if(!d||typeof d!=='object')return;if(typeof d.team==='number'&&d.team>=0&&d.team<5)c.team=d.team;
-      if(d.t==='hello'){try{c.send(stateMsg())}catch(e){};refreshBuzz()}
-      else if(d.t==='buzz'&&d.round===L.round)buzzIn(d.team)
-      else if(d.t==='qa'&&typeof d.team==='number'){const r=qAnswer(d.team,String(d.k||''),d.kind,d.v);try{c.send({t:'qack',ok:r})}catch(e){}}
-      else if(d.t==='sm'&&typeof d.team==='number'){const r=smAnswer(d.team,d.cat,d.slot,d.word);try{c.send({t:'smack',ok:r})}catch(e){}}
-      else if(d.t==='guess'&&typeof d.team==='number'){const now=Date.now();if(c.lastG&&now-c.lastG<600){try{c.send({t:'res',word:String(d.word||''),ok:'slow'})}catch(e){};return}c.lastG=now;const r=wGuess(d.team,d.word);try{c.send({t:'res',word:String(d.word||'').slice(0,40),ok:r})}catch(e){}}});
+    c.on('data',d=>hostData(c,d));
     c.on('close',()=>{conns=conns.filter(x=>x!==c);refreshBuzz()});
     c.on('error',()=>{conns=conns.filter(x=>x!==c);refreshBuzz()});
   });
@@ -1058,20 +1075,30 @@ function hostStart(){
   hp.on('error',e=>{if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){hostOK=false;refreshBuzz();try{hp.destroy()}catch(x){};hp=null;setTimeout(hostStart,3000)}});
 }
 let pTimer=null;
+function phoneData(d){lastHostMsg=Date.now();const was=connected;connected=true;ME.err='';if(!was)render();if(!d)return;if(d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;renderPhone()}else if(d.t==='smack'||d.t==='qack'){ME.inKey='';renderPhone()}else if(d.t==='res'){const k=ME.res.findIndex(r=>r.ok==='…');const it={w:d.word,ok:d.ok==='slow'?false:d.ok};if(k>=0)ME.res[k]=it;else ME.res.unshift(it);if(d.ok===true)try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){};renderPhone()}}
+function upSend(m){if(pconn&&pconn.open){try{pconn.send(m);return}catch(e){}}const cl=mqc.find(c=>c.connected&&c._seen)||mqc.find(c=>c.connected);if(cl)try{cl.publish(cl._base+'/up/'+CID,JSON.stringify(m))}catch(e){}}
+function mqPhoneStart(){if(typeof mqtt==='undefined'||!URLSID)return;mqc.forEach(x=>{try{x.end(true)}catch(e){}});mqc=[];const base=MQT(URLSID);
+  MQB.forEach(u=>{let cl;try{cl=mqtt.connect(u,{clientId:'p'+CID+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:8000,keepalive:20,clean:true})}catch(e){return}
+    cl._base=base;mqc.push(cl);
+    cl.on('connect',()=>{cl.subscribe(base+'/down/'+CID,{qos:0},()=>{try{cl.publish(base+'/up/'+CID,JSON.stringify({t:'hello',team:V.team}))}catch(e){}})});
+    cl.on('message',(t,p)=>{let d;try{d=JSON.parse(p.toString())}catch(e){return}cl._seen=1;phoneData(d)});
+    cl.on('error',e=>{ME.err=String(e&&e.message||e).slice(0,60)})})}
+setInterval(()=>{if(V.v!=='buzzer')return;upSend({t:'hello',team:V.team});const live=(pconn&&pconn.open)||Date.now()-lastHostMsg<13000;if(connected&&!live){connected=false;render()}},5000);
+
 function phoneStart(){
   if(typeof Peer!=='function')return;
   try{if(pp)pp.destroy()}catch(e){}
-  connected=false;pp=new Peer(POPT);
+  pp=new Peer(POPT);
   clearTimeout(pTimer);pTimer=setTimeout(()=>{if(!connected)phoneStart()},9000);
   pp.on('open',()=>{pconn=pp.connect(hostId(URLSID),{reliable:true});
     pconn.on('open',()=>{connected=true;ME.err='';clearTimeout(pTimer);try{pconn.send({t:'hello',team:V.team})}catch(e){};render()});
-    pconn.on('data',d=>{if(!d)return;if(d.t==='state'){if(LV&&d.round!==LV.round)ME.pressed=0;LV=d;renderPhone()}else if(d.t==='smack'||d.t==='qack'){ME.inKey='';renderPhone()}else if(d.t==='res'){const k=ME.res.findIndex(r=>r.ok==='…');const it={w:d.word,ok:d.ok==='slow'?false:d.ok};if(k>=0)ME.res[k]=it;else ME.res.unshift(it);if(d.ok===true)try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){};renderPhone()}});
-    pconn.on('close',()=>{connected=false;render();setTimeout(phoneStart,2000)});
-    pconn.on('error',()=>{connected=false;render()});
+    pconn.on('data',d=>phoneData(d));
+    pconn.on('close',()=>{connected=Date.now()-lastHostMsg<13000;render();setTimeout(phoneStart,2000)});
+    pconn.on('error',()=>{});
   });
-  pp.on('error',e=>{connected=false;ME.err=e&&e.type||'';render();clearTimeout(pTimer);pTimer=setTimeout(phoneStart,3000)});
+  pp.on('error',e=>{ME.err=e&&e.type||'';if(!connected)render();clearTimeout(pTimer);pTimer=setTimeout(phoneStart,3000)});
 }
-if(V.v==='buzzer')phoneStart();else hostStart();
+if(V.v==='buzzer'){phoneStart();mqPhoneStart()}else{hostStart();mqHostStart()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(V.v==='buzzer'){if(!connected)phoneStart()}else if(!hp||hp.disconnected||hp.destroyed){if(hp&&hp.disconnected&&!hp.destroyed){try{hp.reconnect()}catch(e){}}else{hp=null;hostStart()}}});
 window.addEventListener('online',()=>{if(V.v==='buzzer'&&!connected)phoneStart()});
 }
