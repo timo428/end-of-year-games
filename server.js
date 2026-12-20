@@ -5,13 +5,20 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 const PORT = +process.env.PORT || 8080, ROOT = __dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.wav': 'audio/wav', '.webp': 'image/webp' };
 
-function lanIPs() {
+function lanList() {
   const out = [];
-  for (const list of Object.values(os.networkInterfaces())) for (const a of list || [])
-    if (a.family === 'IPv4' && !a.internal) out.push(a.address);
-  // private ranges first
-  return out.sort((a, b) => (/^(192\.168|10\.|172\.)/.test(b) ? 1 : 0) - (/^(192\.168|10\.|172\.)/.test(a) ? 1 : 0));
+  for (const [name, list] of Object.entries(os.networkInterfaces())) for (const a of list || []) {
+    if (a.family !== 'IPv4' && a.family !== 4) continue;
+    if (a.internal || /^169\.254\./.test(a.address)) continue;
+    let score = 0;
+    if (/^(en|eth|wlan|wl|Wi-?Fi|WLAN)/i.test(name)) score += 10;
+    if (/^(utun|tun|tap|ppp|ipsec|bridge|vmnet|vbox|docker|br-|veth|llw|awdl|zt|tailscale|wg)/i.test(name)) score -= 20;
+    if (/^192\.168\./.test(a.address)) score += 5; else if (/^10\./.test(a.address)) score += 2; else if (/^172\.(1[6-9]|2\d|3[01])\./.test(a.address)) score += 1; else score -= 5;
+    out.push({ name, address: a.address, score });
+  }
+  return out.sort((x, y) => y.score - x.score);
 }
+const lanIPs = () => (process.env.IP ? [process.env.IP] : lanList().map(x => x.address));
 
 const hosts = new Set();          // SSE streams of the TV laptop
 const phones = new Map();         // cid -> {res, sid}
@@ -73,6 +80,9 @@ server.listen(PORT, '0.0.0.0', () => {
   const ip = lanIPs()[0] || 'localhost';
   console.log('\n  End of Year Games läuft.\n');
   console.log('  Laptop/TV:  http://localhost:' + PORT);
-  console.log('  Im WLAN:    http://' + ip + ':' + PORT + '\n');
+  console.log('  Im WLAN:    http://' + ip + ':' + PORT + '   ← diese Adresse nutzen die QR-Codes');
+  const others = lanList().filter(x => x.address !== ip);
+  if (others.length) console.log('  Weitere Adressen: ' + others.map(x => x.address + ' (' + x.name + ')').join(', '));
+  console.log('  Andere Adresse erzwingen: IP=192.168.x.y node server.js\n');
   console.log('  Dieses Fenster offen lassen. Beenden mit Ctrl+C.\n');
 });
