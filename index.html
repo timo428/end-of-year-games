@@ -321,6 +321,8 @@ body.phonev #app{padding:14px 14px 24px}
 <script>
 {
 const PLAYERS=['Marc','Khoa','Tobi','Lukas','Markus','Julz','Henry','Schmüsli','Chris','Vincent'];
+const FIXT=[{n:'Wichsgemeinschaft',p:['Chris','Markus']},{n:'It Takes Two',p:['Lukas','Vincent']},{n:'2 Boys 1 Cup',p:['Tobi','Schmüsli']},{n:'AZB',p:['Marc','Khoa']},{n:'Qrazy Kwappen',p:['Henry','Julz']}];
+function loadFixed(){S.teams=TD.map((d,i)=>({n:FIXT[i].n,i:d.i,c:d.c,p:FIXT[i].p.slice()}));save()}
 const TD=[{n:'Rentiere',i:'🦌',c:'#E5323F'},{n:'Schneemänner',i:'⛄',c:'#4FA8F0'},{n:'Lebkuchen',i:'🍪',c:'#E9A93A'},{n:'Tannen',i:'🎄',c:'#1FA463'},{n:'Glocken',i:'🔔',c:'#D9569B'}];
 const G=[
  {id:'gtw',n:'Guess the Word',e:'🧩',k:'brain',t:'12:30',d:'12:30–13:00',m:1,c:1,r:[['🖼️','Auf dem TV erscheint ein Bilderrätsel aus Bildern und Silben.'],['✍️','Alle Teams schreiben gleichzeitig ihre Lösung auf.'],['⏱️','30 Sekunden pro Rätsel, dann Stifte runter.'],['✅','1 Punkt pro richtiger Lösung.'],['⚖️','Gleichstand: Backup-Rätsel – wer zuerst richtig ruft, gewinnt.']]},
@@ -484,14 +486,14 @@ function scorebar(){
   return `<div class="sbar"><button class="logo" data-a="home" aria-label="Zum Dashboard">End of Year<b>Games 2026</b></button>${S.teams.map((tm,i)=>`<div class="st${rk[i]===1&&t[i]>0?' lead':''}" style="--tc:${tm.c}"><span class="rk">#${rk[i]}</span><div class="ic">${tm.i}</div><div class="nm">${esc(tm.n)}</div><div class="pl">${tm.p.map(esc).join(' & ')}${last&&last[i]?` <span class="dl">+${last[i]}</span>`:''}</div><div class="pts">${t[i]}<small>Punkte</small></div></div>`).join('')}</div>
   <div class="tabs"><button class="tab" data-a="tab" data-t="dash" aria-current="${V.v==='dash'}">Dashboard</button><button class="tab" data-a="tab" data-t="ana" aria-current="${V.v==='ana'}">Analytics</button><button class="tab" data-a="tab" data-t="connect" aria-current="${V.v==='connect'}">📱 Handys ${phoneCount()}/5</button><span class="sp"></span>${S.mode==='live'?'<span class="mode live">● Live</span><button class="tab" data-a="golend">■ Spiel beenden</button>':'<span class="mode test">Testmodus</span><button class="tab" data-a="golive" style="border-color:var(--red)">▶ Spiel offiziell starten</button>'}<button class="tab" data-a="cover">Deckblatt</button><button class="tab" data-a="teams">Teams</button></div>`;
 }
-function vCover(){return `<section class="cover"><div class="hwrap"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><div class="hosts"><img class="host l" src="img/host-l.png?v=2" alt="Timo"><img class="host r" src="img/host-r.png?v=2" alt="Tim"></div></div><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span><span style="opacity:.35">Stand 17.12. · v16</span></div></section>`}
+function vCover(){return `<section class="cover"><div class="hwrap"><h1 class="h">End of Year<br><span class="red">Games</span> 2026</h1><div class="hosts"><img class="host l" src="img/host-l.png?v=2" alt="Timo"><img class="host r" src="img/host-r.png?v=2" alt="Tim"></div></div><hr class="rule"><div class="meta"><div><div class="tt">10 Spieler · 5 Teams · 8 Games</div><div class="sub" style="margin-top:10px">12 – 20 Uhr</div></div><div class="row">${S.mode==='live'?'':'<button class="btn red" data-a="golive">▶ Spiel offiziell starten</button>'}<button class="btn ${S.mode==='live'?'red':'ghost'}" data-a="${S.teams?'home':'teams'}">${S.teams?(S.mode==='live'?'Weiter zum Dashboard':'Testmodus öffnen'):'Teams auslosen'} →</button></div></div><div class="foot"><span>🧠 Brain · 🏃 Activity</span><span class="gold">📍 Sartoriusstraße 17 · 20257 Hamburg</span><span style="opacity:.35">Stand 20.12. · v17</span></div></section>`}
 let drawing=false;
 function vTeams(){
   const t=S.teams;
   return `<section style="display:grid;gap:26px"><div><div class="lab">Schritt 1</div><h1 class="h gh">Die Teams <span class="bar">werden gelost</span></h1></div>
   <div class="pool" id="pool">${PLAYERS.map(p=>`<span class="pchip${t?' gone':''}" data-p="${esc(p)}">${esc(p)}</span>`).join('')}</div>
   <div class="tgrid" id="tg">${TD.map((d,i)=>`<div class="tcard" style="--tc:${d.c}"><div class="ic">${d.i}</div>${t?`<input class="tname" data-tn="${i}" value="${esc(t[i].n)}" maxlength="18" aria-label="Teamname ${i+1}">`:`<div class="nm">Team ${d.n}</div>`}<div class="pl" id="tp${i}">${t?t[i].p.map(esc).join('<br>'):'?<br>?'}</div></div>`).join('')}</div>
-  <div class="row"><button class="btn gold" data-a="draw">${t?'Neu auslosen':'Auslosen'} 🎲</button>${t?'<button class="btn red" data-a="home">Los geht’s →</button><span class="note">Tippt auf einen Teamnamen, um ihn zu ändern.</span>':''}</div>
+  <div class="row"><button class="btn red" data-a="fixteams">Gespeicherte Teams laden 📌</button><button class="btn gold" data-a="draw">${t?'Neu auslosen':'Auslosen'} 🎲</button>${t?'<button class="btn red" data-a="home">Los geht’s →</button><span class="note">Tippt auf einen Teamnamen, um ihn zu ändern.</span>':''}</div>
   ${t&&doneGames().length?'<p class="note">Achtung: Neu auslosen setzt alle Punkte zurück.</p>':''}</section>`;
 }
 async function draw(){
@@ -1019,7 +1021,8 @@ document.addEventListener('click',e=>{
   else if(a==='qskip'){if(connected&&LV&&LV.qz){try{upSend({t:'qa',team:V.team,k:LV.qz.k,kind:'s'})}catch(x){};ME.inKey='';document.getElementById('ph-in').innerHTML='<p class="note">Wird gesendet …</p>'}}
   else if(a==='thrun'){const t=thOf();if(t.t0){t.acc+=Date.now()-t.t0;t.t0=null}else t.t0=Date.now();save();rePlay();thStart()}
   else if(a==='threset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen';return}S.th={acc:0,t0:null};save();rePlay();thStart()}
-  else if(a==='golive'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Alles wird auf 0 gesetzt – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:'live',sid:newSid()};hostRestart();save();go('teams');setTimeout(draw,400)}
+  else if(a==='golive'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Alles wird auf 0 gesetzt – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:'live',sid:newSid()};hostRestart();loadFixed();go('teams')}
+  else if(a==='fixteams'){if(S.teams&&doneGames().length&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich? Punkte gehen verloren – nochmal tippen';return}S={teams:null,scores:{},done:{},winner:null,mode:S.mode||'test',sid:S.sid};loadFixed();render()}
   else if(a==='golend'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich beenden? Nochmal tippen';return}S.mode='test';save();render()}
   else if(a==='wwman'){const t=+document.getElementById('wwteam').value,i=document.getElementById('wwword');const o=WD.open;WD.open=true;wGuess(t,i.value);WD.open=o;i.value='';i.focus()}
   else if(a==='psave'||a==='pfinish'){if(a==='pfinish'&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Sicher? Nochmal tippen – Spiel wird beendet';return}const p=[...document.querySelectorAll('[data-pin]')].map(x=>x.value===''?0:+x.value);S.scores[V.g]=p;S.done[V.g]=true;save();render()}
@@ -1104,7 +1107,7 @@ function lanUp(m){lanPost('/api/up',{cid:CID,d:m})}
 function lanFlush(){LAN.t=null;if(!LAN.q.length)return;const items=LAN.q;LAN.q=[];lanPost('/api/down',{items})}
 function lanDown(cid,d){if(cid!=='*')LAN.q=LAN.q.filter(x=>x.cid!==cid||x.d.t!==d.t||d.t!=='state');LAN.q.push({cid,d});if(!LAN.t)LAN.t=setTimeout(lanFlush,40)}
 function lanHost(){if(LAN.es)try{LAN.es.close()}catch(e){}
-  fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(j=>{const ip=(j.ips||[])[0];if(ip&&!/^(localhost|127\.)/.test(ip))LAN.base='http://'+ip+':'+j.port+'/';else LAN.base=location.origin+'/';if(V.v==='connect'||document.querySelector('.qrg'))render()}).catch(()=>{});
+  fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(j=>{const ip=(j.ips||[])[0];if(j.base)LAN.base=j.base;else if(ip&&!/^(localhost|127\.)/.test(ip))LAN.base='http://'+ip+':'+j.port+'/';else LAN.base=location.origin+'/';if(V.v==='connect'||document.querySelector('.qrg'))render()}).catch(()=>{});
   const es=new EventSource('/api/sse?role=host');LAN.es=es;
   es.onopen=()=>{LAN.ok=true;refreshBuzz()};es.onerror=()=>{LAN.ok=false;refreshBuzz()};
   es.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
@@ -1117,7 +1120,7 @@ function lanPhone(){if(LAN.es)try{LAN.es.close()}catch(e){}
   es.onopen=()=>{LAN.ok=true;lanUp({t:'hello',team:V.team})};
   es.onerror=()=>{LAN.ok=false;ME.err='Server nicht erreichbar · gleiches WLAN?';if(connected){connected=false;render()}};
   es.onmessage=ev=>{let d;try{d=JSON.parse(ev.data)}catch(e){return}phoneData(d)}}
-(location.protocol==='http:'&&!/github\.io$/.test(location.hostname)?fetch('/api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null)).then(j=>{
+(!/github\.io$/.test(location.hostname)&&location.protocol!=='file:'?fetch('/api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null)).then(j=>{
   if(j&&j.ok){LAN.on=true;if(V.v==='buzzer')lanPhone();else lanHost()}
   else if(V.v==='buzzer'){phoneStart();mqPhoneStart()}else{hostStart();mqHostStart()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(LAN.on){if(!LAN.es||LAN.es.readyState===2||(V.v==='buzzer'&&!connected)){V.v==='buzzer'?lanPhone():lanHost()}return}if(V.v==='buzzer'){if(!connected)phoneStart()}else if(!hp||hp.disconnected||hp.destroyed){if(hp&&hp.disconnected&&!hp.destroyed){try{hp.reconnect()}catch(e){}}else{hp=null;hostStart()}}});
